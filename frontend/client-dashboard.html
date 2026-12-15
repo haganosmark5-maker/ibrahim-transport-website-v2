@@ -467,6 +467,12 @@ let extensionPaymentSubmissions = [];
     );
   }
 
+function submissionsForExtension(extensionRequestId) {
+  return extensionPaymentSubmissions.filter(item =>
+    Number(item.extension_request_id) === Number(extensionRequestId)
+  );
+}
+
   // ==========================================
   // LOAD PAYMENT SUBMISSIONS
   // ==========================================

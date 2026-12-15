@@ -7,9 +7,7 @@
   <title>Admin Messages | Ibrahim Transport Services</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -24,9 +22,7 @@
       padding: 20px 25px;
     }
 
-    header h2 {
-      margin: 0 0 10px;
-    }
+    header h2 { margin: 0 0 10px; }
 
     header a {
       color: white;
@@ -43,7 +39,7 @@
 
     .messages-layout {
       display: grid;
-      grid-template-columns: 320px minmax(0, 1fr);
+      grid-template-columns: 350px minmax(0, 1fr);
       gap: 20px;
       align-items: stretch;
     }
@@ -56,9 +52,39 @@
       min-width: 0;
     }
 
-    .panel h3 {
-      margin-top: 0;
+    .panel h3 { margin-top: 0; color: #123b70; }
+
+    .client-tools {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    #searchClients {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .refresh-button {
+      border: 0;
+      background: #eaf2fc;
       color: #123b70;
+      border-radius: 7px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: bold;
     }
 
     #clientList {
@@ -67,22 +93,27 @@
       gap: 10px;
     }
 
+    .client-card {
+      border: 1px solid #dce5f2;
+      border-radius: 9px;
+      padding: 10px;
+      background: white;
+    }
+
+    .client-card.active {
+      background: #eaf2fc;
+      border-color: #123b70;
+    }
+
     .client {
       display: block;
       width: 100%;
-      padding: 14px;
-      border: 1px solid #dce5f2;
-      border-radius: 9px;
-      background: white;
+      padding: 5px;
+      border: 0;
+      background: transparent;
       text-align: left;
       cursor: pointer;
       color: #243044;
-    }
-
-    .client:hover,
-    .client.active {
-      background: #eaf2fc;
-      border-color: #123b70;
     }
 
     .client strong {
@@ -96,6 +127,27 @@
       margin-top: 4px;
       overflow-wrap: anywhere;
     }
+
+    .client-contact {
+      border-top: 1px solid #e5e7eb;
+      margin-top: 8px;
+      padding: 9px 5px 2px;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .whatsapp-link {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 7px 11px;
+      background: #15803d;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .whatsapp-link:hover { background: #166534; }
 
     .unread {
       color: #b42318 !important;
@@ -114,9 +166,7 @@
       margin-bottom: 15px;
     }
 
-    .chat-header h3 {
-      margin: 0;
-    }
+    .chat-header h3 { margin: 0; }
 
     .chat-header p {
       color: #667085;
@@ -167,9 +217,7 @@
       margin-top: 7px;
     }
 
-    .reply-area {
-      margin-top: 15px;
-    }
+    .reply-area { margin-top: 15px; }
 
     .reply-area label {
       display: block;
@@ -211,9 +259,7 @@
       cursor: pointer;
     }
 
-    .send-button:hover:not(:disabled) {
-      background: #1c5598;
-    }
+    .send-button:hover:not(:disabled) { background: #1c5598; }
 
     button:disabled {
       opacity: .5;
@@ -226,36 +272,18 @@
       margin-top: 10px;
     }
 
-    #notice.error {
-      color: #b42318;
-    }
+    #notice.error { color: #b42318; }
 
     @media (max-width: 750px) {
-      .messages-layout {
-        grid-template-columns: 1fr;
-      }
-
-      .chat-panel {
-        min-height: 500px;
-      }
-
-      .chat {
-        height: 350px;
-      }
+      .messages-layout { grid-template-columns: 1fr; }
+      .chat-panel { min-height: 500px; }
+      .chat { height: 350px; }
     }
 
     @media (max-width: 480px) {
-      .reply-form {
-        flex-direction: column;
-      }
-
-      .send-button {
-        min-height: 45px;
-      }
-
-      .bubble {
-        max-width: 95%;
-      }
+      .reply-form { flex-direction: column; }
+      .send-button { min-height: 45px; }
+      .bubble { max-width: 95%; }
     }
   </style>
 </head>
@@ -265,27 +293,45 @@
 <header>
   <h2>IBRAHIM TRANSPORT SERVICES</h2>
   <strong>ADMIN CUSTOMER MESSAGES</strong>
-  <p>
-    <a href="/admin/dashboard.html">← Back to Admin Dashboard</a>
-  </p>
+  <p><a href="/admin/dashboard.html">← Back to Admin Dashboard</a></p>
 </header>
 
 <div class="page-container">
-
   <main class="messages-layout">
 
-    <!-- LEFT SIDE: CLIENT LIST -->
     <section class="panel">
       <h3>💬 Client Conversations</h3>
+
+      <div class="client-tools">
+        <input
+          type="search"
+          id="searchClients"
+          placeholder="Search name, email or phone..."
+          aria-label="Search customers"
+        >
+
+        <div class="filter-row">
+          <label>
+            <input type="checkbox" id="unreadOnly">
+            Unread only
+          </label>
+
+          <button type="button" id="refreshButton" class="refresh-button">
+            ↻ Refresh
+          </button>
+        </div>
+      </div>
+
       <div id="clientList">Loading clients...</div>
     </section>
 
-    <!-- RIGHT SIDE: ADMIN CHAT BOX -->
     <section class="panel chat-panel">
 
       <div class="chat-header">
         <h3 id="chatTitle">Admin Chat Box</h3>
-        <p id="chatSubtitle">Select a client on the left to view messages and reply.</p>
+        <p id="chatSubtitle">
+          Select a client on the left to view messages and reply.
+        </p>
       </div>
 
       <div id="chat" class="chat">
@@ -334,10 +380,13 @@
   const replyText = document.getElementById("replyText");
   const sendButton = document.getElementById("sendButton");
   const notice = document.getElementById("notice");
+  const searchClients = document.getElementById("searchClients");
+  const unreadOnly = document.getElementById("unreadOnly");
+  const refreshButton = document.getElementById("refreshButton");
 
   let selectedClient = null;
-  let selectedClientName = "";
   let loadingConversation = false;
+  let allClients = [];
 
   async function api(url, options = {}) {
     const response = await fetch(url, {
@@ -370,77 +419,125 @@
     notice.className = isError ? "error" : "";
   }
 
-  function addBubble(item) {
-    const bubble = document.createElement("div");
+  function getWhatsAppNumber(phone) {
+    let number = String(phone || "").replace(/\D/g, "");
 
-    bubble.className =
-      "bubble " +
-      (item.sender_role === "admin" ? "admin" : "client");
+    if (number.startsWith("0")) {
+      number = "63" + number.substring(1);
+    } else if (number.startsWith("9")) {
+      number = "63" + number;
+    }
 
-    const message = document.createElement("div");
-    message.textContent = item.message;
+    return number;
+  }
 
-    const time = document.createElement("small");
-    time.textContent =
-      (item.sender_role === "admin" ? "You (Admin)" : "Client") +
-      " · " + (item.created_at || "");
+  function renderClients() {
+    clientList.replaceChildren();
 
-    bubble.appendChild(message);
-    bubble.appendChild(time);
+    const search = searchClients.value.trim().toLowerCase();
 
-    chat.appendChild(bubble);
+    const filtered = allClients.filter(client => {
+      const searchable = [
+        client.full_name,
+        client.email,
+        client.phone
+      ].join(" ").toLowerCase();
+
+      const matchesSearch = searchable.includes(search);
+      const matchesUnread =
+        !unreadOnly.checked || Number(client.unread_count) > 0;
+
+      return matchesSearch && matchesUnread;
+    });
+
+    if (filtered.length === 0) {
+      clientList.textContent = allClients.length
+        ? "No customers match your search or filter."
+        : "No client accounts found yet.";
+      return;
+    }
+
+    filtered.forEach(client => {
+      const card = document.createElement("div");
+
+      card.className =
+        "client-card" +
+        (Number(selectedClient) === Number(client.client_id)
+          ? " active"
+          : "");
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "client";
+
+      const name = document.createElement("strong");
+      name.textContent = client.full_name || "Client";
+
+      const email = document.createElement("small");
+      email.textContent = client.email || "";
+
+      const lastMessage = document.createElement("small");
+      lastMessage.textContent =
+        client.last_message || "No messages yet";
+
+      button.append(name, email, lastMessage);
+
+      if (Number(client.unread_count) > 0) {
+        const unread = document.createElement("small");
+        unread.className = "unread";
+        unread.textContent =
+          client.unread_count + " unread message(s)";
+        button.appendChild(unread);
+      }
+
+      button.addEventListener("click", () => {
+        openConversation(
+          client.client_id,
+          client.full_name || "Client"
+        );
+      });
+
+      card.appendChild(button);
+
+      const contact = document.createElement("div");
+      contact.className = "client-contact";
+
+      if (client.phone) {
+        const phoneText = document.createElement("div");
+        phoneText.textContent = "📞 " + client.phone;
+        contact.appendChild(phoneText);
+
+        const whatsappNumber = getWhatsAppNumber(client.phone);
+
+        if (whatsappNumber) {
+          const whatsapp = document.createElement("a");
+          whatsapp.className = "whatsapp-link";
+          whatsapp.href =
+            "https://wa.me/" + whatsappNumber;
+          whatsapp.target = "_blank";
+          whatsapp.rel = "noopener noreferrer";
+          whatsapp.textContent = "WhatsApp";
+          contact.appendChild(whatsapp);
+        }
+      } else {
+        contact.textContent = "No phone number available";
+      }
+
+      card.appendChild(contact);
+      clientList.appendChild(card);
+    });
   }
 
   async function loadClients() {
     try {
       const clients = await api("/api/admin/messages");
 
-      clientList.replaceChildren();
-
-      if (!Array.isArray(clients) || clients.length === 0) {
-        clientList.textContent = "No client accounts found yet.";
-        return;
+      if (!Array.isArray(clients)) {
+        throw new Error("Invalid customer list response.");
       }
 
-      clients.forEach(client => {
-        const button = document.createElement("button");
-        button.type = "button";
-
-        button.className =
-          "client" +
-          (Number(selectedClient) === Number(client.client_id)
-            ? " active"
-            : "");
-
-        const name = document.createElement("strong");
-        name.textContent = client.full_name || "Client";
-
-        const email = document.createElement("small");
-        email.textContent = client.email || "";
-
-        const lastMessage = document.createElement("small");
-        lastMessage.textContent =
-          client.last_message || "No messages yet";
-
-        button.append(name, email, lastMessage);
-
-        if (Number(client.unread_count) > 0) {
-          const unread = document.createElement("small");
-          unread.className = "unread";
-          unread.textContent =
-            client.unread_count + " unread message(s)";
-          button.appendChild(unread);
-        }
-
-        button.addEventListener("click", () => {
-          openConversation(
-            client.client_id,
-            client.full_name || "Client"
-          );
-        });
-
-        clientList.appendChild(button);
-      });
+      allClients = clients;
+      renderClients();
 
     } catch (error) {
       clientList.textContent = error.message;
@@ -449,7 +546,6 @@
 
   async function openConversation(clientId, name) {
     selectedClient = Number(clientId);
-    selectedClientName = name;
 
     chatTitle.textContent = name;
     chatSubtitle.textContent = "Conversation with your client";
@@ -459,7 +555,8 @@
 
     showNotice("");
 
-    await loadClients();
+    renderClients();
+
     await loadConversation();
 
     replyText.focus();
@@ -471,24 +568,42 @@
     loadingConversation = true;
 
     try {
+      const currentClient = selectedClient;
+
       const result = await api(
-        "/api/admin/messages/" + selectedClient
+        "/api/admin/messages/" + currentClient
       );
 
-      if (Number(selectedClient) !== Number(result.client_id || selectedClient)) {
-        return;
-      }
+      if (selectedClient !== currentClient) return;
 
       chat.replaceChildren();
 
-      if (!Array.isArray(result.messages) || result.messages.length === 0) {
+      if (!Array.isArray(result.messages) ||
+          result.messages.length === 0) {
         const empty = document.createElement("div");
         empty.className = "empty-chat";
         empty.textContent =
           "No messages yet. You can send the first message to this client.";
         chat.appendChild(empty);
       } else {
-        result.messages.forEach(addBubble);
+        result.messages.forEach(item => {
+          const bubble = document.createElement("div");
+
+          bubble.className =
+            "bubble " +
+            (item.sender_role === "admin" ? "admin" : "client");
+
+          const message = document.createElement("div");
+          message.textContent = item.message;
+
+          const time = document.createElement("small");
+          time.textContent =
+            (item.sender_role === "admin" ? "You (Admin)" : "Client") +
+            " · " + (item.created_at || "");
+
+          bubble.append(message, time);
+          chat.appendChild(bubble);
+        });
       }
 
       chat.scrollTop = chat.scrollHeight;
@@ -525,7 +640,6 @@
       });
 
       replyText.value = "";
-
       showNotice("Message sent successfully!");
 
       await loadConversation();
@@ -535,6 +649,23 @@
       showNotice(error.message, true);
     } finally {
       sendButton.disabled = false;
+    }
+  });
+
+  searchClients.addEventListener("input", renderClients);
+  unreadOnly.addEventListener("change", renderClients);
+
+  refreshButton.addEventListener("click", async () => {
+    refreshButton.disabled = true;
+
+    try {
+      await loadClients();
+
+      if (selectedClient) {
+        await loadConversation();
+      }
+    } finally {
+      refreshButton.disabled = false;
     }
   });
 

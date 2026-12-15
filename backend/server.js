@@ -1348,47 +1348,77 @@ app.post("/api/client/messages", requireClient, (req, res) => {
   });
 });
 
+
 // ADMIN: VIEW ALL CLIENT CONVERSATIONS
 app.get("/api/admin/messages", requireAdmin, (req, res) => {
-  const conversations = db.prepare(`
-    SELECT
-      c.id AS client_id,
-      c.full_name,
-      c.email,
-      (
-        SELECT m.message
-        FROM messages m
-        WHERE m.client_id = c.id
-        ORDER BY m.id DESC LIMIT 1
-      ) AS last_message,
-      (
-        SELECT m.sender_role
-        FROM messages m
-        WHERE m.client_id = c.id
-        ORDER BY m.id DESC LIMIT 1
-      ) AS last_sender,
-      (
-        SELECT m.created_at
-        FROM messages m
-        WHERE m.client_id = c.id
-        ORDER BY m.id DESC LIMIT 1
-      ) AS last_message_at,
-      (
-        SELECT COUNT(*)
-        FROM messages m
-        WHERE m.client_id = c.id
-          AND m.sender_role = 'client'
-          AND m.is_read = 0
-      ) AS unread_count
-    FROM clients c
-    ORDER BY
-      CASE WHEN last_message_at IS NULL THEN 1 ELSE 0 END,
-      last_message_at DESC,
-      c.full_name ASC
-  `).all();
+  try {
+    const conversations = db.prepare(`
+      SELECT
+        c.id AS client_id,
+        c.full_name,
+        c.email,
 
-  res.json(conversations);
+        (
+          SELECT b.phone
+          FROM bookings b
+          WHERE b.client_id = c.id
+            AND b.phone IS NOT NULL
+            AND TRIM(b.phone) != ''
+          ORDER BY b.id DESC
+          LIMIT 1
+        ) AS phone,
+
+        (
+          SELECT m.message
+          FROM messages m
+          WHERE m.client_id = c.id
+          ORDER BY m.id DESC
+          LIMIT 1
+        ) AS last_message,
+
+        (
+          SELECT m.sender_role
+          FROM messages m
+          WHERE m.client_id = c.id
+          ORDER BY m.id DESC
+          LIMIT 1
+        ) AS last_sender,
+
+        (
+          SELECT m.created_at
+          FROM messages m
+          WHERE m.client_id = c.id
+          ORDER BY m.id DESC
+          LIMIT 1
+        ) AS last_message_at,
+
+        (
+          SELECT COUNT(*)
+          FROM messages m
+          WHERE m.client_id = c.id
+            AND m.sender_role = 'client'
+            AND m.is_read = 0
+        ) AS unread_count
+
+      FROM clients c
+
+      ORDER BY
+        CASE WHEN last_message_at IS NULL THEN 1 ELSE 0 END,
+        last_message_at DESC,
+        c.full_name ASC
+    `).all();
+
+    res.json(conversations);
+
+  } catch (error) {
+    console.error("Admin messages loading error:", error);
+
+    res.status(500).json({
+      error: "Unable to load client conversations."
+    });
+  }
 });
+
 
 // ADMIN: VIEW ONE CLIENT CONVERSATION
 app.get("/api/admin/messages/:clientId", requireAdmin, (req, res) => {
