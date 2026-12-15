@@ -141,11 +141,21 @@ async function verifyClientAccount() {
       nameField.value = currentClient.full_name;
     }
 
-    if (emailField) {
-      emailField.value = currentClient.email;
-    }
+   if (emailField) {
+  emailField.value = currentClient.email;
+}
 
-    return true;
+// Enable booking button after successful verification
+const submitButton = document.querySelector(
+  "#booking-form button[type='submit']"
+);
+
+if (submitButton) {
+  submitButton.disabled = false;
+  submitButton.textContent = "Submit Booking Request →";
+}
+
+return true;
 
   } catch (error) {
     console.error("Client verification error:", error);
