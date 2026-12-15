@@ -772,9 +772,14 @@ const pulloutTime =
     !submitButton
   ) {
 
-    console.error(
-      "Booking form is missing required fields."
-    );
+    console.error("Booking form is missing required fields.", {
+  pickup: !!pickup,
+  returning: !!returning,
+  vehicle: !!bookingVehicleSelect,
+  rentalDays: !!daysInput,
+  message: !!message,
+  submitButton: !!submitButton
+});
 
   } else {
 
