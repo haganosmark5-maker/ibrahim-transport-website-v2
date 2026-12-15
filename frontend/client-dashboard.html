@@ -1118,6 +1118,13 @@ function renderExtensionSection(booking) {
             <span>Reservation Fee</span>
             <strong>${escapeHTML(formatCurrency(booking.reservation_fee ?? 500))}</strong>
           </div>
+                    <div class="payment-row">
+            <span>Vehicle Rental Rate</span>
+            <strong>
+              ${escapeHTML(formatCurrency(booking.vehicle_rate ?? 0))}
+              / ${escapeHTML(booking.vehicle_rate_unit || "day")}
+            </strong>
+          </div>
 
           <div class="payment-row">
             <span>Carwash Fee</span>

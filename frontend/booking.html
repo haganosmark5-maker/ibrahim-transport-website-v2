@@ -281,29 +281,43 @@
         placeholder="Where should we deliver or meet you?">
     </label>
 
-    <label class="full-width">
-      Rental Option *
-      <select name="rental_type" required>
-        <option value="">Choose your rental option</option>
-        <option value="Self-drive">Self-drive</option>
-        <option value="With driver">With driver</option>
-      </select>
-    </label>
+   
+<label class="full-width">
+  Rental Option *
+  <select name="rental_type" required>
+    <option value="">Choose your rental option</option>
+    <option value="Self-drive">Self-drive</option>
+    <option value="With driver">With driver</option>
+  </select>
+</label>
 
+</div>
+
+<div class="rental-fees-panel full-width">
+  <h3>Rental Fees</h3>
+
+  <div class="rental-fee-row">
+    <span>Vehicle Rental Rate</span>
+    <strong id="client-rental-rate">Select a vehicle</strong>
   </div>
 
-  <div class="rental-fees-panel full-width">
-    <h3>Rental Fees</h3>
+  <div class="rental-fee-row">
+    <span>Carwash Fee</span>
+    <strong id="client-carwash-fee">Select a vehicle</strong>
+  </div>
 
-    <div class="rental-fee-row">
-      <span>Carwash Fee</span>
-      <strong id="client-carwash-fee">Select a vehicle</strong>
-    </div>
+  <div class="rental-fee-row">
+    <span>Delivery Fee</span>
+    <strong>Subject to confirmation</strong>
+  </div>
 
-    <div class="rental-fee-row">
-      <span>Delivery Fee</span>
-      <strong>Subject to confirmation</strong>
-    </div>
+  <p class="rental-fee-note">
+    Delivery within Ormoc City proper is FREE.
+    Locations outside Ormoc City proper may have an additional
+    delivery fee based on distance. Our team will confirm the amount.
+  </p>
+</div>
+
 
     <p class="rental-fee-note">
       Delivery within Ormoc City proper is FREE.

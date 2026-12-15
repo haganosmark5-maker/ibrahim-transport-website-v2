@@ -593,9 +593,11 @@ async function loadVehicles() {
 
         ${availableVehicles.map(vehicle => `
           <option
-            value="${escapeHtml(vehicle.id)}"
-            data-category="${escapeHtml(vehicle.category || "")}"
-          >
+  value="${escapeHtml(vehicle.id)}"
+  data-category="${escapeHtml(vehicle.category || "")}"
+  data-rate="${Number(vehicle.rate) || 0}"
+  data-rate-unit="${escapeHtml(vehicle.rate_unit || "day")}"
+>
             ${escapeHtml(vehicle.name)}
             — ${money(vehicle.rate)}/${escapeHtml(vehicle.rate_unit || "day")}
           </option>
@@ -642,8 +644,9 @@ async function loadVehicles() {
 loadVehicles();
 
 
+
 // ==========================================
-// CARWASH FEES
+// CARWASH FEES AND VEHICLE RENTAL RATE
 // ==========================================
 
 const vehicleSelect =
@@ -652,7 +655,9 @@ const vehicleSelect =
 const carwashDisplay =
   document.getElementById("client-carwash-fee");
 
-// Confirm these amounts against your actual business policy.
+const rentalRateDisplay =
+  document.getElementById("client-rental-rate");
+
 const carwashFees = {
   sedan: 150,
   hatchback: 150,
@@ -661,8 +666,7 @@ const carwashFees = {
   pickup: 250
 };
 
-
-if (vehicleSelect && carwashDisplay) {
+if (vehicleSelect) {
 
   vehicleSelect.addEventListener("change", function () {
 
@@ -670,22 +674,47 @@ if (vehicleSelect && carwashDisplay) {
       this.options[this.selectedIndex];
 
     if (!this.value) {
-      carwashDisplay.textContent = "Select a vehicle";
+
+      if (carwashDisplay) {
+        carwashDisplay.textContent = "Select a vehicle";
+      }
+
+      if (rentalRateDisplay) {
+        rentalRateDisplay.textContent = "Select a vehicle";
+      }
+
       return;
     }
 
+    // DISPLAY VEHICLE RENTAL RATE
+    const rate = Number(selectedOption.dataset.rate);
+    const rateUnit =
+      selectedOption.dataset.rateUnit || "day";
+
+    if (rentalRateDisplay) {
+      rentalRateDisplay.textContent =
+        Number.isFinite(rate) && rate >= 0
+          ? `${money(rate)} / ${rateUnit}`
+          : "To be confirmed";
+    }
+
+    // DISPLAY CARWASH FEE
     const category = (
       selectedOption.dataset.category || ""
     ).trim().toLowerCase();
 
     const fee = carwashFees[category];
 
-    carwashDisplay.textContent =
-      fee === undefined
-        ? "To be confirmed"
-        : money(fee);
+    if (carwashDisplay) {
+      carwashDisplay.textContent =
+        fee === undefined
+          ? "To be confirmed"
+          : money(fee);
+    }
+
   });
 }
+
 
 
 // ==========================================
