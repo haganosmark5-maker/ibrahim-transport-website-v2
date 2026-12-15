@@ -1,0 +1,597 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn about Ibrahim Transport Services, your transportation and vehicle rental partner in Ormoc City and across Leyte.">
+
+  <title>About Us | Ibrahim Transport Services</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+
+  
+  <style>
+
+    .about-page .about-hero,
+.about-page .about-section,
+.about-page .about-cta {
+  position: relative;
+  height: auto;
+}
+    :root {
+      --about-navy: #0b2342;
+      --about-blue: #1769aa;
+      --about-light: #f3f7fc;
+      --about-text: #526174;
+    }
+
+    html,
+body {
+  height: auto !important;
+  min-height: 100%;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+.about-page {
+  height: auto !important;
+  min-height: 100vh;
+  overflow: visible !important;
+  background: #fff;
+}
+
+.about-page main {
+  height: auto !important;
+  overflow: visible !important;
+}
+
+    .about-page * {
+      box-sizing: border-box;
+    }
+
+    .about-page .about-hero {
+      position: relative;
+      min-height: 490px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(5, 22, 45, .94), rgba(5, 22, 45, .65), rgba(5, 22, 45, .2)),
+        url("/images/fleet-banner.jpg") center/cover no-repeat;
+      color: white;
+      padding: 90px 7%;
+    }
+
+    .about-hero-content {
+      max-width: 720px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-label {
+      display: inline-block;
+      color: #9ed3ff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      margin-bottom: 18px;
+    }
+
+    .about-hero h1 {
+      font-size: clamp(38px, 6vw, 65px);
+      line-height: 1.08;
+      margin: 0 0 22px;
+      color: white;
+      font-weight: 850;
+    }
+
+    .about-hero p {
+      font-size: 17px;
+      line-height: 1.8;
+      max-width: 590px;
+      color: #e2eaf5;
+      margin-bottom: 30px;
+    }
+
+    .about-hero .btn {
+      display: inline-block;
+      background: #fff;
+      color: var(--about-navy);
+      border-radius: 8px;
+      padding: 15px 27px;
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .about-section {
+      padding: 85px 7%;
+    }
+
+    .about-container {
+      width: 100%;
+      max-width: 1180px;
+      margin: auto;
+    }
+
+    .about-heading {
+      max-width: 700px;
+      margin-bottom: 42px;
+    }
+
+    .about-heading .eyebrow {
+      color: var(--about-blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .about-heading h2 {
+      color: var(--about-navy);
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.2;
+      margin: 0 0 15px;
+    }
+
+    .about-heading > p:last-child {
+      color: var(--about-text);
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .about-story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .about-story-image {
+      min-height: 390px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #eaf0f7;
+    }
+
+    .about-story-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 390px;
+      display: block;
+      object-fit: cover;
+    }
+
+    .about-story-text h2 {
+      font-size: clamp(29px, 4vw, 40px);
+      line-height: 1.2;
+      color: var(--about-navy);
+      margin: 0 0 20px;
+    }
+
+    .about-story-text p {
+      color: var(--about-text);
+      line-height: 1.9;
+      margin-bottom: 16px;
+    }
+
+    .about-highlight {
+      background: var(--about-light);
+    }
+
+    .about-values {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .about-value-card {
+      background: white;
+      padding: 30px 25px;
+      border-radius: 15px;
+      border: 1px solid #e7edf5;
+      box-shadow: 0 10px 30px rgba(11, 35, 66, .05);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .about-value-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 35px rgba(11, 35, 66, .10);
+    }
+
+    .about-value-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      background: #e8f3ff;
+      color: var(--about-blue);
+      border-radius: 13px;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .about-value-card h3 {
+      color: var(--about-navy);
+      font-size: 20px;
+      margin: 0 0 10px;
+    }
+
+    .about-value-card p {
+      color: var(--about-text);
+      font-size: 14px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .about-mission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .about-mission-card {
+      padding: 38px;
+      border-radius: 18px;
+      background: var(--about-navy);
+      color: white;
+    }
+
+    .about-mission-card.vision {
+      background: var(--about-blue);
+    }
+
+    .about-mission-card span {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #c4e3ff;
+    }
+
+    .about-mission-card h3 {
+      color: white;
+      font-size: 29px;
+      margin: 14px 0;
+    }
+
+    .about-mission-card p {
+      color: #e5edf7;
+      line-height: 1.9;
+      margin: 0;
+    }
+
+    .about-services {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .about-service-card {
+      border-radius: 15px;
+      overflow: hidden;
+      background: white;
+      border: 1px solid #e6edf5;
+      box-shadow: 0 8px 25px rgba(11, 35, 66, .06);
+    }
+
+    .about-service-card img {
+      width: 100%;
+      height: 175px;
+      display: block;
+      object-fit: cover;
+    }
+
+    .about-service-card h3 {
+      color: var(--about-navy);
+      font-size: 17px;
+      padding: 18px;
+      margin: 0;
+    }
+
+    .about-cta {
+      padding: 75px 7%;
+      text-align: center;
+      background:
+        linear-gradient(rgba(7, 29, 57, .94), rgba(7, 29, 57, .94)),
+        url("/images/fleet-banner.jpg") center/cover;
+      color: white;
+    }
+
+    .about-cta h2 {
+      color: white;
+      font-size: clamp(29px, 4vw, 43px);
+      margin: 0 0 15px;
+    }
+
+    .about-cta p {
+      color: #dce8f5;
+      max-width: 650px;
+      line-height: 1.8;
+      margin: 0 auto 25px;
+    }
+
+    .about-cta .btn {
+      display: inline-block;
+      background: white;
+      color: var(--about-navy);
+      border-radius: 8px;
+      padding: 15px 28px;
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    @media (max-width: 850px) {
+      .about-story-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .about-values {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-services {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .about-page .about-hero {
+        min-height: 440px;
+        padding: 65px 6%;
+        background-position: 60% center;
+      }
+
+      .about-hero p {
+        font-size: 15px;
+      }
+
+      .about-section {
+        padding: 60px 6%;
+      }
+
+      .about-values,
+      .about-mission-grid,
+      .about-services {
+        grid-template-columns: 1fr;
+      }
+
+      .about-story-image,
+      .about-story-image img {
+        min-height: 260px;
+      }
+
+      .about-mission-card {
+        padding: 28px;
+      }
+
+      .about-service-card img {
+        height: 210px;
+      }
+
+      .about-cta {
+        padding: 60px 6%;
+      }
+    }
+  </style>
+</head>
+
+<body class="about-page">
+
+<header class="site-header">
+  <a class="brand" href="/">
+    IBRAHIM <span>TRANSPORT SERVICES</span>
+  </a>
+
+  <nav>
+    <a href="/">Home</a>
+    <a href="/vehicles.html">Vehicles</a>
+    <a class="active" href="/about.html">About</a>
+    <a href="/contact.html">Contact</a>
+    <a class="nav-cta" href="/booking.html">Book Now</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="about-hero">
+    <div class="about-hero-content">
+      <span class="about-label">ABOUT IBRAHIM TRANSPORT SERVICES</span>
+
+      <h1>Moving People.<br>Connecting Businesses.</h1>
+
+      <p>
+        Your trusted transportation partner in Ormoc City and across Leyte.
+        We provide reliable vehicle rental and transport solutions designed
+        to make every journey easier.
+      </p>
+
+      <a href="/booking.html" class="btn">Explore Our Services →</a>
+    </div>
+  </section>
+
+  <!-- COMPANY STORY -->
+  <section class="about-section">
+    <div class="about-container about-story-grid">
+
+      <div class="about-story-image">
+        <img src="/images/fleet-banner.jpg"
+             alt="Ibrahim Transport Services vehicle fleet">
+      </div>
+
+      <div class="about-story-text">
+        <div class="about-heading">
+          <p class="eyebrow">WHO WE ARE</p>
+          <h2>Your Journey. Our Priority.</h2>
+        </div>
+
+        <p>
+          Ibrahim Transport Services is a transportation service provider
+          based in Ormoc City, Leyte, committed to delivering dependable
+          vehicle rental and transport solutions.
+        </p>
+
+        <p>
+          From personal travel and family trips to group transportation
+          and business transport requirements, we aim to provide vehicles
+          and services that customers can rely on.
+        </p>
+
+        <p>
+          We believe that good transportation is more than getting from
+          one place to another. It is about comfort, convenience,
+          reliability, and customer trust.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CORE VALUES -->
+  <section class="about-section about-highlight">
+    <div class="about-container">
+
+      <div class="about-heading">
+        <p class="eyebrow">WHAT WE STAND FOR</p>
+        <h2>Service You Can Depend On</h2>
+        <p>
+          Every customer deserves a transportation experience built on
+          trust, care, and professionalism.
+        </p>
+      </div>
+
+      <div class="about-values">
+
+        <div class="about-value-card">
+          <div class="about-value-icon">✓</div>
+          <h3>Reliable</h3>
+          <p>We work to ensure our vehicles are prepared for scheduled trips and transport needs.</p>
+        </div>
+
+        <div class="about-value-card">
+          <div class="about-value-icon">↗</div>
+          <h3>Flexible</h3>
+          <p>We offer self-drive and with-driver options, subject to availability and requirements.</p>
+        </div>
+
+        <div class="about-value-card">
+          <div class="about-value-icon">♡</div>
+          <h3>Customer-Focused</h3>
+          <p>We value every customer and aim to provide friendly assistance throughout the service.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION AND VISION -->
+  <section class="about-section">
+    <div class="about-container">
+
+      <div class="about-heading">
+        <p class="eyebrow">OUR PURPOSE</p>
+        <h2>Our Mission & Vision</h2>
+      </div>
+
+      <div class="about-mission-grid">
+
+        <div class="about-mission-card">
+          <span>01 / OUR MISSION</span>
+          <h3>Our Mission</h3>
+          <p>
+            To provide safe, reliable, clean, and comfortable transportation
+            services through dependable vehicles and customer-focused
+            assistance, meeting the travel and transport needs of individuals,
+            families, and businesses.
+          </p>
+        </div>
+
+        <div class="about-mission-card vision">
+          <span>02 / OUR VISION</span>
+          <h3>Our Vision</h3>
+          <p>
+            To become a trusted and preferred transportation partner in
+            Ormoc City and throughout Leyte, recognized for quality service,
+            reliability, and practical transportation solutions for people
+            and businesses.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="about-section about-highlight">
+    <div class="about-container">
+
+      <div class="about-heading">
+        <p class="eyebrow">WHAT WE OFFER</p>
+        <h2>Transportation Solutions for Every Need</h2>
+        <p>
+          From everyday travel to business transportation, we have solutions
+          to help keep you moving.
+        </p>
+      </div>
+
+      <div class="about-services">
+
+        <div class="about-service-card">
+          <img src="/images/fleet-banner.jpg"
+               alt="Car rental service">
+          <h3>Car Rental</h3>
+        </div>
+
+        <div class="about-service-card">
+          <img src="/images/fleet-banner.jpg"
+               alt="Van rental service">
+          <h3>Van Rental</h3>
+        </div>
+
+        <div class="about-service-card">
+          <img src="/images/fleet-banner.jpg"
+               alt="Trucking and hauling service">
+          <h3>Trucking & Hauling</h3>
+        </div>
+
+        <div class="about-service-card">
+          <img src="/images/fleet-banner.jpg"
+               alt="Business transportation service">
+          <h3>Business Transport</h3>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CALL TO ACTION -->
+  <section class="about-cta">
+    <div class="about-container">
+      <h2>Let's Move Forward Together.</h2>
+
+      <p>
+        Whether you need a vehicle for your next trip or a dependable
+        transportation partner for your business, Ibrahim Transport
+        Services is ready to assist.
+      </p>
+
+      <a href="/booking.html" class="btn">Book Your Ride Now →</a>
+      <p style="margin-top:22px; margin-bottom:0;">
+        Call/Text: <strong>0945 762 6580</strong>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>IBRAHIM TRANSPORT SERVICES</strong>
+  <p>Transport Solutions for Businesses in Leyte</p>
+  <small>© <span class="year"></span> Ibrahim Transport Services. All rights reserved.</small>
+</footer>
+
+<script src="/js/script.js"></script>
+
+</body>
+</html>
+

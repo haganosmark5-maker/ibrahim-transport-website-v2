@@ -1,0 +1,357 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#192b3d;font-family:'DM Sans',sans-serif}.admin-layout{display:flex;min-height:100vh}.sidebar{width:235px;background:#102b4e;color:#d9e8f5;padding:28px 18px;display:flex;flex-direction:column;gap:9px;flex-shrink:0}.admin-brand{font:800 19px Manrope;color:white;margin:0 0 25px;padding:0 10px;letter-spacing:.05em}.admin-brand small{font:700 9px 'DM Sans';letter-spacing:.17em;color:#008bee}.sidebar>a:not(.admin-brand){padding:11px 12px;border-radius:7px;font-size:14px}.sidebar>a.selected,.sidebar>a:hover{background:#ffffff1c;color:white}.logout{margin-top:auto;text-align:left;background:transparent;color:#d9e8f5;border:1px solid #ffffff55;padding:11px;border-radius:7px;cursor:pointer}.admin-main{padding:42px;flex:1;min-width:0}.admin-main h1,.login-card h1{font:800 36px Manrope;margin:0 0 25px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.18em;color:#1974b7}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:25px}.stat,.panel{background:white;border:1px solid #e1e8ef;border-radius:11px;padding:22px;box-shadow:0 6px 20px #102b4e08}.stat strong{display:block;font:800 30px Manrope;color:#155d94}.stat span{font-size:13px;color:#68788a}.panel{margin:20px 0}.panel h2{font:700 20px Manrope;margin:0 0 15px}.btn{display:inline-block;background:#1769aa;color:white;border:0;border-radius:6px;padding:11px 17px;font-weight:700;cursor:pointer}.btn.secondary{background:#eaf2f8;color:#164d78}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;min-width:700px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid #e7edf2;vertical-align:top}th{color:#52677b;background:#f8fafc}td select{padding:7px;border:1px solid #ccd8e3;border-radius:5px}.vehicle-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.vehicle-form label,.login-card label{display:grid;gap:6px;font-size:13px;font-weight:700}.vehicle-form input,.vehicle-form select,.login-card input{padding:10px;border:1px solid #ccd8e3;border-radius:6px;font:14px 'DM Sans';width:100%}.vehicle-form .wide{grid-column:1/-1}.message{font-size:13px;color:#14764e}.login-page{min-height:100vh;display:grid;place-items:center;padding:20px}.login-card{background:white;padding:35px;border-radius:13px;width:min(100%,410px);box-shadow:0 15px 50px #102b4e15;display:grid;gap:16px}.login-card h1{margin:0}.login-card>a{font-size:13px;color:#1769aa}@media(max-width:850px){.sidebar{width:185px}.admin-main{padding:25px}.stats-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.admin-layout{display:block}.sidebar{width:100%;display:grid;grid-template-columns:repeat(2,1fr)}.admin-brand{grid-column:1/-1}.logout{margin:0}.admin-main{padding:20px}.stats-grid{grid-template-columns:1fr 1fr}.vehicle-form{grid-template-columns:1fr}.vehicle-form .wide{grid-column:auto}}
+
+/* VEHICLE BOOKING CALENDAR */
+
+.calendar-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.calendar-toolbar h2 {
+  font: 700 21px Manrope, sans-serif;
+  text-align: center;
+  margin: 0;
+  color: #155d94;
+}
+
+.calendar-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.calendar-filter select {
+  max-width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #ccd8e3;
+  border-radius: 6px;
+  font: 14px 'DM Sans', sans-serif;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid #e1e8ef;
+  border-left: 1px solid #e1e8ef;
+}
+
+.calendar-heading {
+  background: #102b4e;
+  color: white;
+  padding: 12px 5px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.calendar-day,
+.calendar-empty {
+  min-height: 115px;
+  padding: 8px;
+  border-right: 1px solid #e1e8ef;
+  border-bottom: 1px solid #e1e8ef;
+  background: #fff;
+}
+
+.calendar-day > strong {
+  display: block;
+  margin-bottom: 7px;
+  color: #155d94;
+  font-size: 14px;
+}
+
+.calendar-event {
+  padding: 7px;
+  margin-bottom: 5px;
+  border-radius: 5px;
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.calendar-event.pending {
+  background: #fff3d6;
+  border-left: 3px solid #e5a000;
+  color: #765000;
+}
+
+.calendar-event.approved {
+  background: #dff5e9;
+  border-left: 3px solid #16834e;
+  color: #145b38;
+}
+
+.calendar-legend {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #52677b;
+  margin-top: 18px;
+}
+
+.pending-dot,
+.approved-dot {
+  width: 11px;
+  height: 11px;
+  display: inline-block;
+  border-radius: 3px;
+}
+
+.pending-dot {
+  background: #e5a000;
+}
+
+.approved-dot {
+  background: #16834e;
+}
+
+@media(max-width: 700px) {
+  .calendar-day,
+  .calendar-empty {
+    min-height: 85px;
+    padding: 4px;
+  }
+
+  .calendar-event {
+    font-size: 9px;
+    padding: 4px;
+  }
+
+  .calendar-heading {
+    font-size: 11px;
+    padding: 9px 2px;
+  }
+
+  .calendar-toolbar h2 {
+    font-size: 16px;
+  }
+
+  .calendar-toolbar .btn {
+    padding: 8px;
+    font-size: 11px;
+  }
+}
+
+
+/* CLICKABLE CALENDAR UPGRADE */
+
+.calendar-day {
+  width: 100%;
+  text-align: left;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  border-top: 0;
+  border-left: 0;
+}
+
+.calendar-day:hover {
+  background: #edf6fd;
+}
+
+.calendar-day.selected-date {
+  background: #e5f2ff;
+  outline: 2px solid #1769aa;
+  outline-offset: -2px;
+}
+
+.calendar-count {
+  display: block;
+  font-size: 10px;
+  color: #1769aa;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.calendar-help {
+  font-size: 13px;
+  color: #68788a;
+}
+
+.selected-bookings {
+  margin-top: 25px;
+  padding: 20px;
+  background: #f8fafc;
+  border: 1px solid #e1e8ef;
+  border-radius: 10px;
+}
+
+.selected-bookings h2 {
+  font: 700 20px Manrope, sans-serif;
+  color: #155d94;
+}
+
+.booking-detail-card {
+  background: white;
+  padding: 17px;
+  margin: 12px 0;
+  border: 1px solid #e1e8ef;
+  border-left: 4px solid #1769aa;
+  border-radius: 8px;
+}
+
+.booking-detail-card h3 {
+  margin: 0 0 12px;
+  font: 700 17px Manrope, sans-serif;
+}
+
+.booking-detail-card p {
+  margin: 7px 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.calendar-status {
+  font-weight: 700;
+}
+
+.calendar-status.pending {
+  color: #a56c00;
+}
+
+.calendar-status.approved {
+  color: #16834e;
+}
+
+/* ==========================================
+   IBRAHIM TRANSPORT SERVICES
+   ADMIN BOOKING CALENDAR COLORS
+========================================== */
+
+/* PICK-UP UNIT = GREEN */
+#booking-calendar .calendar-event.pickup {
+    background: #dcfce7 !important;
+    color: #15803d !important;
+    border-left: 4px solid #16a34a !important;
+}
+
+/* RENTED = BLUE */
+#booking-calendar .calendar-event.occupied {
+    background: #dbeafe !important;
+    color: #1d4ed8 !important;
+    border-left: 4px solid #2563eb !important;
+}
+
+/* PULL-OUT UNIT = RED */
+#booking-calendar .calendar-event.pullout {
+    background: #fee2e2 !important;
+    color: #b91c1c !important;
+    border-left: 4px solid #dc2626 !important;
+}
+
+/* CALENDAR LEGEND */
+#booking-calendar .pickup-dot {
+    background: #16a34a !important;
+}
+
+#booking-calendar .occupied-dot {
+    background: #2563eb !important;
+}
+
+#booking-calendar .pullout-dot {
+    background: #dc2626 !important;
+}
+
+
+/* ==========================================
+   ADMIN DASHBOARD DESIGN POLISH
+========================================== */
+
+.admin-main {
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.sidebar > a {
+  color: #d9e8f5;
+  text-decoration: none;
+  transition: .2s ease;
+}
+
+.sidebar > a:hover {
+  transform: translateX(3px);
+}
+
+.stat,
+.panel {
+  border-radius: 14px;
+  transition: box-shadow .2s ease;
+}
+
+.stat:hover,
+.panel:hover {
+  box-shadow: 0 12px 30px rgba(16,43,78,.10);
+}
+
+.stat strong {
+  font-size: 32px;
+}
+
+.panel {
+  padding: 25px;
+}
+
+.table-wrap table tbody tr:hover {
+  background: #f5f9fd;
+}
+
+.calendar-day {
+  transition: background .15s ease;
+}
+
+.calendar-event {
+  font-weight: 600;
+}
+
+.booking-detail-card {
+  box-shadow: 0 4px 15px rgba(16,43,78,.04);
+}
+
+.btn {
+  transition: .2s ease;
+}
+
+.btn:hover {
+  filter: brightness(.92);
+  transform: translateY(-1px);
+}
+
+@media(max-width:850px) {
+  .sidebar {
+    position: relative;
+    height: auto;
+  }
+}
+
+@media(max-width:600px) {
+  .admin-main h1 {
+    font-size: 27px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .calendar-filter {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .calendar-filter select {
+    width: 100%;
+  }
+}

@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Messages | Ibrahim Transport Services</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #243044;
+    }
+
+    header {
+      background: #123b70;
+      color: white;
+      padding: 20px 25px;
+    }
+
+    header h2 {
+      margin: 0 0 10px;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .page-container {
+      width: 100%;
+      max-width: 1500px;
+      margin: 25px auto;
+      padding: 0 20px;
+    }
+
+    .messages-layout {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+      min-width: 0;
+    }
+
+    .panel h3 {
+      margin-top: 0;
+      color: #123b70;
+    }
+
+    #clientList {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .client {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #dce5f2;
+      border-radius: 9px;
+      background: white;
+      text-align: left;
+      cursor: pointer;
+      color: #243044;
+    }
+
+    .client:hover,
+    .client.active {
+      background: #eaf2fc;
+      border-color: #123b70;
+    }
+
+    .client strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .client small {
+      display: block;
+      color: #667085;
+      margin-top: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    .unread {
+      color: #b42318 !important;
+      font-weight: bold;
+    }
+
+    .chat-panel {
+      display: flex;
+      flex-direction: column;
+      min-height: 600px;
+    }
+
+    .chat-header {
+      padding-bottom: 15px;
+      border-bottom: 1px solid #e5e7eb;
+      margin-bottom: 15px;
+    }
+
+    .chat-header h3 {
+      margin: 0;
+    }
+
+    .chat-header p {
+      color: #667085;
+      font-size: 13px;
+      margin-bottom: 0;
+    }
+
+    .chat {
+      height: 420px;
+      min-height: 300px;
+      overflow-y: auto;
+      background: #f5f8fc;
+      border: 1px solid #e1e8f0;
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .empty-chat {
+      color: #667085;
+      text-align: center;
+      margin: auto;
+      line-height: 1.6;
+    }
+
+    .bubble {
+      max-width: 80%;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: white;
+      border: 1px solid #e1e8f0;
+      overflow-wrap: anywhere;
+      line-height: 1.5;
+    }
+
+    .bubble.admin {
+      align-self: flex-end;
+      background: #dcecff;
+      border-color: #c5dcf7;
+    }
+
+    .bubble small {
+      display: block;
+      color: #667085;
+      font-size: 11px;
+      margin-top: 7px;
+    }
+
+    .reply-area {
+      margin-top: 15px;
+    }
+
+    .reply-area label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #123b70;
+    }
+
+    .reply-form {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    textarea {
+      flex: 1;
+      min-width: 0;
+      min-height: 65px;
+      resize: vertical;
+      padding: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+
+    textarea:focus {
+      outline: 2px solid #93b9e7;
+      border-color: #123b70;
+    }
+
+    .send-button {
+      background: #123b70;
+      color: white;
+      border: none;
+      border-radius: 9px;
+      padding: 12px 22px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .send-button:hover:not(:disabled) {
+      background: #1c5598;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    #notice {
+      font-size: 13px;
+      color: #475467;
+      margin-top: 10px;
+    }
+
+    #notice.error {
+      color: #b42318;
+    }
+
+    @media (max-width: 750px) {
+      .messages-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .chat-panel {
+        min-height: 500px;
+      }
+
+      .chat {
+        height: 350px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .reply-form {
+        flex-direction: column;
+      }
+
+      .send-button {
+        min-height: 45px;
+      }
+
+      .bubble {
+        max-width: 95%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>IBRAHIM TRANSPORT SERVICES</h2>
+  <strong>ADMIN CUSTOMER MESSAGES</strong>
+  <p>
+    <a href="/admin/dashboard.html">← Back to Admin Dashboard</a>
+  </p>
+</header>
+
+<div class="page-container">
+
+  <main class="messages-layout">
+
+    <!-- LEFT SIDE: CLIENT LIST -->
+    <section class="panel">
+      <h3>💬 Client Conversations</h3>
+      <div id="clientList">Loading clients...</div>
+    </section>
+
+    <!-- RIGHT SIDE: ADMIN CHAT BOX -->
+    <section class="panel chat-panel">
+
+      <div class="chat-header">
+        <h3 id="chatTitle">Admin Chat Box</h3>
+        <p id="chatSubtitle">Select a client on the left to view messages and reply.</p>
+      </div>
+
+      <div id="chat" class="chat">
+        <div class="empty-chat">
+          <h3>Welcome, Admin!</h3>
+          <p>Select a client conversation to start chatting.</p>
+        </div>
+      </div>
+
+      <div class="reply-area">
+        <label for="replyText">Your Reply</label>
+
+        <form id="replyForm" class="reply-form">
+          <textarea
+            id="replyText"
+            maxlength="2000"
+            placeholder="Type your message to the client..."
+            required
+            disabled
+          ></textarea>
+
+          <button
+            type="submit"
+            class="send-button"
+            id="sendButton"
+            disabled
+          >
+            SEND MESSAGE
+          </button>
+        </form>
+
+        <p id="notice" aria-live="polite"></p>
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const clientList = document.getElementById("clientList");
+  const chat = document.getElementById("chat");
+  const chatTitle = document.getElementById("chatTitle");
+  const chatSubtitle = document.getElementById("chatSubtitle");
+  const replyForm = document.getElementById("replyForm");
+  const replyText = document.getElementById("replyText");
+  const sendButton = document.getElementById("sendButton");
+  const notice = document.getElementById("notice");
+
+  let selectedClient = null;
+  let selectedClientName = "";
+  let loadingConversation = false;
+
+  async function api(url, options = {}) {
+    const response = await fetch(url, {
+      credentials: "same-origin",
+      ...options,
+      headers: {
+        ...(options.body ? {
+          "Content-Type": "application/json"
+        } : {}),
+        ...(options.headers || {})
+      }
+    });
+
+    if (response.status === 401) {
+      window.location.href = "/admin/login.html";
+      throw new Error("Admin login required.");
+    }
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(data.error || "Something went wrong.");
+    }
+
+    return data;
+  }
+
+  function showNotice(message, isError = false) {
+    notice.textContent = message;
+    notice.className = isError ? "error" : "";
+  }
+
+  function addBubble(item) {
+    const bubble = document.createElement("div");
+
+    bubble.className =
+      "bubble " +
+      (item.sender_role === "admin" ? "admin" : "client");
+
+    const message = document.createElement("div");
+    message.textContent = item.message;
+
+    const time = document.createElement("small");
+    time.textContent =
+      (item.sender_role === "admin" ? "You (Admin)" : "Client") +
+      " · " + (item.created_at || "");
+
+    bubble.appendChild(message);
+    bubble.appendChild(time);
+
+    chat.appendChild(bubble);
+  }
+
+  async function loadClients() {
+    try {
+      const clients = await api("/api/admin/messages");
+
+      clientList.replaceChildren();
+
+      if (!Array.isArray(clients) || clients.length === 0) {
+        clientList.textContent = "No client accounts found yet.";
+        return;
+      }
+
+      clients.forEach(client => {
+        const button = document.createElement("button");
+        button.type = "button";
+
+        button.className =
+          "client" +
+          (Number(selectedClient) === Number(client.client_id)
+            ? " active"
+            : "");
+
+        const name = document.createElement("strong");
+        name.textContent = client.full_name || "Client";
+
+        const email = document.createElement("small");
+        email.textContent = client.email || "";
+
+        const lastMessage = document.createElement("small");
+        lastMessage.textContent =
+          client.last_message || "No messages yet";
+
+        button.append(name, email, lastMessage);
+
+        if (Number(client.unread_count) > 0) {
+          const unread = document.createElement("small");
+          unread.className = "unread";
+          unread.textContent =
+            client.unread_count + " unread message(s)";
+          button.appendChild(unread);
+        }
+
+        button.addEventListener("click", () => {
+          openConversation(
+            client.client_id,
+            client.full_name || "Client"
+          );
+        });
+
+        clientList.appendChild(button);
+      });
+
+    } catch (error) {
+      clientList.textContent = error.message;
+    }
+  }
+
+  async function openConversation(clientId, name) {
+    selectedClient = Number(clientId);
+    selectedClientName = name;
+
+    chatTitle.textContent = name;
+    chatSubtitle.textContent = "Conversation with your client";
+
+    replyText.disabled = false;
+    sendButton.disabled = false;
+
+    showNotice("");
+
+    await loadClients();
+    await loadConversation();
+
+    replyText.focus();
+  }
+
+  async function loadConversation() {
+    if (!selectedClient || loadingConversation) return;
+
+    loadingConversation = true;
+
+    try {
+      const result = await api(
+        "/api/admin/messages/" + selectedClient
+      );
+
+      if (Number(selectedClient) !== Number(result.client_id || selectedClient)) {
+        return;
+      }
+
+      chat.replaceChildren();
+
+      if (!Array.isArray(result.messages) || result.messages.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-chat";
+        empty.textContent =
+          "No messages yet. You can send the first message to this client.";
+        chat.appendChild(empty);
+      } else {
+        result.messages.forEach(addBubble);
+      }
+
+      chat.scrollTop = chat.scrollHeight;
+
+    } catch (error) {
+      showNotice(error.message, true);
+    } finally {
+      loadingConversation = false;
+    }
+  }
+
+  replyForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    if (!selectedClient) {
+      showNotice("Please select a client first.", true);
+      return;
+    }
+
+    const message = replyText.value.trim();
+
+    if (!message) {
+      showNotice("Please type a message first.", true);
+      return;
+    }
+
+    sendButton.disabled = true;
+    showNotice("Sending message...");
+
+    try {
+      await api("/api/admin/messages/" + selectedClient, {
+        method: "POST",
+        body: JSON.stringify({ message })
+      });
+
+      replyText.value = "";
+
+      showNotice("Message sent successfully!");
+
+      await loadConversation();
+      await loadClients();
+
+    } catch (error) {
+      showNotice(error.message, true);
+    } finally {
+      sendButton.disabled = false;
+    }
+  });
+
+  async function refresh() {
+    await loadClients();
+
+    if (selectedClient) {
+      await loadConversation();
+    }
+  }
+
+  refresh();
+
+  setInterval(refresh, 5000);
+</script>
+
+</body>
+</html>

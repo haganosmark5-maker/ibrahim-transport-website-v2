@@ -1,0 +1,631 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2342">
+
+  <title>Book a Vehicle | Ibrahim Transport Services</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+
+  <a class="brand" href="/">
+    IBRAHIM
+    <span>TRANSPORT SERVICES</span>
+  </a>
+
+  <nav aria-label="Main navigation">
+    <a href="/">Home</a>
+    <a href="/vehicles.html">Vehicles</a>
+    <a href="/about.html">About</a>
+    <a href="/contact.html">Contact</a>
+    <a class="nav-cta active" href="/booking.html">Book Now</a>
+  </nav>
+
+</header>
+
+
+<main class="booking-page">
+
+  <!-- BOOKING FORM INTRODUCTION -->
+  <div class="booking-intro booking-intro-top">
+    <span class="eyebrow">BOOKING FORM</span>
+    <h2>Reservation Information</h2>
+    <p>
+      Please provide accurate information.
+      Fields marked with * are required.
+    </p>
+  </div>
+
+  <!-- BOOKING HERO -->
+  <section class="booking-hero">
+
+    <div class="booking-hero-content">
+
+      <span class="booking-tag">
+        <span class="booking-tag-dot"></span>
+        RESERVATION REQUEST
+      </span>
+
+      <h1>
+        Book Your
+        <span>Preferred Ride.</span>
+      </h1>
+
+      <p>
+        Complete the booking form below and let us help
+        you plan a comfortable and convenient journey.
+      </p>
+
+      <div class="booking-benefits">
+        <div><span>✓</span> Easy booking process</div>
+        <div><span>✓</span> Multiple vehicle options</div>
+        <div><span>✓</span> Booking assistance</div>
+      </div>
+
+    </div>
+
+    <div class="booking-hero-decoration">
+      <div class="booking-decoration-card">
+        <span>YOUR JOURNEY</span>
+        <strong>Starts Here.</strong>
+        <small>Ibrahim Transport Services</small>
+      </div>
+    </div>
+
+  </section>
+
+
+  <section class="booking-layout">
+
+    <div class="booking-main">
+
+      
+
+
+      
+<form id="booking-form" class="form-card booking-form" enctype="multipart/form-data">
+
+  <div class="booking-progress">
+  <div class="booking-progress-heading">
+    <span id="booking-step-label">Step 1 of 5</span>
+    <strong id="booking-step-title">Personal Information</strong>
+  </div>
+
+  <div class="booking-progress-track">
+    <div id="booking-progress-bar"></div>
+  </div>
+
+  <div class="booking-progress-labels">
+    <span>Personal</span>
+    <span>Vehicle</span>
+    <span>Trip</span>
+    <span>Documents</span>
+    <span>Review</span>
+  </div>
+</div>
+<div class="booking-step" data-step="0">
+  <!-- 01 PERSONAL INFORMATION -->
+  <section class="booking-form-section">
+    <div class="booking-section-heading">
+      <span class="booking-section-number">01</span>
+      <div>
+        <h2>Your Information</h2>
+        <p>Confirm your contact and personal details.</p>
+      </div>
+    </div>
+
+    <div class="booking-fields">
+      <label>
+        Full Name *
+        <input type="text" id="customer-name" name="customer_name"
+          required maxlength="100" autocomplete="name" readonly
+          placeholder="Loading your account...">
+      </label>
+
+      <label>
+        Contact Number *
+        <input type="tel" name="phone" required maxlength="30"
+          autocomplete="tel" placeholder="09XX XXX XXXX">
+      </label>
+
+      <label class="full-width">
+        Complete Home Address *
+        <textarea name="address" required rows="2"
+          autocomplete="street-address"
+          placeholder="House number, street, barangay, city and province"></textarea>
+      </label>
+
+      <label>
+        Email Address
+        <input type="email" id="customer-email" name="email"
+          autocomplete="email" readonly
+          placeholder="Loading your account...">
+      </label>
+
+      <label>
+        Employment Status *
+        <select name="employment_status" id="employment-status" required>
+          <option value="">Select your status</option>
+          <option value="Employed">Employed</option>
+          <option value="Self-employed">Self-employed</option>
+          <option value="Unemployed">Not employed</option>
+        </select>
+      </label>
+
+      <label class="full-width">
+        Employer / Business Name
+        <input type="text" name="employer_business"
+          placeholder="Enter company or business name">
+      </label>
+
+      <div id="company-id-field" class="full-width">
+        <label>
+          Company ID (if employed)
+          <input type="file" name="company_id"
+            accept="image/jpeg,image/png,image/webp">
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <div class="booking-divider"></div>
+  <div class="booking-step-navigation">
+    <span></span>
+    <button type="button" class="btn next-step">Next Step →</button>
+  </div>
+</div>
+<div class="booking-step" data-step="1">
+  
+<!-- 02 VEHICLE AND SCHEDULE -->
+<section class="booking-form-section">
+  <div class="booking-section-heading">
+    <span class="booking-section-number">02</span>
+    <div>
+      <h2>Vehicle & Rental Schedule</h2>
+      <p>Choose your preferred vehicle and travel dates.</p>
+    </div>
+  </div>
+
+  <div class="booking-fields">
+
+    <label class="full-width">
+      Select Your Preferred Vehicle *
+      <select name="vehicle_id" id="vehicle-select" required>
+        <option value="">Loading available vehicles...</option>
+      </select>
+      <small>Choose the vehicle you would like to rent.</small>
+    </label>
+
+    <label>
+      Pick-up Date *
+      <input type="date" name="pickup_date" required>
+    </label>
+
+    <label>
+      Pick-up Time *
+      <select name="pickup_time" required>
+        <option value="">Select pick-up time</option>
+        <option value="06:00">6:00 AM</option>
+        <option value="07:00">7:00 AM</option>
+        <option value="08:00">8:00 AM</option>
+        <option value="09:00">9:00 AM</option>
+        <option value="10:00">10:00 AM</option>
+        <option value="11:00">11:00 AM</option>
+        <option value="12:00">12:00 PM</option>
+        <option value="13:00">1:00 PM</option>
+        <option value="14:00">2:00 PM</option>
+        <option value="15:00">3:00 PM</option>
+        <option value="16:00">4:00 PM</option>
+        <option value="17:00">5:00 PM</option>
+        <option value="18:00">6:00 PM</option>
+        <option value="19:00">7:00 PM</option>
+        <option value="20:00">8:00 PM</option>
+        <option value="21:00">9:00 PM</option>
+        <option value="22:00">10:00 PM</option>
+      </select>
+    </label>
+
+    <label>
+      Return / Pull-out Date *
+      <input type="date" name="return_date" required>
+    </label>
+
+    <label>
+      Pull-out Time *
+      <select name="pullout_time" required>
+        <option value="">Select pull-out time</option>
+        <option value="06:00">6:00 AM</option>
+        <option value="07:00">7:00 AM</option>
+        <option value="08:00">8:00 AM</option>
+        <option value="09:00">9:00 AM</option>
+        <option value="10:00">10:00 AM</option>
+        <option value="11:00">11:00 AM</option>
+        <option value="12:00">12:00 PM</option>
+        <option value="13:00">1:00 PM</option>
+        <option value="14:00">2:00 PM</option>
+        <option value="15:00">3:00 PM</option>
+        <option value="16:00">4:00 PM</option>
+        <option value="17:00">5:00 PM</option>
+        <option value="18:00">6:00 PM</option>
+        <option value="19:00">7:00 PM</option>
+        <option value="20:00">8:00 PM</option>
+        <option value="21:00">9:00 PM</option>
+        <option value="22:00">10:00 PM</option>
+      </select>
+    </label>
+
+    <label>
+      Rental Duration
+      <input type="number" name="rental_days" id="rental-days"
+        min="1" readonly required
+        placeholder="Automatically calculated">
+      <small>Calculated using your pick-up and return dates.</small>
+    </label>
+
+    <label class="full-width">
+      Pick-up Location *
+      <input type="text" name="pickup_location" required
+        placeholder="Where should we deliver or meet you?">
+    </label>
+
+    <label class="full-width">
+      Rental Option *
+      <select name="rental_type" required>
+        <option value="">Choose your rental option</option>
+        <option value="Self-drive">Self-drive</option>
+        <option value="With driver">With driver</option>
+      </select>
+    </label>
+
+  </div>
+
+  <div class="rental-fees-panel full-width">
+    <h3>Rental Fees</h3>
+
+    <div class="rental-fee-row">
+      <span>Carwash Fee</span>
+      <strong id="client-carwash-fee">Select a vehicle</strong>
+    </div>
+
+    <div class="rental-fee-row">
+      <span>Delivery Fee</span>
+      <strong>Subject to confirmation</strong>
+    </div>
+
+    <p class="rental-fee-note">
+      Delivery within Ormoc City proper is FREE.
+      Locations outside Ormoc City proper may have an additional
+      delivery fee based on distance. Our team will confirm the amount.
+    </p>
+  </div>
+</section>
+
+<div class="booking-divider"></div>
+
+<div class="booking-step-navigation">
+  <button type="button" class="btn back-step">← Back</button>
+  <button type="button" class="btn next-step">Next Step →</button>
+</div>
+
+</div>
+<div class="booking-step" data-step="2">
+  <!-- 03 TRIP INFORMATION -->
+  <section class="booking-form-section">
+    <div class="booking-section-heading">
+      <span class="booking-section-number">03</span>
+      <div>
+        <h2>Trip Information</h2>
+        <p>Help us understand your travel plans.</p>
+      </div>
+    </div>
+
+    <div class="booking-fields">
+      <label class="full-width">
+        Purpose of Rental *
+        <textarea name="purpose" required rows="2"
+          placeholder="Example: Family vacation, business trip, personal travel..."></textarea>
+      </label>
+
+      <label class="full-width">
+        Destinations / Travel Route *
+        <textarea name="destinations" required rows="3"
+          placeholder="Example: Ormoc City – Tacloban – Biliran – Ormoc City"></textarea>
+        <small>Please list the places you plan to visit.</small>
+      </label>
+    </div>
+  </section>
+
+  <div class="booking-divider"></div>
+<div class="booking-step-navigation">
+  <button type="button" class="btn back-step">← Back</button>
+  <button type="button" class="btn next-step">Next Step →</button>
+</div>
+</div>
+<div class="booking-step" data-step="3">
+  <!-- 04 DOCUMENT REQUIREMENTS -->
+  <section class="booking-form-section">
+    <div class="booking-section-heading">
+      <span class="booking-section-number">04</span>
+      <div>
+        <h2>Required Documents</h2>
+        <p>Upload the documents needed for booking verification.</p>
+      </div>
+    </div>
+
+    <div class="document-notice">
+      <strong>Before uploading</strong>
+      <p>
+        Please upload clear and readable images.
+        Accepted formats: JPG, PNG and WEBP.
+        Maximum file size: 5 MB per file.
+      </p>
+    </div>
+
+    <div class="booking-fields">
+      <label class="upload-field">
+        Driver's License *
+        <input type="file" name="drivers_license" required
+          accept="image/jpeg,image/png,image/webp">
+      </label>
+
+      <label class="upload-field">
+        Government ID No. 1 *
+        <input type="file" name="government_id_1" required
+          accept="image/jpeg,image/png,image/webp">
+      </label>
+
+      <label class="upload-field">
+        Government ID No. 2 *
+        <input type="file" name="government_id_2" required
+          accept="image/jpeg,image/png,image/webp">
+      </label>
+
+      <label class="upload-field">
+        Selfie Holding Your ID *
+        <input type="file" name="selfie_with_id" required
+          accept="image/jpeg,image/png,image/webp">
+      </label>
+
+      <label class="full-width">
+        Facebook Profile Link *
+        <input type="url" name="facebook_account" required
+          placeholder="https://www.facebook.com/yourprofile">
+        <small>Provide your Facebook profile link for verification.</small>
+      </label>
+    </div>
+  </section>
+
+  <div class="booking-divider"></div>
+<div class="booking-step-navigation">
+  <button type="button" class="btn back-step">← Back</button>
+  <button type="button" class="btn next-step">Next Step →</button>
+</div>
+</div>
+<div class="booking-step" data-step="4">
+  <!-- 05 RESERVATION FEE -->
+  <section class="booking-form-section">
+    <div class="booking-section-heading">
+      <span class="booking-section-number">05</span>
+      <div>
+        <h2>Reservation Fee & Agreement</h2>
+        <p>Please review the reservation policy before proceeding.</p>
+      </div>
+    </div>
+
+    <div class="reservation-panel">
+      <div class="reservation-panel-top">
+        <span>REQUIRED RESERVATION FEE</span>
+        <span class="reservation-icon">₱</span>
+      </div>
+
+      <div class="reservation-amount">₱500.00</div>
+
+      <h3>Secure Your Requested Schedule</h3>
+      <p>
+        A ₱500 reservation fee is required to secure your requested
+        vehicle and schedule, subject to booking approval.
+      </p>
+
+      <div class="reservation-warning">
+        <strong>Non-refundable reservation fee</strong>
+        <p>
+          If you cancel your reservation, the ₱500 reservation fee
+          will not be refunded. Please review your booking details
+          carefully before making payment.
+        </p>
+      </div>
+
+      <p>
+        Contact our team for payment instructions.
+        Your booking is not confirmed until payment is verified
+        and your reservation is approved.
+      </p>
+    </div>
+
+    <label class="agreement-field">
+      <input type="checkbox" name="reservation_fee_agreement"
+        value="yes" required>
+      <span>
+        I have read and understood the ₱500 non-refundable
+        reservation fee policy.
+      </span>
+    </label>
+
+    <label>
+      Additional Message (Optional)
+      <textarea name="message" rows="3"
+        placeholder="Any special requests or additional information?"></textarea>
+    </label>
+  </section>
+
+  <div class="booking-divider"></div>
+
+  <!-- 06 PRIVACY -->
+  <section class="booking-form-section">
+    <div class="booking-section-heading">
+      <span class="booking-section-number">06</span>
+      <div>
+        <h2>Privacy & Consent</h2>
+        <p>Review how your submitted information will be used.</p>
+      </div>
+    </div>
+
+    <div class="privacy-panel">
+      <strong>Protection of Personal Information</strong>
+      <p>
+        The personal information and documents requested are intended
+        for booking verification and approval. Access should be
+        limited to authorized personnel. Please review the company's
+        privacy policy before submitting personal information or
+        identification documents.
+      </p>
+    </div>
+
+<label class="agreement-field">
+  <input type="checkbox" name="privacy_consent"
+    value="yes" required>
+  <span>
+    I understand and agree to the collection and use of my
+    information for vehicle reservation and verification.
+  </span>
+</label>
+</section>
+
+<div class="booking-step-navigation">
+  <button type="button" class="btn back-step">← Back</button>
+  <span></span>
+</div>
+
+<!-- SUBMIT -->
+<div class="booking-submit-area">
+  <p>
+    Please review all your details before submitting your
+    reservation request.
+  </p>
+
+  <button class="btn booking-submit-btn" type="submit" disabled>
+    Verifying Account...
+  </button>
+
+  <p id="booking-message" class="form-message"
+    role="status" aria-live="polite"></p>
+</div>
+
+</div> <!-- END OF FINAL BOOKING STEP -->
+
+</form>
+
+
+    </div>
+
+
+    <!-- BOOKING SIDEBAR -->
+
+    <aside class="booking-sidebar">
+
+      <div class="booking-sidebar-card">
+
+        <span class="eyebrow">NEED ASSISTANCE?</span>
+
+        <h3>We're here to help.</h3>
+
+        <p>
+          Have questions about our vehicles, rental options,
+          or booking process? Contact our team.
+        </p>
+
+        <a
+          class="booking-contact-link"
+          href="tel:09457626580"
+        >
+          <span>☎</span>
+          <span>
+            <small>Call / Text</small>
+            <strong>0945 762 6580</strong>
+          </span>
+        </a>
+
+        <div class="booking-sidebar-divider"></div>
+
+        <div class="booking-sidebar-location">
+          <span>⌖</span>
+          <div>
+            <strong>Our Location</strong>
+            <p>Ormoc City, Leyte, Philippines</p>
+          </div>
+        </div>
+
+      </div>
+
+
+      <div class="booking-sidebar-card booking-help-card">
+
+        <span class="eyebrow">BOOKING CHECKLIST</span>
+
+        <h3>Before you submit</h3>
+
+        <ul>
+          <li>Complete your personal information</li>
+          <li>Choose your preferred vehicle</li>
+          <li>Confirm your rental dates</li>
+          <li>Prepare required documents</li>
+          <li>Review the reservation fee policy</li>
+        </ul>
+
+      </div>
+
+    </aside>
+
+  </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="modern-footer">
+
+  <div class="footer-content">
+
+    <strong>IBRAHIM TRANSPORT SERVICES</strong>
+
+    <p>
+      Transport Solutions for Businesses in Leyte
+    </p>
+
+    <p>
+      Call/Text: 0945 762 6580 · Ormoc City, Leyte
+    </p>
+
+  </div>
+
+  <div class="footer-bottom">
+    © <span class="year"></span> Ibrahim Transport Services.
+    All rights reserved.
+  </div>
+
+</footer>
+
+
+
+
+
+<!-- EXISTING BOOKING JAVASCRIPT -->
+
+<script src="/js/script.js"></script>
+
+</body>
+</html>

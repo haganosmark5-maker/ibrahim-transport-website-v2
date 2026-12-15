@@ -1,0 +1,30 @@
+
+# Node.js dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Private customer documents and uploads
+backend/private-uploads/
+private-uploads/
+
+# Database files
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+npm-debug.log*
+
+# Windows and macOS files
+Thumbs.db
+.DS_Store
+
+# VS Code workspace settings
+.vscode/

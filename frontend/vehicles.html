@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Our Fleet | Ibrahim Transport Services</title>
+
+  <meta
+    name="description"
+    content="Explore the vehicle rental fleet of Ibrahim Transport Services in Ormoc City and Leyte."
+  >
+
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="fleet-page">
+
+  <!-- HEADER -->
+  <header class="site-header">
+
+    <a class="brand" href="/">
+      IBRAHIM
+      <span>TRANSPORT SERVICES</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      id="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-nav"
+    >
+      ☰
+    </button>
+
+    <nav class="main-nav" id="main-nav">
+      <a href="/">Home</a>
+      <a class="active" href="/vehicles.html">Vehicles</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a class="nav-cta" href="/booking.html">Book Now</a>
+    </nav>
+
+  </header>
+
+
+  <!-- FLEET HERO -->
+  <section class="fleet-hero">
+
+    <div class="fleet-hero-content">
+
+      <p class="fleet-eyebrow">IBRAHIM TRANSPORT SERVICES</p>
+
+      <h1>
+        Find the Right Vehicle
+        <span>For Your Journey.</span>
+      </h1>
+
+      <p>
+        From comfortable city cars to spacious family vehicles and vans,
+        we have transport solutions for your travel and business needs.
+      </p>
+
+      <div class="fleet-hero-actions">
+        <a href="#our-fleet" class="btn fleet-primary-btn">
+          Explore Our Fleet
+        </a>
+
+        <a href="tel:09457626580" class="fleet-call-btn">
+          Call 0945 762 6580
+        </a>
+      </div>
+
+    </div>
+
+    <div class="fleet-hero-decoration">
+      <span>YOUR JOURNEY.</span>
+      <strong>OUR PRIORITY.</strong>
+    </div>
+
+  </section>
+
+
+  <!-- VEHICLE LISTING -->
+  <main id="our-fleet" class="section fleet-section">
+
+    <div class="section-heading fleet-heading">
+
+      <p class="eyebrow">OUR VEHICLES</p>
+
+      <h2>Explore Our Fleet</h2>
+
+      <p>
+        Choose a vehicle that fits your trip. Search our fleet,
+        compare vehicle types, and send your booking request.
+      </p>
+
+    </div>
+
+
+    <!-- SEARCH -->
+    <div class="fleet-search-panel">
+
+      <div class="fleet-search-box">
+
+        <span aria-hidden="true">⌕</span>
+
+        <input
+          type="search"
+          id="vehicle-search"
+          placeholder="Search vehicle name or category..."
+          aria-label="Search vehicles"
+        >
+
+      </div>
+
+      <p class="fleet-search-hint">
+        Find your preferred vehicle quickly.
+      </p>
+
+    </div>
+
+
+    <!-- CATEGORY FILTERS -->
+    <div class="fleet-filter-section">
+
+      <div class="fleet-filter-heading">
+        <h3>Vehicle Categories</h3>
+        <span>Choose your preferred type</span>
+      </div>
+
+      <div
+        id="vehicle-category-filters"
+        class="fleet-category-filters"
+      >
+        <button
+          type="button"
+          class="fleet-filter-btn active"
+          data-category="all"
+        >
+          All Vehicles
+        </button>
+      </div>
+
+    </div>
+
+
+    <!-- VEHICLE COUNT -->
+    <div class="fleet-results-heading">
+
+      <h3>Available Fleet</h3>
+
+      <span id="vehicle-count" aria-live="polite">
+        Loading vehicles...
+      </span>
+
+    </div>
+
+
+    <!-- DYNAMIC VEHICLE CARDS -->
+    <div id="all-vehicles" class="vehicle-grid fleet-grid">
+
+      <p>Loading our vehicles...</p>
+
+    </div>
+
+
+    <!-- CONTACT CTA -->
+    <div class="fleet-bottom-cta">
+
+      <div>
+        <p class="eyebrow">NEED HELP CHOOSING?</p>
+
+        <h2>Let Us Help You Find the Right Ride.</h2>
+
+        <p>
+          Contact our team for vehicle information, rental rates,
+          and availability.
+        </p>
+      </div>
+
+      <a href="/contact.html" class="btn">
+        Contact Us
+      </a>
+
+    </div>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    <strong>IBRAHIM TRANSPORT SERVICES</strong>
+
+    <p>Transport Solutions for Businesses in Leyte</p>
+
+    <p>Call/Text: 0945 762 6580 · Ormoc City, Leyte</p>
+
+    <small>
+      © <span class="year"></span> Ibrahim Transport Services.
+      All rights reserved.
+    </small>
+
+  </footer>
+
+
+  <script src="/js/script.js"></script>
+
+</body>
+</html>

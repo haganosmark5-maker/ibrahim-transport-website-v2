@@ -1,0 +1,1495 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard | Ibrahim Transport Services</title>
+  <link rel="stylesheet" href="/css/style.css">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f3f6fb;
+      font-family: Arial, sans-serif;
+      color: #243044;
+    }
+
+    header {
+      background: #123b70;
+      color: white;
+      padding: 18px 20px;
+    }
+
+    .header-content {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    header h2 { margin: 0; font-size: 20px; }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .header-actions a,
+    .header-actions button {
+      padding: 9px 13px;
+      border: 1px solid white;
+      border-radius: 6px;
+      color: white;
+      background: transparent;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 18px;
+    }
+
+    .welcome-card,
+    .booking-card {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,.05);
+      margin-bottom: 22px;
+    }
+
+    .welcome-card h1 {
+      margin: 0 0 8px;
+      color: #123b70;
+      font-size: 25px;
+    }
+
+    .welcome-card p {
+      margin: 5px 0;
+      color: #667085;
+    }
+
+    .section-heading {
+      margin: 25px 0 15px;
+      color: #123b70;
+      font-size: 21px;
+    }
+
+    .booking-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #e7eaf0;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .booking-top h3 {
+      margin: 0;
+      color: #123b70;
+      font-size: 19px;
+    }
+
+    .booking-id {
+      color: #777;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      background: #fff1cc;
+      color: #8a5a00;
+    }
+
+    .status.approved,
+    .status.confirmed {
+      background: #d9f7e5;
+      color: #176b3a;
+    }
+
+    .status.cancelled,
+    .status.rejected {
+      background: #ffe0e0;
+      color: #a12626;
+    }
+
+    .status.completed {
+      background: #e3e9f5;
+      color: #344b72;
+    }
+
+    .status.pending {
+      background: #fff1cc;
+      color: #8a5a00;
+    }
+
+    .booking-details {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .detail {
+      padding: 12px;
+      background: #f7f9fc;
+      border-radius: 7px;
+      overflow-wrap: anywhere;
+    }
+
+    .detail small {
+      display: block;
+      margin-bottom: 6px;
+      color: #777;
+      font-size: 12px;
+    }
+
+    .detail strong {
+      font-size: 14px;
+      color: #26364d;
+    }
+
+    .payment-section {
+      margin-top: 18px;
+      padding: 18px;
+      background: #f0f5fc;
+      border-radius: 8px;
+    }
+
+    .payment-section h4 {
+      margin: 0 0 12px;
+      color: #123b70;
+    }
+
+    .payment-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 8px 0;
+      font-size: 14px;
+    }
+
+    .payment-paid {
+      color: #168044;
+      font-weight: bold;
+    }
+
+    .payment-unpaid {
+      color: #b56a00;
+      font-weight: bold;
+    }
+
+    .payment-form {
+      margin-top: 18px;
+      padding: 18px;
+      background: white;
+      border: 1px solid #dce5f2;
+      border-radius: 8px;
+    }
+
+    .payment-form h4 {
+      margin: 0 0 8px;
+      color: #123b70;
+    }
+
+    .form-note {
+      color: #667085;
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 0 0 15px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 13px;
+      font-weight: bold;
+      color: #344054;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+      background: white;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: 2px solid #b7d2f5;
+      border-color: #123b70;
+    }
+
+    .submit-payment {
+      margin-top: 15px;
+      padding: 12px 18px;
+      background: #123b70;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .submit-payment:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .payment-message {
+      margin-top: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .message-success { color: #168044; }
+    .message-error { color: #b42318; }
+
+    .history-list {
+      margin-top: 18px;
+      padding-top: 15px;
+      border-top: 1px solid #dce5f2;
+    }
+
+    .history-item {
+      background: white;
+      border: 1px solid #e3e9f2;
+      border-radius: 7px;
+      padding: 13px;
+      margin-top: 10px;
+      overflow-wrap: anywhere;
+    }
+
+    .history-item p {
+      margin: 6px 0;
+      font-size: 13px;
+    }
+
+    .history-item a {
+      color: #123b70;
+      font-weight: bold;
+    }
+
+    .empty-state,
+    .error-state {
+      padding: 35px 20px;
+      text-align: center;
+      background: white;
+      border-radius: 12px;
+      color: #667085;
+    }
+
+    .empty-state a {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 11px 18px;
+      border-radius: 7px;
+      background: #123b70;
+      color: white;
+      text-decoration: none;
+    }
+
+    .loading {
+      padding: 30px;
+      text-align: center;
+      color: #667085;
+    }
+
+    footer {
+      padding: 25px 15px;
+      text-align: center;
+      color: #777;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .booking-details,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome-card h1 { font-size: 21px; }
+      .container { margin-top: 20px; }
+    }
+
+.notice-success {
+  background: #e5f8ed;
+  color: #176b3a;
+  border: 1px solid #a9e5bf;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 15px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: bold;
+}
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-content">
+    <h2>IBRAHIM TRANSPORT SERVICES</h2>
+
+    <div class="header-actions">
+      <a href="/">Home</a>
+      <a href="/booking.html">Book a Vehicle</a>
+      <a href="/client/messages">💬 Messages / Contact Support</a>
+      <button id="logoutButton" type="button">Log Out</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="welcome-card">
+    <h1>My Dashboard</h1>
+    <p>Welcome, <strong id="clientName">Loading...</strong></p>
+    <p id="clientEmail"></p>
+    <p>Manage your bookings, submit reservation payments, and request rental extensions here.</p>
+  </section>
+
+  <h2 class="section-heading">My Rental Bookings</h2>
+
+  <div id="bookingsContainer">
+    <div class="loading">Loading your bookings...</div>
+  </div>
+
+</main>
+
+<footer>
+  <p>© Ibrahim Transport Services – Ormoc City</p>
+  <p>TRANSPORT SOLUTIONS FOR BUSINESSES IN LEYTE</p>
+  <p>Call/Text: 0945 762 6580</p>
+</footer>
+
+<script>
+  const clientName = document.getElementById("clientName");
+  const clientEmail = document.getElementById("clientEmail");
+  const bookingsContainer = document.getElementById("bookingsContainer");
+  const logoutButton = document.getElementById("logoutButton");
+
+ let paymentSubmissions = [];
+let extensionRequests = [];
+let extensionPaymentSubmissions = [];
+
+  // ==========================================
+  // HELPER FUNCTIONS
+  // ==========================================
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[character]);
+  }
+
+  function formatDate(value) {
+    if (!value) return "Not specified";
+
+    const date = new Date(value + "T00:00:00");
+
+    if (Number.isNaN(date.getTime())) return value;
+
+    return date.toLocaleDateString("en-PH", {
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+  }
+
+  function formatCurrency(value) {
+    const amount = Number(value);
+
+    if (!Number.isFinite(amount)) return "Not specified";
+
+    return amount.toLocaleString("en-PH", {
+      style: "currency",
+      currency: "PHP"
+    });
+  }
+
+  function statusClass(value) {
+    const status = String(value || "").toLowerCase();
+
+    if (status.includes("approv")) return "approved";
+    if (status.includes("confirm")) return "confirmed";
+    if (status.includes("cancel")) return "cancelled";
+    if (status.includes("reject")) return "rejected";
+    if (status.includes("complet")) return "completed";
+    if (status.includes("pending")) return "pending";
+
+    return "";
+  }
+
+  function submissionsForBooking(bookingId) {
+    return paymentSubmissions.filter(item =>
+      Number(item.booking_id) === Number(bookingId)
+    );
+  }
+
+  // ==========================================
+  // LOAD PAYMENT SUBMISSIONS
+  // ==========================================
+
+  async function loadPaymentSubmissions() {
+    const response = await fetch("/api/client/payment-submissions", {
+      credentials: "same-origin"
+    });
+
+    if (response.status === 401) {
+      window.location.href = "/client/login";
+      return [];
+    }
+
+    if (!response.ok) {
+      throw new Error("Unable to load payment submission history.");
+    }
+
+    const result = await response.json();
+    return Array.isArray(result) ? result : [];
+  }
+// ==========================================
+// LOAD EXTENSION PAYMENT SUBMISSIONS
+// ==========================================
+
+
+async function loadExtensionPaymentSubmissions() {
+  const response = await fetch("/api/client/extension-payment-submissions", {
+    credentials: "same-origin"
+  });
+
+  if (response.status === 401) {
+    window.location.href = "/client/login";
+    return [];
+  }
+
+  if (!response.ok) {
+    throw new Error("Failed to load extension payment history.");
+  }
+
+  const result = await response.json();
+
+  // Support both array responses and { success, submissions } responses.
+  if (Array.isArray(result)) {
+    return result;
+  }
+
+  return Array.isArray(result.submissions)
+    ? result.submissions
+    : [];
+}
+
+  // ==========================================
+  // LOAD EXTENSION REQUESTS
+  // ==========================================
+
+  async function loadExtensionRequests() {
+    const response = await fetch("/api/client/extension-requests", {
+      credentials: "same-origin"
+    });
+
+    if (response.status === 401) {
+      window.location.href = "/client/login";
+      return [];
+    }
+
+    if (!response.ok) {
+      throw new Error("Failed to load extension requests.");
+    }
+
+    const result = await response.json();
+    return Array.isArray(result) ? result : [];
+  }
+
+  // ==========================================
+  // RENDER PAYMENT HISTORY
+  // ==========================================
+
+  function renderPaymentHistory(booking) {
+    const submissions = submissionsForBooking(booking.id);
+
+    if (!submissions.length) {
+      return `
+        <div class="history-list">
+          <h4>Payment Submission History</h4>
+          <p class="form-note">You have not submitted a payment for this booking yet.</p>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="history-list">
+        <h4>Payment Submission History</h4>
+
+        ${submissions.map(item => `
+          <div class="history-item">
+            <div class="payment-row">
+              <strong>${escapeHTML(formatCurrency(item.amount))}</strong>
+              <span class="status ${statusClass(item.status)}">
+                ${escapeHTML(item.status || "Pending Verification")}
+              </span>
+            </div>
+
+            <p><strong>Method:</strong> ${escapeHTML(item.payment_method || "Not specified")}</p>
+            <p><strong>Payment Date:</strong> ${escapeHTML(formatDate(item.payment_date))}</p>
+            <p><strong>Reference:</strong> ${escapeHTML(item.reference_number || "Not specified")}</p>
+            <p><strong>Submitted:</strong> ${escapeHTML(item.created_at || "Not specified")}</p>
+
+            ${item.admin_note ? `
+              <p><strong>Admin Note:</strong> ${escapeHTML(item.admin_note)}</p>
+            ` : ""}
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  // ==========================================
+  // RENDER PAYMENT FORM
+  // ==========================================
+
+  function renderPaymentForm(booking) {
+    const fee = 500;
+    const submissions = submissionsForBooking(booking.id);
+
+    const hasPending = submissions.some(item =>
+      String(item.status || "").toLowerCase() === "pending verification"
+    );
+
+    const isPaid = String(booking.payment_status || "").toLowerCase() === "paid";
+
+    if (isPaid) {
+      return `
+        <div class="payment-form">
+          <h4>Reservation Payment</h4>
+          <p class="message-success">
+            Your booking payment is marked as paid. Thank you!
+          </p>
+        </div>
+        ${renderPaymentHistory(booking)}
+      `;
+    }
+
+    if (hasPending) {
+      return `
+        <div class="payment-form">
+          <h4>Payment Under Verification</h4>
+          <p class="form-note">
+            We have received your payment submission. Please wait while our admin verifies your payment.
+          </p>
+        </div>
+        ${renderPaymentHistory(booking)}
+      `;
+    }
+
+    return `
+      <div class="payment-form">
+        <h4>Submit Reservation Payment</h4>
+        <p class="form-note">
+          Reservation fee to submit: <strong>${escapeHTML(formatCurrency(fee))}</strong>.
+          Enter your payment details and attach your receipt for verification.
+        </p>
+
+        <form class="payment-submit-form" data-booking-id="${escapeHTML(booking.id)}">
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="payment-amount-${escapeHTML(booking.id)}">Amount (PHP)</label>
+              <input
+                type="text"
+                id="payment-amount-${escapeHTML(booking.id)}"
+                name="amount"
+                value="500"
+                readonly
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="payment-method-${escapeHTML(booking.id)}">Payment Method *</label>
+              <select
+                id="payment-method-${escapeHTML(booking.id)}"
+                name="payment_method"
+                required
+              >
+                <option value="">Select payment method</option>
+                <option value="GCash">GCash</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Cash">Cash</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="payment-date-${escapeHTML(booking.id)}">Payment Date *</label>
+              <input
+                type="date"
+                id="payment-date-${escapeHTML(booking.id)}"
+                name="payment_date"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="payment-reference-${escapeHTML(booking.id)}">Reference Number</label>
+              <input
+                type="text"
+                id="payment-reference-${escapeHTML(booking.id)}"
+                name="reference_number"
+                maxlength="100"
+                placeholder="Enter transaction reference"
+              >
+            </div>
+
+            <div class="form-group full">
+              <label for="payment-receipt-${escapeHTML(booking.id)}">Upload Payment Receipt *</label>
+              <input
+                type="file"
+                id="payment-receipt-${escapeHTML(booking.id)}"
+                name="receipt"
+                accept="image/jpeg,image/png,image/webp"
+                required
+              >
+              <small class="form-note">Accepted formats: JPG, PNG, WEBP. Maximum file size: 5MB.</small>
+            </div>
+
+          </div>
+
+          <button class="submit-payment" type="submit">
+            Submit Payment for Verification
+          </button>
+
+          <div class="payment-message" aria-live="polite"></div>
+        </form>
+      </div>
+
+      ${renderPaymentHistory(booking)}
+    `;
+  }
+
+  // ==========================================
+  // RENDER RENTAL EXTENSION SECTION
+  // ==========================================
+
+  
+function renderExtensionPaymentSection(request) {
+  const charge = Number(request.additional_charge || 0);
+
+ if (
+  String(request.status || "").toLowerCase() !== "approved" ||
+  !Number.isFinite(charge) ||
+  charge <= 0
+) {
+  return "";
+}
+
+  const submissions = submissionsForExtension(request.id);
+
+  const hasPending = submissions.some(item =>
+    String(item.status || "").toLowerCase() === "pending verification"
+  );
+
+  const isConfirmed = submissions.some(item =>
+    String(item.status || "").toLowerCase() === "confirmed"
+  );
+
+  let paymentForm = "";
+
+  if (isConfirmed) {
+    paymentForm = `
+      <p class="message-success">
+        Your extension payment has been confirmed. Thank you!
+      </p>
+    `;
+  } else if (hasPending) {
+    paymentForm = `
+      <p class="form-note">
+        Your extension payment has been submitted.
+        Please wait for admin verification.
+      </p>
+    `;
+  } else {
+    paymentForm = `
+      <div class="payment-form">
+        <h4>Pay Your Rental Extension</h4>
+
+        <p class="form-note">
+          Your extension has been approved.
+          Additional amount to pay:
+          <strong>${escapeHTML(formatCurrency(charge))}</strong>
+        </p>
+
+        <form
+          class="extension-payment-submit-form"
+          data-extension-request-id="${escapeHTML(request.id)}"
+        >
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label>Amount (PHP)</label>
+              <input
+                type="text"
+                name="amount"
+                value="${escapeHTML(charge)}"
+                readonly
+              >
+            </div>
+
+            <div class="form-group">
+              <label>Payment Method *</label>
+              <select name="payment_method" required>
+                <option value="">Select payment method</option>
+                <option value="GCash">GCash</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Cash">Cash</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Payment Date *</label>
+              <input
+                type="date"
+                name="payment_date"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label>Reference Number</label>
+              <input
+                type="text"
+                name="reference_number"
+                maxlength="100"
+                placeholder="Enter transaction reference"
+              >
+            </div>
+
+            <div class="form-group full">
+              <label>Upload Payment Receipt *</label>
+              <input
+                type="file"
+                name="receipt"
+                accept="image/jpeg,image/png,image/webp"
+                required
+              >
+              <small class="form-note">
+                Accepted formats: JPG, PNG, WEBP. Maximum file size: 5MB.
+              </small>
+            </div>
+
+          </div>
+
+          <button class="submit-payment" type="submit">
+            Submit Extension Payment
+          </button>
+
+          <div class="payment-message" aria-live="polite"></div>
+        </form>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="payment-section">
+      <h4>Extension Payment</h4>
+
+      <div class="payment-row">
+        <span>Additional Charge</span>
+        <strong>${escapeHTML(formatCurrency(charge))}</strong>
+      </div>
+
+      ${paymentForm}
+
+      ${submissions.length ? `
+        <div class="history-list">
+          <h4>Extension Payment History</h4>
+
+          ${submissions.map(item => `
+            <div class="history-item">
+              <div class="payment-row">
+                <strong>${escapeHTML(formatCurrency(item.amount))}</strong>
+                <span class="status ${statusClass(item.status)}">
+                  ${escapeHTML(item.status || "Pending Verification")}
+                </span>
+              </div>
+
+              <p>
+                <strong>Payment Method:</strong>
+                ${escapeHTML(item.payment_method || "Not specified")}
+              </p>
+
+              <p>
+                <strong>Payment Date:</strong>
+                ${escapeHTML(formatDate(item.payment_date))}
+              </p>
+
+              <p>
+                <strong>Reference:</strong>
+                ${escapeHTML(item.reference_number || "Not specified")}
+              </p>
+
+              <p>
+                <strong>Submitted:</strong>
+                ${escapeHTML(item.created_at || "Not specified")}
+              </p>
+
+              ${item.admin_note ? `
+                <p>
+                  <strong>Admin Note:</strong>
+                  ${escapeHTML(item.admin_note)}
+                </p>
+              ` : ""}
+            </div>
+          `).join("")}
+        </div>
+      ` : ""}
+    </div>
+  `;
+}
+
+
+
+// ==========================================
+// RENDER RENTAL EXTENSION SECTION
+// ==========================================
+
+function renderExtensionSection(booking) {
+  if (String(booking.status).toLowerCase() !== "approved") return "";
+
+  const requests = extensionRequests.filter(request =>
+    Number(request.booking_id) === Number(booking.id)
+  );
+
+  const pendingRequest = requests.find(request =>
+    String(request.status).toLowerCase() === "pending"
+  );
+
+  const requestHistory = requests.length
+    ? requests.map(request => `
+        <div class="history-item">
+
+          <p>
+            <strong>Request ID:</strong>
+            #${escapeHTML(request.id || "N/A")}
+          </p>
+
+          <p>
+            <strong>Requested Return:</strong>
+            ${escapeHTML(formatDate(request.requested_return_date))}
+          </p>
+
+          <p>
+            <strong>Date Submitted:</strong>
+            ${escapeHTML(formatDate(request.created_at))}
+          </p>
+
+          <p>
+            <strong>Status:</strong>
+            <span class="status ${statusClass(request.status)}">
+              ${escapeHTML(request.status)}
+            </span>
+          </p>
+
+          ${request.admin_note ? `
+            <p>
+              <strong>Admin Note:</strong>
+              ${escapeHTML(request.admin_note)}
+            </p>
+          ` : ""}
+
+          ${String(request.status).toLowerCase() === "approved" ? `
+            <p>
+              <strong>Additional Charge:</strong>
+              ${escapeHTML(formatCurrency(request.additional_charge))}
+            </p>
+            ${renderExtensionPaymentSection(request)}
+          ` : ""}
+
+          ${String(request.status).toLowerCase() === "rejected" ? `
+            <p class="form-note">
+              Your extension request was rejected by the admin.
+            </p>
+          ` : ""}
+
+        </div>
+      `).join("")
+    : "<p class='form-note'>No extension requests submitted yet.</p>";
+
+  const currentReturn = new Date(
+    booking.return_date + "T00:00:00"
+  );
+
+  currentReturn.setDate(currentReturn.getDate() + 1);
+
+  const minimumDate = [
+    currentReturn.getFullYear(),
+    String(currentReturn.getMonth() + 1).padStart(2, "0"),
+    String(currentReturn.getDate()).padStart(2, "0")
+  ].join("-");
+
+  return `
+    <div class="payment-form">
+      <h4>Rental Extension Request</h4>
+
+      ${pendingRequest ? `
+        <div class="notice-success">
+          Your extension request has been submitted successfully!
+          <br>
+          Request ID: #${escapeHTML(pendingRequest.id || "N/A")}
+          <br>
+          Status: Awaiting Admin Approval
+          <br>
+          Requested Return Date:
+          ${escapeHTML(formatDate(pendingRequest.requested_return_date))}
+        </div>
+      ` : `
+        <p class="form-note">
+          Need more time with your rental? Select a new return date
+          and submit your request for admin approval.
+        </p>
+
+        <form class="extension-submit-form"
+          data-booking-id="${escapeHTML(booking.id)}">
+
+          <div class="form-group">
+            <label for="extension-date-${escapeHTML(booking.id)}">
+              New Return Date
+            </label>
+
+            <input
+              type="date"
+              id="extension-date-${escapeHTML(booking.id)}"
+              name="requested_return_date"
+              min="${minimumDate}"
+              required
+            >
+          </div>
+
+          <button type="submit" class="submit-payment">
+            Submit Extension Request
+          </button>
+
+          <div class="payment-message" aria-live="polite"></div>
+        </form>
+      `}
+
+      <div class="history-list">
+        <h4>Extension Request History</h4>
+        ${requestHistory}
+      </div>
+    </div>
+  `;
+}
+
+
+
+  // ==========================================
+  // RENDER BOOKING CARD
+  // ==========================================
+
+  function renderBooking(booking) {
+    const vehicle = booking.vehicle_name || "Vehicle";
+    const status = booking.status || "Pending";
+    const paymentStatus = booking.payment_status || "Unpaid";
+
+    const paymentClass =
+      paymentStatus.toLowerCase() === "paid"
+        ? "payment-paid"
+        : "payment-unpaid";
+
+    return `
+      <article class="booking-card">
+
+        <div class="booking-top">
+          <div>
+            <h3>${escapeHTML(vehicle)}</h3>
+            <div class="booking-id">
+              Booking #${escapeHTML(booking.id)}
+            </div>
+          </div>
+
+          <span class="status ${statusClass(status)}">
+            ${escapeHTML(status)}
+          </span>
+        </div>
+
+        <div class="booking-details">
+
+          <div class="detail">
+            <small>Vehicle Category</small>
+            <strong>${escapeHTML(booking.vehicle_category || "Not specified")}</strong>
+          </div>
+
+          <div class="detail">
+            <small>Seating Capacity</small>
+            <strong>${escapeHTML(booking.vehicle_seats || "Not specified")}</strong>
+          </div>
+
+          <div class="detail">
+            <small>Transmission</small>
+            <strong>${escapeHTML(booking.transmission || "Not specified")}</strong>
+          </div>
+
+          <div class="detail">
+            <small>Rental Type</small>
+            <strong>${escapeHTML(booking.rental_type || "Not specified")}</strong>
+          </div>
+
+          <div class="detail">
+            <small>Pickup Date</small>
+            <strong>${escapeHTML(formatDate(booking.pickup_date))}</strong>
+          </div>
+
+          <div class="detail">
+            <small>Pickup Time</small>
+            <strong>${escapeHTML(booking.pickup_time || "Not specified")}</strong>
+          </div>
+
+          <div class="detail">
+            <small>Return Date</small>
+            <strong>${escapeHTML(formatDate(booking.return_date))}</strong>
+          </div>
+
+          <div class="detail">
+            <small>Rental Duration</small>
+            <strong>${escapeHTML(booking.rental_days ?? "Not specified")} day(s)</strong>
+          </div>
+
+          <div class="detail">
+            <small>Pickup Location</small>
+            <strong>${escapeHTML(booking.pickup_location || "Not specified")}</strong>
+          </div>
+
+          <div class="detail">
+            <small>Booking Date</small>
+            <strong>${escapeHTML(formatDate((booking.created_at || "").slice(0, 10)))}</strong>
+          </div>
+
+        </div>
+
+                <div class="payment-section">
+          <h4>Booking Fees & Payment</h4>
+
+          <div class="payment-row">
+            <span>Reservation Fee</span>
+            <strong>${escapeHTML(formatCurrency(booking.reservation_fee ?? 500))}</strong>
+          </div>
+
+          <div class="payment-row">
+            <span>Carwash Fee</span>
+            <strong>${escapeHTML(formatCurrency(booking.carwash_fee ?? 0))}</strong>
+          </div>
+
+          <div class="payment-row">
+            <span>Delivery Fee</span>
+            <strong>${escapeHTML(formatCurrency(booking.delivery_fee ?? 0))}</strong>
+          </div>
+
+          <div class="payment-row">
+            <span>Payment Status</span>
+            <strong class="${paymentClass}">
+              ${escapeHTML(paymentStatus)}
+            </strong>
+          </div>
+
+          <div class="payment-row">
+            <span>Payment Date</span>
+            <strong>${escapeHTML(formatDate(booking.payment_date))}</strong>
+          </div>
+
+          <div class="payment-row">
+            <span>Payment Method</span>
+            <strong>${escapeHTML(booking.payment_method || "Not specified")}</strong>
+          </div>
+
+          <div class="payment-row">
+            <span>Payment Reference</span>
+            <strong>${escapeHTML(booking.payment_reference || "Not specified")}</strong>
+          </div>
+        </div>
+
+        ${renderPaymentForm(booking)}
+        ${renderExtensionSection(booking)}
+
+      </article>
+    `;
+  }
+
+  // ==========================================
+  // LOAD CUSTOMER DASHBOARD
+  // ==========================================
+
+  async function loadDashboard() {
+    try {
+      const meResponse = await fetch("/api/client/me", {
+        credentials: "same-origin"
+      });
+
+      if (meResponse.status === 401) {
+        window.location.href = "/client/login";
+        return;
+      }
+
+      if (!meResponse.ok) {
+        throw new Error("Unable to load your account.");
+      }
+
+      const me = await meResponse.json();
+
+      clientName.textContent = me.full_name || "Client";
+      clientEmail.textContent = me.email || "";
+
+      const bookingsResponse = await fetch("/api/client/bookings", {
+        credentials: "same-origin"
+      });
+
+      if (bookingsResponse.status === 401) {
+        window.location.href = "/client/login";
+        return;
+      }
+
+      if (!bookingsResponse.ok) {
+        throw new Error("Unable to load your bookings.");
+      }
+
+      const bookings = await bookingsResponse.json();
+
+      paymentSubmissions = await loadPaymentSubmissions();
+      extensionRequests = await loadExtensionRequests();
+      extensionPaymentSubmissions = await loadExtensionPaymentSubmissions();
+
+      if (!Array.isArray(bookings) || bookings.length === 0) {
+        bookingsContainer.innerHTML = `
+          <div class="empty-state">
+            <h3>No bookings yet</h3>
+            <p>You have not submitted any rental bookings.</p>
+            <a href="/booking.html">Book a Vehicle Now</a>
+          </div>
+        `;
+        return;
+      }
+
+      bookingsContainer.innerHTML = bookings.map(renderBooking).join("");
+
+    } catch (error) {
+      bookingsContainer.innerHTML = `
+        <div class="error-state">
+          <h3>Unable to load dashboard</h3>
+          <p>${escapeHTML(error.message)}</p>
+          <button onclick="loadDashboard()">Try Again</button>
+        </div>
+      `;
+    }
+  }
+
+  // ==========================================
+  // CUSTOMER PAYMENT SUBMISSION
+  // ==========================================
+
+  bookingsContainer.addEventListener("submit", async function(event) {
+    const form = event.target.closest(".payment-submit-form");
+    if (!form) return;
+
+    event.preventDefault();
+
+    const bookingId = form.dataset.bookingId;
+    const button = form.querySelector(".submit-payment");
+    const message = form.querySelector(".payment-message");
+    const receiptInput = form.querySelector('input[name="receipt"]');
+    const receipt = receiptInput.files[0];
+
+    if (!receipt) {
+      message.textContent = "Please select your payment receipt.";
+      message.className = "payment-message message-error";
+      return;
+    }
+
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+    if (!allowedTypes.includes(receipt.type)) {
+      message.textContent = "Please upload a JPG, PNG, or WEBP image.";
+      message.className = "payment-message message-error";
+      return;
+    }
+
+    if (receipt.size > 5 * 1024 * 1024) {
+      message.textContent = "Your receipt must not exceed 5MB.";
+      message.className = "payment-message message-error";
+      return;
+    }
+
+    const formData = new FormData(form);
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+    message.textContent = "";
+
+    try {
+      const response = await fetch(
+        `/api/client/bookings/${encodeURIComponent(bookingId)}/payment-submissions`,
+        {
+          method: "POST",
+          credentials: "same-origin",
+          body: formData
+        }
+      );
+
+      const result = await response.json().catch(() => ({}));
+
+      if (response.status === 401) {
+        window.location.href = "/client/login";
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error(result.error || result.message || "Unable to submit your payment.");
+      }
+
+      message.textContent = "Payment submitted successfully! Please wait for admin verification.";
+      message.className = "payment-message message-success";
+
+      await loadDashboard();
+
+    } catch (error) {
+      message.textContent = error.message;
+      message.className = "payment-message message-error";
+      button.disabled = false;
+      button.textContent = "Submit Payment for Verification";
+    }
+  });
+
+  
+ // ==========================================
+ // CUSTOMER EXTENSION PAYMENT SUBMISSION
+ // ==========================================
+
+ bookingsContainer.addEventListener("submit", async function(event) {
+   const form = event.target.closest(".extension-payment-submit-form");
+   if (!form) return;
+
+   event.preventDefault();
+
+   const extensionRequestId = form.dataset.extensionRequestId;
+   const button = form.querySelector(".submit-payment");
+   const message = form.querySelector(".payment-message");
+   const receiptInput = form.querySelector('input[name="receipt"]');
+   const receipt = receiptInput.files[0];
+
+   if (!receipt) {
+     message.textContent = "Please upload your payment receipt.";
+     message.className = "payment-message message-error";
+     return;
+   }
+
+   const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+   if (!allowedTypes.includes(receipt.type)) {
+     message.textContent = "Please upload a JPG, PNG, or WEBP image.";
+     message.className = "payment-message message-error";
+     return;
+   }
+
+   if (receipt.size > 5 * 1024 * 1024) {
+     message.textContent = "Your receipt must not exceed 5MB.";
+     message.className = "payment-message message-error";
+     return;
+   }
+
+   const formData = new FormData(form);
+
+   button.disabled = true;
+   button.textContent = "Submitting...";
+   message.textContent = "";
+
+   try {
+     const response = await fetch(
+       `/api/client/extension-requests/${encodeURIComponent(extensionRequestId)}/payment-submissions`,
+       {
+         method: "POST",
+         credentials: "same-origin",
+         body: formData
+       }
+     );
+
+     const result = await response.json().catch(() => ({}));
+
+     if (response.status === 401) {
+       window.location.href = "/client/login";
+       return;
+     }
+
+     if (!response.ok) {
+       throw new Error(
+         result.error ||
+         result.message ||
+         "Unable to submit your extension payment."
+       );
+     }
+
+     message.textContent =
+       "Extension payment submitted successfully! Please wait for admin verification.";
+
+     message.className = "payment-message message-success";
+
+     await loadDashboard();
+
+   } catch (error) {
+     message.textContent = error.message;
+     message.className = "payment-message message-error";
+
+     button.disabled = false;
+     button.textContent = "Submit Extension Payment";
+   }
+ });
+
+// ==========================================
+// CUSTOMER EXTENSION REQUEST SUBMISSION
+// ==========================================
+
+bookingsContainer.addEventListener("submit", async function(event) {
+  const form = event.target.closest(".extension-submit-form");
+  if (!form) return;
+
+  event.preventDefault();
+
+  const bookingId = form.dataset.bookingId;
+  const button = form.querySelector(".submit-payment");
+  const message = form.querySelector(".payment-message");
+  const requestedReturnDate = form.elements.requested_return_date.value;
+
+  if (!requestedReturnDate) {
+    message.textContent = "Please select your new return date.";
+    message.className = "payment-message message-error";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Submitting...";
+  message.textContent = "";
+
+  try {
+    const response = await fetch(
+      `/api/client/bookings/${encodeURIComponent(bookingId)}/extension-requests`,
+      {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          requested_return_date: requestedReturnDate
+        })
+      }
+    );
+
+    const result = await response.json().catch(() => ({}));
+
+    if (response.status === 401) {
+      window.location.href = "/client/login";
+      return;
+    }
+
+    if (!response.ok) {
+      throw new Error(
+        result.error ||
+        result.message ||
+        "Unable to submit your extension request."
+      );
+    }
+
+    await loadDashboard();
+
+    const notice = document.createElement("div");
+    notice.className = "notice-success";
+    notice.setAttribute("role", "status");
+
+    notice.textContent =
+      `Your extension request ${result.requestId ? "#" + result.requestId + " " : ""}was successfully submitted! Please wait for admin approval.`;
+
+    bookingsContainer.prepend(notice);
+    notice.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+  } catch (error) {
+    message.textContent = error.message;
+    message.className = "payment-message message-error";
+
+    button.disabled = false;
+    button.textContent = "Submit Extension Request";
+  }
+});
+
+
+  // ==========================================
+  // CUSTOMER LOGOUT
+  // ==========================================
+
+  logoutButton.addEventListener("click", async function() {
+    logoutButton.disabled = true;
+    logoutButton.textContent = "Logging out...";
+
+    try {
+      const response = await fetch("/api/client/logout", {
+        method: "POST",
+        credentials: "same-origin"
+      });
+
+      if (!response.ok) {
+        throw new Error("Unable to log out. Please try again.");
+      }
+
+      window.location.href = "/client/login";
+
+    } catch (error) {
+      alert(error.message);
+      logoutButton.disabled = false;
+      logoutButton.textContent = "Log Out";
+    }
+  });
+
+  // START DASHBOARD
+  loadDashboard();
+</script>
+
+</body>
+</html>

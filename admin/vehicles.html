@@ -1,0 +1,592 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fleet Management | Ibrahim Transport Services</title>
+  <link rel="stylesheet" href="/admin-assets/admin.css">
+
+  <style>
+    /* PAGE LAYOUT */
+    .fleet-content {
+      width: 100%;
+      max-width: 1450px;
+      margin: 0 auto;
+    }
+
+    /* HORIZONTAL TOP NAVIGATION */
+    .fleet-topbar {
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 25px;
+      flex-wrap: nowrap;
+      margin-bottom: 35px;
+      padding: 15px 0;
+      border-bottom: 1px solid #e5eaf1;
+    }
+
+    .fleet-brand {
+      flex: 0 0 auto;
+      color: #102b4e;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .fleet-nav {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      flex-wrap: nowrap;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .fleet-nav a {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: #475569;
+      background: #f1f5f9;
+      white-space: nowrap;
+    }
+
+    .fleet-nav a:hover {
+      background: #e2e8f0;
+    }
+
+    .fleet-nav a.selected {
+      background: #102b4e;
+      color: white;
+    }
+
+    .fleet-nav a.website-link {
+      background: #eaf2ff;
+      color: #174a86;
+    }
+
+    .fleet-logout {
+      flex: 0 0 auto;
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    /* PAGE HEADING */
+    .fleet-heading {
+      margin-bottom: 28px;
+    }
+
+    .fleet-heading .eyebrow {
+      color: #2563eb;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .fleet-heading h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 4vw, 36px);
+    }
+
+    .fleet-heading p {
+      color: #64748b;
+      margin: 0;
+    }
+
+    /* PANELS */
+    .fleet-panel {
+      margin-bottom: 24px;
+      padding: 26px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1px solid #e5eaf1;
+      box-shadow: 0 5px 20px rgba(15, 35, 60, .04);
+    }
+
+    .fleet-panel .panel-header {
+      margin-bottom: 22px;
+    }
+
+    .fleet-panel .panel-header h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+
+    .fleet-panel .panel-header p {
+      margin: 0;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    /* VEHICLE FORMS */
+    .vehicle-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .vehicle-form label {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      min-width: 0;
+    }
+
+    .vehicle-form input,
+    .vehicle-form select {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      padding: 12px 14px;
+      border: 1px solid #dbe3ed;
+      border-radius: 9px;
+      background: #fff;
+      font-size: 14px;
+    }
+
+    .vehicle-form input:focus,
+    .vehicle-form select:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, .10);
+    }
+
+    .vehicle-form .wide {
+      grid-column: 1 / -1;
+    }
+
+    .vehicle-form small {
+      font-size: 12px;
+      font-weight: 400;
+      color: #64748b;
+    }
+
+    .vehicle-form button {
+      width: fit-content;
+      min-width: 140px;
+    }
+
+    /* PHOTO PREVIEW */
+    .photo-preview {
+      display: none;
+      width: 220px;
+      max-width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      margin-top: 8px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+
+    /* VEHICLE TABLE */
+    .fleet-table {
+      overflow-x: auto;
+      width: 100%;
+    }
+
+    .fleet-table table {
+      width: 100%;
+      min-width: 650px;
+      border-collapse: collapse;
+    }
+
+    .fleet-table th,
+    .fleet-table td {
+      padding: 15px 14px;
+      text-align: left;
+      border-bottom: 1px solid #edf1f5;
+      vertical-align: middle;
+    }
+
+    .fleet-table th {
+      color: #64748b;
+      background: #f8fafc;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .fleet-table td {
+      font-size: 14px;
+    }
+
+    .fleet-table td:last-child {
+      white-space: nowrap;
+    }
+
+    .fleet-table button {
+      margin: 3px;
+    }
+
+    .message {
+      margin-top: 14px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .fleet-topbar {
+        overflow-x: auto;
+        justify-content: flex-start;
+        gap: 12px;
+      }
+
+      .fleet-brand {
+        font-size: 14px;
+      }
+
+      .fleet-nav a {
+        padding: 9px 10px;
+        font-size: 12px;
+      }
+
+      .fleet-logout {
+        margin-left: 0;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .fleet-panel {
+        padding: 18px;
+      }
+
+      .vehicle-form {
+        grid-template-columns: 1fr;
+      }
+
+      .vehicle-form .wide {
+        grid-column: auto;
+      }
+    }
+    /* VEHICLE SEATING FILTER */
+.vehicle-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.vehicle-filter label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.vehicle-filter select {
+  min-width: 180px;
+  padding: 11px 14px;
+  border: 1px solid #dbe3ed;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 14px;
+  cursor: pointer;
+}
+  </style>
+</head>
+
+<body>
+
+  <div class="admin-layout">
+
+    <main class="admin-main">
+
+      <div class="fleet-content">
+
+        <!-- HORIZONTAL TOP NAVIGATION -->
+        <header class="fleet-topbar">
+
+          <a href="/admin/dashboard.html" class="fleet-brand">
+            IBRAHIM TRANSPORT SERVICES
+          </a>
+
+          <nav class="fleet-nav">
+            <a href="/admin/dashboard.html">Dashboard</a>
+
+            <a href="/admin/bookings.html">Bookings</a>
+
+            <a class="selected" href="/admin/vehicles.html">
+              Vehicles
+            </a>
+
+            <a class="website-link" href="/">
+              View website ↗
+            </a>
+          </nav>
+
+          <button
+            id="logout-button"
+            class="logout fleet-logout"
+            type="button">
+            Log out
+          </button>
+
+        </header>
+
+        <!-- PAGE HEADING -->
+        <header class="fleet-heading">
+          <p class="eyebrow">FLEET MANAGEMENT</p>
+          <h1>Vehicles</h1>
+          <p>Manage your fleet, rental rates, vehicle photos and availability.</p>
+        </header>
+
+        <!-- ADD VEHICLE -->
+        <section class="fleet-panel">
+
+          <div class="panel-header">
+            <div>
+              <h2>Add a vehicle</h2>
+              <p>Register a new vehicle in your rental fleet.</p>
+            </div>
+          </div>
+
+          <form id="vehicle-form" class="vehicle-form">
+
+            <label>
+              Vehicle name
+              <input
+                type="text"
+                name="name"
+                placeholder="Example: Toyota Vios XLE"
+                required>
+            </label>
+
+            <label>
+              Category
+              <input
+                type="text"
+                name="category"
+                placeholder="Sedan, Van, Pickup">
+            </label>
+
+            <label>
+              Seats
+              <input
+                type="number"
+                name="seats"
+                min="1"
+                value="5">
+            </label>
+
+            <label>
+              Transmission
+              <select name="transmission">
+                <option value="Automatic">Automatic</option>
+                <option value="Manual">Manual</option>
+              </select>
+            </label>
+
+            <label>
+              Rate (PHP)
+              <input
+                type="number"
+                name="rate"
+                min="1"
+                placeholder="Example: 1500"
+                required>
+            </label>
+
+            <label>
+              Rate unit
+              <input
+                type="text"
+                name="rate_unit"
+                value="day"
+                placeholder="day, 10 hours">
+            </label>
+
+            <label class="wide">
+              Vehicle photo
+              <input
+                type="file"
+                name="vehicle_photo"
+                id="vehicle-photo"
+                accept="image/jpeg,image/png,image/webp">
+
+              <small>JPG, PNG or WEBP. Maximum 5 MB.</small>
+
+              <img
+                id="vehicle-photo-preview"
+                class="photo-preview"
+                alt="Vehicle photo preview">
+            </label>
+
+            <label class="wide">
+              Description
+              <input
+                type="text"
+                name="description"
+                placeholder="Enter vehicle description">
+            </label>
+
+            <button type="submit" class="btn">
+              + Add vehicle
+            </button>
+
+          </form>
+
+          <p id="vehicle-message" class="message"></p>
+
+        </section>
+
+        <!-- EDIT VEHICLE -->
+        <section
+          class="fleet-panel"
+          id="edit-vehicle-panel"
+          hidden>
+
+          <div class="panel-header">
+            <div>
+              <h2>Edit vehicle</h2>
+              <p>Update your vehicle information and photo.</p>
+            </div>
+          </div>
+
+          <form id="edit-vehicle-form" class="vehicle-form">
+
+            <input type="hidden" name="id">
+
+            <label>
+              Vehicle name
+              <input type="text" name="name" required>
+            </label>
+
+            <label>
+              Category
+              <input type="text" name="category">
+            </label>
+
+            <label>
+              Seats
+              <input type="number" name="seats" min="1">
+            </label>
+
+            <label>
+              Transmission
+              <select name="transmission">
+                <option value="Automatic">Automatic</option>
+                <option value="Manual">Manual</option>
+              </select>
+            </label>
+
+            <label>
+              Rate (PHP)
+              <input type="number" name="rate" min="1" required>
+            </label>
+
+            <label>
+              Rate unit
+              <input type="text" name="rate_unit">
+            </label>
+
+            <label class="wide">
+              Replace vehicle photo
+              <input
+                type="file"
+                name="vehicle_photo"
+                id="edit-vehicle-photo"
+                accept="image/jpeg,image/png,image/webp">
+
+              <small>Leave empty to keep the existing photo.</small>
+
+              <img
+                id="edit-vehicle-photo-preview"
+                class="photo-preview"
+                alt="Vehicle photo preview">
+            </label>
+
+            <label class="wide">
+              Description
+              <input type="text" name="description">
+            </label>
+
+            <button type="submit" class="btn">
+              Save changes
+            </button>
+
+            <button
+              type="button"
+              id="cancel-edit-vehicle"
+              class="btn secondary">
+              Cancel
+            </button>
+
+          </form>
+
+          <p id="edit-vehicle-message" class="message"></p>
+
+        </section>
+
+        <!-- VEHICLE LIST -->
+        <section class="fleet-panel">
+
+          <div class="panel-header">
+            <div>
+              <h2>Your fleet</h2>
+              <p>View and manage all registered vehicles.</p>
+            </div>
+          </div>
+<!-- VEHICLE SEATING FILTER -->
+<div class="vehicle-filter">
+  <label for="vehicle-seat-filter">
+    Filter by seating capacity:
+  </label>
+
+  <select id="vehicle-seat-filter">
+    <option value="all">All Vehicles</option>
+    <option value="5">5 Seaters</option>
+    <option value="7">7 Seaters</option>
+    <option value="15">15 Seaters</option>
+  </select>
+</div>
+          <div class="fleet-table">
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Vehicle</th>
+                  <th>Category</th>
+                  <th>Rate</th>
+                  <th>Availability</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody id="vehicle-rows">
+                <tr>
+                  <td colspan="5">Loading vehicles...</td>
+                </tr>
+              </tbody>
+            </table>
+
+          </div>
+
+        </section>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="/admin-assets/admin.js"></script>
+
+</body>
+</html>

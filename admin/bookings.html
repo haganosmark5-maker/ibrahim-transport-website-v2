@@ -1,0 +1,1170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookings | Ibrahim Transport</title>
+  <link rel="stylesheet" href="/admin-assets/admin.css">
+
+  <style>
+    /* BOOKING SUMMARY DASHBOARD */
+
+.booking-summary {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 15px;
+  margin: 22px 0;
+}
+
+.booking-stat {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-left: 4px solid #2563eb;
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.booking-stat span {
+  display: block;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.booking-stat strong {
+  display: block;
+  color: #1e293b;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.pending-stat {
+  border-left-color: #d97706;
+}
+
+.approved-stat {
+  border-left-color: #16a34a;
+}
+
+.rejected-stat {
+  border-left-color: #dc2626;
+}
+
+.completed-stat {
+  border-left-color: #2563eb;
+}
+
+@media (max-width: 900px) {
+  .booking-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .booking-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .booking-stat {
+    padding: 14px;
+  }
+
+  .booking-stat strong {
+    font-size: 23px;
+  }
+}
+    .booking-filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .booking-filters input,
+    .booking-filters select {
+      width: 100%;
+      min-width: 0;
+      padding: 11px;
+      border: 1px solid #d1d5db;
+      border-radius: 7px;
+      font: inherit;
+      background: white;
+    }
+
+    .booking-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .booking-count {
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .booking-table {
+      min-width: 1050px;
+    }
+
+    .booking-table td {
+      vertical-align: top;
+      padding: 14px 12px;
+    }
+
+    .booking-table small {
+      display: block;
+      color: #64748b;
+      margin-top: 4px;
+    }
+
+    .booking-table select {
+      padding: 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      max-width: 145px;
+    }
+
+    .status-label {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #e5e7eb;
+      color: #374151;
+    }
+
+    .status-label.pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-label.approved {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-label.rejected {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .status-label.completed {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .booking-message-error {
+      color: #b91c1c;
+    }
+
+    .booking-message-success {
+      color: #15803d;
+    }
+
+    .calendar-toolbar,
+    .calendar-filter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .calendar-filter {
+      justify-content: flex-start;
+      margin: 15px 0;
+    }
+
+    .calendar-filter select {
+      padding: 9px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+      margin-top: 15px;
+    }
+
+    .calendar-heading {
+      text-align: center;
+      font-weight: bold;
+      padding: 8px 2px;
+    }
+
+    .calendar-day {
+      min-width: 0;
+      min-height: 85px;
+      padding: 7px;
+      text-align: left;
+      border: 1px solid #e5e7eb;
+      border-radius: 7px;
+      background: white;
+      cursor: pointer;
+      overflow-wrap: anywhere;
+    }
+
+    .calendar-day:hover,
+    .calendar-day.selected-date {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .calendar-empty {
+      min-height: 85px;
+    }
+
+    .calendar-count {
+      display: block;
+      font-size: 11px;
+      margin-top: 5px;
+    }
+
+    .calendar-event {
+      font-size: 10px;
+      margin-top: 5px;
+      padding: 4px;
+      border-radius: 4px;
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .calendar-event.approved {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .selected-bookings {
+      margin-top: 22px;
+    }
+
+    .booking-detail-card {
+      padding: 15px;
+      margin: 12px 0;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+    }
+
+    .calendar-legend {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    .pending-dot,
+    .approved-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+
+    .pending-dot {
+      background: #d97706;
+    }
+
+    .approved-dot {
+      background: #16a34a;
+    }
+
+    @media (max-width: 600px) {
+      .calendar-day {
+        min-height: 58px;
+        padding: 4px;
+        font-size: 12px;
+      }
+
+      .calendar-event {
+        font-size: 9px;
+      }
+
+      .calendar-empty {
+        min-height: 58px;
+      }
+    }
+
+/* =====================================
+   PROFESSIONAL RESERVATION MANAGEMENT
+===================================== */
+
+.reservation-panel {
+  padding: 24px;
+  border-radius: 14px;
+}
+
+.reservation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.reservation-header h2 {
+  margin: 0 0 6px;
+  color: #0f172a;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.reservation-header p,
+.reservation-records-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.reservation-header button {
+  white-space: nowrap;
+  min-height: 42px;
+}
+
+.reservation-search {
+  margin-top: 22px;
+}
+
+.reservation-search label,
+.reservation-filter label {
+  display: block;
+  margin-bottom: 8px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.reservation-search input {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #f8fafc;
+  font: inherit;
+  outline: none;
+}
+
+.reservation-search input:focus,
+.reservation-filter input:focus,
+.reservation-filter select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.reservation-filter-section {
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  background: #f8fafc;
+}
+
+.reservation-filter-section h3 {
+  margin: 0 0 16px;
+  color: #1e293b;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.reservation-filter-section .booking-filters {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 0;
+}
+
+.reservation-filter input,
+.reservation-filter select {
+  width: 100%;
+  min-width: 0;
+  min-height: 43px;
+  padding: 10px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #334155;
+  font: inherit;
+}
+
+.reservation-records-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 26px 0 15px;
+}
+
+.reservation-records-header h3 {
+  margin: 0 0 5px;
+  color: #0f172a;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.reservation-records-header .booking-count {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.reservation-panel .table-wrap {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow-x: auto;
+  background: #ffffff;
+}
+
+.reservation-panel .booking-table {
+  width: 100%;
+  min-width: 1100px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.reservation-panel .booking-table thead th {
+  padding: 15px 13px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.reservation-panel .booking-table tbody td {
+  padding: 16px 13px;
+  border-bottom: 1px solid #edf2f7;
+  color: #334155;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.reservation-panel .booking-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.reservation-panel .booking-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.reservation-panel .booking-table select {
+  min-height: 36px;
+  padding: 7px 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #ffffff;
+}
+
+@media (max-width: 1000px) {
+  .reservation-filter-section .booking-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .reservation-panel {
+    padding: 15px;
+  }
+
+  .reservation-header {
+    align-items: stretch;
+  }
+
+  .reservation-header button {
+    width: 100%;
+  }
+
+  .reservation-filter-section {
+    padding: 13px;
+  }
+
+  .reservation-filter-section .booking-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .reservation-records-header {
+    align-items: flex-start;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="admin-layout">
+
+    <aside class="sidebar">
+      <a class="admin-brand" href="/admin/dashboard.html">
+        IBRAHIM<br>
+        <small>TRANSPORT SERVICES</small>
+      </a>
+
+      <a href="/admin/dashboard.html">Dashboard</a>
+<a class="selected" href="/admin/bookings.html">Bookings</a>
+<a href="/admin/trash.html">Trash</a>
+<a href="/admin/vehicles.html">Vehicles</a>
+<a href="/">View website</a>
+
+      <button id="logout-button" class="logout">Log out</button>
+    </aside>
+
+    <main class="admin-main">
+
+      <p class="eyebrow">RESERVATIONS</p>
+      <h1>Vehicle Booking Calendar</h1>
+
+      <p>View pending and approved bookings for each vehicle.</p>
+
+      <!-- BOOKING SUMMARY -->
+<div class="booking-summary" id="booking-summary">
+
+  <div class="booking-stat">
+    <span>Total Bookings</span>
+    <strong id="total-bookings">0</strong>
+  </div>
+
+  <div class="booking-stat pending-stat">
+    <span>Pending</span>
+    <strong id="pending-bookings">0</strong>
+  </div>
+
+  <div class="booking-stat approved-stat">
+    <span>Approved</span>
+    <strong id="approved-bookings">0</strong>
+  </div>
+
+  <div class="booking-stat rejected-stat">
+    <span>Rejected</span>
+    <strong id="rejected-bookings">0</strong>
+  </div>
+
+  <div class="booking-stat completed-stat">
+    <span>Completed</span>
+    <strong id="completed-bookings">0</strong>
+  </div>
+
+</div>
+
+
+      <div class="panel">
+        <div id="booking-calendar">
+          Loading calendar...
+        </div>
+      </div>
+
+      
+
+<!-- MANUAL RESERVATION MANAGEMENT -->
+
+<h1>Manual Reservation</h1>
+<p>Create reservations for customers who book through phone, Facebook, walk-ins, or companies.</p>
+
+<div class="panel reservation-panel">
+
+  <div class="reservation-header">
+    <div>
+      <h2 id="manual-form-title">Add Manual Reservation</h2>
+      <p>Record a reservation directly in your business booking system.</p>
+    </div>
+  </div>
+
+  <!-- MANUAL RESERVATION FORM -->
+  <form id="manual-booking-form">
+
+    <input type="hidden" id="manual-booking-id" name="id">
+
+    <div class="booking-filters">
+
+      <!-- CUSTOMER NAME -->
+      <div class="reservation-filter">
+        <label for="manual-customer-name">Customer Name *</label>
+        <input type="text" id="manual-customer-name"
+          name="customer_name" required>
+      </div>
+
+      <!-- PHONE NUMBER -->
+      <div class="reservation-filter">
+        <label for="manual-phone">Phone Number</label>
+        <input type="tel" id="manual-phone" name="phone">
+      </div>
+
+      <!-- VEHICLE -->
+      <div class="reservation-filter">
+        <label for="manual-vehicle">Vehicle *</label>
+        <select id="manual-vehicle" name="vehicle_id" required>
+          <option value="">Select vehicle</option>
+        </select>
+      </div>
+
+      <!-- BOOKING SOURCE -->
+      <div class="reservation-filter">
+        <label for="manual-source">Booking Source *</label>
+        <select id="manual-source" name="booking_source" required>
+          <option value="Walk-in">Walk-in</option>
+          <option value="Phone">Phone</option>
+          <option value="Facebook">Facebook</option>
+          <option value="Company">Company</option>
+        </select>
+      </div>
+
+      <!-- PICK-UP DATE -->
+      <div class="reservation-filter">
+        <label for="manual-pickup-date">Pick-up Date *</label>
+        <input type="date" id="manual-pickup-date"
+          name="pickup_date" required>
+      </div>
+
+      <!-- RETURN DATE -->
+      <div class="reservation-filter">
+        <label for="manual-return-date">Pull-out / Return Date *</label>
+        <input type="date" id="manual-return-date"
+          name="return_date" required>
+      </div>
+
+      
+<!-- PICK-UP TIME -->
+<div class="reservation-filter">
+  <label for="manual-pickup-time">Pick-up Time *</label>
+  <input
+    type="time"
+    id="manual-pickup-time"
+    name="pickup_time"
+    value="08:00"
+    required
+  >
+</div>
+
+<!-- PULL-OUT TIME -->
+<div class="reservation-filter">
+  <label for="manual-return-time">Pull-out / Return Time *</label>
+  <input
+    type="time"
+    id="manual-return-time"
+    name="return_time"
+    value="08:00"
+    required
+  >
+</div>
+
+
+<!-- RENTAL DURATION -->
+<div class="reservation-filter">
+  <label>Rental Duration</label>
+  <input
+    type="text"
+    id="manual-rental-duration"
+    value="0 hours"
+    readonly
+    style="background:#f1f5f9;font-weight:600;"
+  >
+</div>
+
+
+<!-- MANUAL RENTAL PRICE -->
+<div class="reservation-filter">
+  <label for="manual-rental-amount">Agreed Rental Amount (₱) *</label>
+  <input
+    type="number"
+    id="manual-rental-amount"
+    name="rental_amount"
+    min="0"
+    step="0.01"
+    placeholder="Enter agreed rental amount"
+    required
+  >
+</div>
+
+<!-- RESERVATION STATUS -->
+<div class="reservation-filter">
+  <label for="manual-status">Reservation Status *</label>
+  <select id="manual-status" name="status" required>
+    <option value="Confirmed">Confirmed</option>
+    <option value="Completed">Completed</option>
+    <option value="Cancelled">Cancelled</option>
+  </select>
+</div>
+
+</div>
+
+<!-- RESERVATION NOTES -->
+<div class="reservation-filter">
+  <label for="manual-notes">Reservation Notes</label>
+  <textarea
+    id="manual-notes"
+    name="notes"
+    rows="4"
+    maxlength="2000"
+    placeholder="Additional customer details or reservation notes..."
+    style="width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;"
+  ></textarea>
+</div>
+
+<!-- MANUAL RESERVATION ATTACHMENTS -->
+<div class="manual-attachments" style="margin-top:25px;">
+
+  <h3>Reservation Attachments</h3>
+  <p>Upload and organize files related to this manual reservation.</p>
+
+  <div class="manual-upload-grid">
+
+    <div class="manual-upload-item">
+      <label for="manual-customer-documents">Customer Documents</label>
+      <small>Valid IDs and driver's license</small>
+      <input
+        type="file"
+        id="manual-customer-documents"
+        name="customer_documents"
+        accept="image/*,.pdf"
+        multiple
+      >
+    </div>
+
+    <div class="manual-upload-item">
+      <label for="manual-payment-receipts">Payment Proof</label>
+      <small>GCash and bank transfer receipts</small>
+      <input
+        type="file"
+        id="manual-payment-receipts"
+        name="payment_receipts"
+        accept="image/*,.pdf"
+        multiple
+      >
+    </div>
+
+    <div class="manual-upload-item">
+      <label for="manual-vehicle-photos">Vehicle Pictures</label>
+      <small>Vehicle condition and release photos</small>
+      <input
+        type="file"
+        id="manual-vehicle-photos"
+        name="vehicle_photos"
+        accept="image/*"
+        multiple
+      >
+    </div>
+
+    <div class="manual-upload-item">
+      <label for="manual-agreements">Rental Agreements / Booking Forms</label>
+      <small>Signed agreements and booking documents</small>
+      <input
+        type="file"
+        id="manual-agreements"
+        name="agreements"
+        accept="image/*,.pdf"
+        multiple
+      >
+    </div>
+
+    <div class="manual-upload-item">
+      <label for="manual-other-files">Other Attachments</label>
+      <small>Additional reservation-related files</small>
+      <input
+        type="file"
+        id="manual-other-files"
+        name="other_files"
+        accept="image/*,.pdf"
+        multiple
+      >
+    </div>
+
+  </div>
+
+  <div id="manual-attachment-preview" style="margin-top:18px;"></div>
+
+  <small style="display:block;margin-top:12px;color:#64748b;">
+    Maximum file size: 5 MB per file. Supported formats: JPG, PNG, WEBP and PDF.
+  </small>
+
+</div>
+
+<p id="manual-booking-message" class="message" role="status"></p>
+
+<!-- FORM BUTTONS -->
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:15px;">
+
+  <button type="submit" class="btn" id="manual-save-button">
+    Save Reservation
+  </button>
+
+  <button
+    type="button"
+    class="btn secondary"
+    id="manual-cancel-edit"
+    style="display:none;"
+  >
+    Cancel Edit
+  </button>
+
+</div>
+
+</form>
+
+<hr style="margin:30px 0;border:0;border-top:1px solid #e5e7eb;">
+
+<!-- MANUAL RESERVATION RECORDS -->
+<div class="reservation-records-header">
+  <div>
+    <h3>Manual Reservation Records</h3>
+    <p>Reservations entered directly by your business.</p>
+  </div>
+
+  <button
+    type="button"
+    class="btn secondary"
+    id="refresh-manual-bookings"
+  >
+    ↻ Refresh Manual Reservations
+  </button>
+</div>
+
+<div class="table-wrap">
+  <table class="booking-table">
+    <thead>
+      <tr>
+        <th>Reservation ID</th>
+        <th>Customer</th>
+        <th>Vehicle</th>
+        <th>Rental Dates</th>
+        <th>Source</th>
+        <th>Status</th>
+        <th>Attachments</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody id="manual-booking-rows">
+      <tr>
+        <td colspan="8">Loading manual reservations...</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- MANUAL RESERVATION ATTACHMENT VIEWER -->
+<div
+  id="manual-attachments-viewer"
+  style="
+    display:none;
+    margin-top:25px;
+    padding:20px;
+    border:1px solid #e2e8f0;
+    border-radius:12px;
+    background:#f8fafc;
+  "
+>
+  <div style="
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+  ">
+    <div>
+      <h3 id="manual-attachments-title">Reservation Attachments</h3>
+      <p id="manual-attachments-message">
+        Uploaded reservation files.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="btn secondary"
+      id="close-manual-attachments"
+    >
+      Close
+    </button>
+  </div>
+
+  <div id="manual-attachments-content" style="margin-top:18px;"></div>
+</div>
+<!-- END MANUAL RESERVATION ATTACHMENT VIEWER -->
+
+</div>
+
+<!-- END MANUAL RESERVATION MANAGEMENT -->
+
+
+
+<!-- END MANUAL RESERVATION MANAGEMENT -->
+
+
+<h1>All Bookings</h1>
+
+
+      <h1>All Bookings</h1>
+
+
+      <p id="booking-admin-message" class="message" role="status"></p>
+
+      
+<div class="panel reservation-panel">
+
+  <div class="reservation-header">
+    <div>
+      <h2>Manage Reservations</h2>
+      <p>Search, review, and manage customer bookings.</p>
+    </div>
+
+    <button type="button" class="btn secondary" id="refresh-bookings">
+      ↻ Refresh Bookings
+    </button>
+  </div>
+
+  <div class="reservation-search">
+    <label for="booking-search">Search Reservations</label>
+    <input
+      type="search"
+      id="booking-search"
+      placeholder="Search booking ID, customer name, or phone number..."
+    >
+  </div>
+
+  <div class="reservation-filter-section">
+    <h3>Filter Bookings</h3>
+
+    <div class="booking-filters">
+
+      <div class="reservation-filter">
+  <label for="booking-status-filter">Booking Status</label>
+  <select id="booking-status-filter">
+    <option value="all">All statuses</option>
+    <option value="Pending">Pending</option>
+    <option value="Approved">Approved</option>
+    <option value="Rejected">Rejected</option>
+  </select>
+</div>
+
+      <div class="reservation-filter">
+        <label for="booking-vehicle-filter">Vehicle</label>
+        <select id="booking-vehicle-filter">
+          <option value="all">All vehicles</option>
+        </select>
+      </div>
+
+      <div class="reservation-filter">
+        <label for="booking-date-from">Rental Date From</label>
+        <input type="date" id="booking-date-from">
+      </div>
+
+      <div class="reservation-filter">
+        <label for="booking-date-to">Rental Date To</label>
+        <input type="date" id="booking-date-to">
+      </div>
+
+    </div>
+  </div>
+
+  <div class="reservation-records-header">
+    <div>
+      <h3>Reservation Records</h3>
+      <p>View customer information and booking status.</p>
+    </div>
+
+    <p id="booking-count" class="booking-count"></p>
+  </div>
+
+  <div class="table-wrap">
+    <table class="booking-table">
+      <thead>
+        <tr>
+          <th>Booking ID</th>
+          <th>Customer</th>
+          <th>Vehicle</th>
+          <th>Rental Dates</th>
+          <th>Contact</th>
+          <th>Trip Details</th>
+          <th>Status</th>
+          <th>Update Status</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+
+      <tbody id="booking-rows">
+        <tr>
+          <td colspan="9">Loading bookings...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+
+<!-- BOOKING HISTORY -->
+<h1>Booking History</h1>
+
+<p>View completed reservations after vehicles have been returned.</p>
+
+<div class="panel reservation-panel">
+
+  <div class="reservation-header">
+    <div>
+      <h2>Completed Reservations</h2>
+      <p>Archived records of completed online bookings and manual reservations.</p>
+    </div>
+
+    <button type="button" class="btn secondary" id="refresh-booking-history">
+      ↻ Refresh Booking History
+    </button>
+  </div>
+
+  <div class="reservation-search">
+    <label for="booking-history-search">Search Booking History</label>
+    <input
+      type="search"
+      id="booking-history-search"
+      placeholder="Search ID, customer, vehicle, or booking source..."
+    >
+  </div>
+
+  <div class="reservation-records-header">
+    <div>
+      <h3>Completed Booking Records</h3>
+      <p>Completed reservations are retained for business records.</p>
+    </div>
+
+    <p id="booking-history-count" class="booking-count">0 records</p>
+  </div>
+
+  <div class="table-wrap">
+    <table class="booking-table">
+      <thead>
+        <tr>
+          <th>Booking ID</th>
+          <th>Customer</th>
+          <th>Vehicle</th>
+          <th>Rental Dates</th>
+          <th>Contact</th>
+          <th>Booking Type</th>
+          <th>Rental Amount</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody id="booking-history-rows">
+        <tr>
+          <td colspan="8">Loading booking history...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+<!-- END BOOKING HISTORY -->
+
+      <!-- RENTAL EXTENSION REQUESTS -->
+      <h1>Rental Extension Requests</h1>
+
+      <p>Review customer requests to extend their rental period.</p>
+
+      <p id="extension-admin-message" class="message" role="status"></p>
+
+      <div class="panel">
+        <div class="booking-toolbar">
+          <h2>Manage Extensions</h2>
+          <button
+            type="button"
+            class="btn secondary"
+            id="refresh-extensions"
+          >
+            Refresh Requests
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="booking-table">
+            <thead>
+              <tr>
+                <th>Request ID</th>
+                <th>Customer</th>
+                <th>Vehicle</th>
+                <th>Current Return</th>
+                <th>Requested Return</th>
+                <th>Additional Charge (₱)</th>
+                <th>Admin Note</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody id="extension-request-rows">
+              <tr>
+                <td colspan="8">Loading extension requests...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- EXTENSION PAYMENT SUBMISSIONS -->
+      <h1>Extension Payment Submissions</h1>
+
+      <p>Review client payments and verify uploaded receipts for rental extensions.</p>
+
+      <p id="extension-payment-admin-message" class="message" role="status"></p>
+
+      <div class="panel">
+        <div class="booking-toolbar">
+          <h2>Client Extension Payments</h2>
+
+          <button
+            type="button"
+            class="btn secondary"
+            id="refresh-extension-payments"
+          >
+            Refresh Payments
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="booking-table">
+            <thead>
+              <tr>
+                <th>Payment ID</th>
+                <th>Customer</th>
+                <th>Booking</th>
+                <th>Amount</th>
+                <th>Payment Method</th>
+                <th>Reference Number</th>
+                <th>Payment Date</th>
+                <th>Receipt</th>
+                <th>Status</th>
+                <th>Admin Note</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody id="extension-payment-rows">
+              <tr>
+                <td colspan="11">Loading extension payments...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+    </main>
+
+  </div>
+
+  <script src="/admin-assets/admin.js"></script>
+</body>
+</html>

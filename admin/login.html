@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071a30">
+
+  <title>Admin Login | Ibrahim Transport Services</title>
+
+  <link rel="stylesheet" href="/admin-assets/admin.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body.login-page {
+      min-height: 100vh;
+      margin: 0;
+      padding: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      color: #fff;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(23,105,170,.28), transparent 35%),
+        radial-gradient(circle at 90% 90%, rgba(23,105,170,.18), transparent 35%),
+        linear-gradient(135deg, #061426, #0b2342 55%, #102f50);
+    }
+
+    .admin-layout {
+      width: 100%;
+      max-width: 1000px;
+      min-height: 570px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 23px;
+      background: rgba(255,255,255,.055);
+      box-shadow: 0 30px 80px rgba(0,0,0,.35);
+      backdrop-filter: blur(15px);
+    }
+
+    /* BRAND SIDE */
+
+    .admin-brand {
+      padding: 55px 45px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        linear-gradient(145deg, rgba(5,20,38,.72), rgba(9,48,83,.82)),
+        url("/images/fleet-banner.jpg") center/cover;
+    }
+
+    .admin-logo {
+      width: 78px;
+      height: 78px;
+      padding: 8px;
+      object-fit: contain;
+      background: white;
+      border-radius: 15px;
+      margin-bottom: 25px;
+    }
+
+    .admin-brand-name {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      line-height: 1.7;
+    }
+
+    .admin-brand h2 {
+      margin: 45px 0 18px;
+      font-size: 39px;
+      line-height: 1.15;
+      letter-spacing: -1px;
+    }
+
+    .admin-brand p {
+      max-width: 350px;
+      color: rgba(255,255,255,.72);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .security-note {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 35px;
+      padding: 14px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 10px;
+      background: rgba(255,255,255,.07);
+      font-size: 12px;
+      color: rgba(255,255,255,.85);
+    }
+
+    .security-icon {
+      width: 35px;
+      height: 35px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: rgba(52,153,222,.2);
+      font-size: 18px;
+    }
+
+    .brand-footer {
+      color: rgba(255,255,255,.5);
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    /* LOGIN SIDE */
+
+    .admin-login-panel {
+      padding: 55px 45px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #fff;
+      color: #172b45;
+    }
+
+    .admin-mobile-logo {
+      display: none;
+    }
+
+    .login-eyebrow {
+      margin: 0 0 12px;
+      color: #1769aa;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .admin-login-panel h1 {
+      margin: 0;
+      color: #0b2342;
+      font-size: 34px;
+      letter-spacing: -1px;
+    }
+
+    .login-description {
+      margin: 12px 0 35px;
+      color: #8491a3;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .admin-login-panel label {
+      display: block;
+      margin-bottom: 20px;
+      color: #263c57;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .admin-login-panel input {
+      width: 100%;
+      height: 51px;
+      margin-top: 9px;
+      padding: 0 14px;
+      border: 1px solid #dce4ed;
+      border-radius: 9px;
+      outline: none;
+      background: #f8fafc;
+      color: #172b45;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .admin-login-panel input:focus {
+      border-color: #1769aa;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(23,105,170,.09);
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap input {
+      padding-right: 65px;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: #1769aa;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .admin-login-panel .btn {
+      width: 100%;
+      min-height: 52px;
+      border: none;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0b2342, #1769aa);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(11,35,66,.17);
+      transition: .2s;
+    }
+
+    .admin-login-panel .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(11,35,66,.24);
+    }
+
+    .admin-login-panel .btn:disabled {
+      opacity: .65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .message {
+      min-height: 20px;
+      margin: 15px 0;
+      color: #dc3545;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .admin-back-link {
+      display: block;
+      margin-top: 20px;
+      color: #64748b;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .admin-back-link:hover {
+      color: #1769aa;
+      text-decoration: underline;
+    }
+
+    .admin-access-note {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid #edf0f5;
+      color: #9aa5b4;
+      font-size: 11px;
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 760px) {
+      body.login-page {
+        padding: 15px;
+      }
+
+      .admin-layout {
+        max-width: 460px;
+        min-height: auto;
+        grid-template-columns: 1fr;
+      }
+
+      .admin-brand {
+        display: none;
+      }
+
+      .admin-login-panel {
+        padding: 38px 25px;
+      }
+
+      .admin-mobile-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 35px;
+      }
+
+      .admin-mobile-logo img {
+        width: 55px;
+        height: 55px;
+        padding: 5px;
+        object-fit: contain;
+        background: #f1f5fa;
+        border-radius: 10px;
+      }
+
+      .admin-mobile-logo strong {
+        display: block;
+        color: #0b2342;
+        font-size: 12px;
+        line-height: 1.6;
+      }
+
+      .admin-mobile-logo span {
+        color: #8290a2;
+        font-size: 11px;
+      }
+
+      .admin-login-panel h1 {
+        font-size: 29px;
+      }
+    }
+  </style>
+</head>
+
+<body class="login-page">
+
+  <main class="admin-layout">
+
+    <!-- BRAND PANEL -->
+
+    <section class="admin-brand">
+
+      <div>
+        <img
+          src="/images/logo.png"
+          alt="Ibrahim Transport Services"
+          class="admin-logo"
+        >
+
+        <div class="admin-brand-name">
+          IBRAHIM TRANSPORT SERVICES
+        </div>
+
+        <h2>Management<br>Starts Here.</h2>
+
+        <p>
+          Manage your vehicle fleet, client bookings,
+          reservations, payments and transport operations
+          through your administration portal.
+        </p>
+
+        <div class="security-note">
+          <div class="security-icon">🔒</div>
+          <div>
+            <strong>Authorized Access Only</strong><br>
+            Restricted administrative portal.
+          </div>
+        </div>
+      </div>
+
+      <div class="brand-footer">
+        TRANSPORT SOLUTIONS FOR BUSINESSES IN LEYTE
+        <br>
+        © <span id="adminYear"></span> Ibrahim Transport Services
+      </div>
+
+    </section>
+
+
+    <!-- ADMIN LOGIN -->
+
+    <section class="admin-login-panel">
+
+      <div class="admin-mobile-logo">
+        <img src="/images/logo.png" alt="Ibrahim Transport Logo">
+        <div>
+          <strong>IBRAHIM TRANSPORT SERVICES</strong>
+          <span>Administration Portal</span>
+        </div>
+      </div>
+
+      <p class="login-eyebrow">
+        ADMINISTRATOR PORTAL
+      </p>
+
+      <h1>Welcome Back!</h1>
+
+      <p class="login-description">
+        Sign in with your administrator credentials
+        to access the management dashboard.
+      </p>
+
+      <form id="login-form" class="login-card">
+
+        <label>
+          Username
+
+          <input
+            type="text"
+            name="username"
+            placeholder="Enter your username"
+            required
+            autocomplete="username"
+          >
+        </label>
+
+        <label>
+          Password
+
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="admin-password"
+              name="password"
+              placeholder="Enter your password"
+              required
+              autocomplete="current-password"
+            >
+
+            <button
+              type="button"
+              class="password-toggle"
+              id="password-toggle"
+              aria-label="Show password"
+            >
+              SHOW
+            </button>
+          </div>
+        </label>
+
+        <button class="btn" type="submit">
+          Secure Admin Login
+        </button>
+
+        <p
+          id="login-message"
+          class="message"
+          role="alert"
+          aria-live="polite"
+        ></p>
+
+      </form>
+
+      <a href="/" class="admin-back-link">
+        ← Back to Ibrahim Transport Website
+      </a>
+
+      <div class="admin-access-note">
+        This portal is intended for authorized administrators only.
+        <br>
+        Keep your login credentials private.
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <script>
+    document.getElementById("adminYear").textContent =
+      new Date().getFullYear();
+
+    const passwordInput =
+      document.getElementById("admin-password");
+
+    const passwordToggle =
+      document.getElementById("password-toggle");
+
+    passwordToggle.addEventListener("click", function() {
+      const isPassword = passwordInput.type === "password";
+
+      passwordInput.type = isPassword ? "text" : "password";
+      passwordToggle.textContent = isPassword ? "HIDE" : "SHOW";
+
+      passwordToggle.setAttribute(
+        "aria-label",
+        isPassword ? "Hide password" : "Show password"
+      );
+    });
+  </script>
+
+  <!-- KEEP EXISTING ADMIN LOGIN FUNCTIONALITY -->
+  <script src="/admin-assets/admin.js"></script>
+
+</body>
+</html>

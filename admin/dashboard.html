@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Ibrahim Transport</title>
+  <link rel="stylesheet" href="/admin-assets/admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+  <aside class="sidebar">
+    <a class="admin-brand" href="/admin/dashboard.html">
+      IBRAHIM<br>
+      <small>TRANSPORT SERVICES</small>
+    </a>
+
+    <a class="selected" href="/admin/dashboard.html">Dashboard</a>
+    <a href="/admin/bookings.html">Bookings</a>
+    <a href="/admin/payments.html">Client Payments</a>
+    <a href="/admin/vehicles.html">Vehicles</a>
+    <a href="/" target="_blank" rel="noopener noreferrer">View website</a>
+    <a href="/admin/messages.html">Messages</a>
+
+    <button id="logout-button" class="logout">Log out</button>
+  </aside>
+
+  <main class="admin-main">
+
+    <p class="eyebrow">OVERVIEW</p>
+    <h1>Dashboard</h1>
+
+    <div id="stats" class="stats-grid">
+      <div class="stat">Loading...</div>
+    </div>
+
+    <section class="panel">
+      <h2>Quick actions</h2>
+      <p>
+        Review new reservations, check client payments, update vehicle
+        availability, and keep your fleet information current.
+      </p>
+
+      <a class="btn" href="/admin/bookings.html">View bookings</a>
+      <a class="btn secondary" href="/admin/payments.html">View client payments</a>
+      <a class="btn secondary" href="/admin/vehicles.html">Manage vehicles</a>
+    </section>
+
+  </main>
+</div>
+
+<script src="/admin-assets/admin.js"></script>
+
+</body>
+</html>
+

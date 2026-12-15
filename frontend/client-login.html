@@ -1,0 +1,572 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b2342">
+
+  <title>Client Login | Ibrahim Transport Services</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: #f2f5fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      color: #172b45;
+    }
+
+    .login-wrapper {
+      width: 100%;
+      max-width: 1050px;
+      min-height: 610px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #fff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 25px 70px rgba(11, 35, 66, .13);
+    }
+
+    /* LEFT BRAND PANEL */
+
+    .brand-panel {
+      position: relative;
+      padding: 55px 45px;
+      background:
+        linear-gradient(145deg,
+          rgba(7, 25, 49, .96),
+          rgba(15, 68, 117, .88)),
+        url("/images/fleet-banner.jpg") center/cover;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .brand-panel::after {
+      content: "";
+      position: absolute;
+      width: 330px;
+      height: 330px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50%;
+      right: -140px;
+      bottom: -120px;
+      box-shadow:
+        0 0 0 35px rgba(255,255,255,.035),
+        0 0 0 75px rgba(255,255,255,.025);
+    }
+
+    .brand-content,
+    .brand-bottom {
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-logo {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      background: white;
+      border-radius: 15px;
+      padding: 8px;
+      margin-bottom: 25px;
+    }
+
+    .brand-name {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1.6;
+    }
+
+    .brand-panel h2 {
+      font-size: clamp(30px, 4vw, 43px);
+      line-height: 1.13;
+      margin: 45px 0 18px;
+      letter-spacing: -1.5px;
+    }
+
+    .brand-panel p {
+      color: rgba(255,255,255,.8);
+      line-height: 1.8;
+      font-size: 15px;
+      max-width: 360px;
+    }
+
+    .brand-highlight {
+      margin-top: 35px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: rgba(255,255,255,.9);
+    }
+
+    .highlight-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #55d6a0;
+      box-shadow: 0 0 12px #55d6a0;
+    }
+
+    .brand-bottom {
+      font-size: 12px;
+      color: rgba(255,255,255,.65);
+      line-height: 1.7;
+    }
+
+    /* RIGHT LOGIN PANEL */
+
+    .login-panel {
+      padding: 65px 55px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .mobile-logo {
+      display: none;
+    }
+
+    .welcome-label {
+      color: #1769aa;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .login-panel h1 {
+      margin: 0;
+      font-size: 34px;
+      color: #0b2342;
+      letter-spacing: -1px;
+    }
+
+    .subtitle {
+      color: #7b8797;
+      font-size: 14px;
+      line-height: 1.7;
+      margin: 12px 0 35px;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #243b56;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      height: 52px;
+      padding: 0 15px;
+      border: 1px solid #dce3ed;
+      border-radius: 10px;
+      outline: none;
+      font-size: 14px;
+      background: #f9fbfd;
+      color: #172b45;
+      transition: .2s ease;
+    }
+
+    .input-wrap input:focus {
+      border-color: #1769aa;
+      background: white;
+      box-shadow: 0 0 0 4px rgba(23,105,170,.09);
+    }
+
+    .input-wrap input::placeholder {
+      color: #a4afbd;
+    }
+
+    .password-input {
+      padding-right: 75px !important;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: #1769aa;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .login-button {
+      width: 100%;
+      height: 53px;
+      border: 0;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0b2342, #1769aa);
+      color: white;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .25s ease;
+      box-shadow: 0 9px 20px rgba(11,35,66,.17);
+    }
+
+    .login-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 13px 25px rgba(11,35,66,.23);
+    }
+
+    .login-button:disabled {
+      opacity: .65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .message {
+      min-height: 20px;
+      margin: 15px 0 0;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .register-box {
+      margin-top: 30px;
+      padding: 19px;
+      text-align: center;
+      border: 1px solid #e8edf4;
+      background: #f8fafc;
+      border-radius: 12px;
+      color: #7b8797;
+      font-size: 13px;
+    }
+
+    .register-box a {
+      color: #1769aa;
+      font-weight: 800;
+      text-decoration: none;
+      margin-left: 4px;
+    }
+
+    .register-box a:hover,
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 23px;
+      color: #64748b;
+      font-size: 13px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 760px) {
+      body {
+        padding: 15px;
+        align-items: flex-start;
+      }
+
+      .login-wrapper {
+        max-width: 470px;
+        min-height: auto;
+        grid-template-columns: 1fr;
+        border-radius: 19px;
+        margin: auto;
+      }
+
+      .brand-panel {
+        display: none;
+      }
+
+      .login-panel {
+        padding: 38px 25px;
+      }
+
+      .mobile-logo {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        margin-bottom: 35px;
+      }
+
+      .mobile-logo img {
+        width: 55px;
+        height: 55px;
+        object-fit: contain;
+        border-radius: 10px;
+      }
+
+      .mobile-logo strong {
+        display: block;
+        color: #0b2342;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .mobile-logo span {
+        display: block;
+        color: #8290a2;
+        font-size: 11px;
+      }
+
+      .login-panel h1 {
+        font-size: 29px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .login-panel {
+        padding: 30px 19px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="login-wrapper">
+
+    <!-- BRAND PANEL -->
+
+    <section class="brand-panel">
+
+      <div class="brand-content">
+
+        <img
+          src="/images/logo.png"
+          alt="Ibrahim Transport Services Logo"
+          class="brand-logo"
+        >
+
+        <div class="brand-name">
+          Ibrahim Transport Services
+        </div>
+
+        <h2>Your Journey.<br>Our Priority.</h2>
+
+        <p>
+          Reliable, clean and comfortable transportation
+          services for your personal and business travel
+          needs in Ormoc City and Leyte.
+        </p>
+
+        <div class="brand-highlight">
+          <span class="highlight-dot"></span>
+          Your trusted transport partner
+        </div>
+
+      </div>
+
+      <div class="brand-bottom">
+        TRANSPORT SOLUTIONS FOR BUSINESSES IN LEYTE
+        <br>
+        © <span id="brandYear"></span> Ibrahim Transport Services
+      </div>
+
+    </section>
+
+
+    <!-- LOGIN FORM -->
+
+    <section class="login-panel">
+
+      <div class="mobile-logo">
+        <img src="/images/logo.png" alt="Ibrahim Transport Services">
+        <div>
+          <strong>IBRAHIM TRANSPORT SERVICES</strong>
+          <span>Ormoc City, Leyte</span>
+        </div>
+      </div>
+
+      <div class="welcome-label">
+        CLIENT PORTAL
+      </div>
+
+      <h1>Welcome Back!</h1>
+
+      <p class="subtitle">
+        Log in to your account to manage your bookings
+        and enjoy a convenient rental experience.
+      </p>
+
+      <form id="loginForm">
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+
+          <div class="input-wrap">
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter your email address"
+              autocomplete="email"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+
+          <div class="input-wrap">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="password-input"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            >
+
+            <button
+              type="button"
+              class="toggle-password"
+              id="togglePassword"
+              aria-label="Show password"
+            >
+              SHOW
+            </button>
+          </div>
+        </div>
+
+        <button
+          class="login-button"
+          id="loginButton"
+          type="submit"
+        >
+          Log In to Your Account
+        </button>
+
+        <p
+          class="message"
+          id="message"
+          role="alert"
+          aria-live="polite"
+        ></p>
+
+      </form>
+
+      <div class="register-box">
+        Don't have an account?
+        <a href="/client/register">Create Account</a>
+      </div>
+
+      <a class="back-link" href="/">
+        ← Back to Ibrahim Transport Homepage
+      </a>
+
+    </section>
+
+  </main>
+
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const message = document.getElementById("message");
+    const button = document.getElementById("loginButton");
+    const passwordInput = document.getElementById("password");
+    const togglePassword = document.getElementById("togglePassword");
+
+    document.getElementById("brandYear").textContent =
+      new Date().getFullYear();
+
+    togglePassword.addEventListener("click", function() {
+      const isPassword = passwordInput.type === "password";
+
+      passwordInput.type = isPassword ? "text" : "password";
+      togglePassword.textContent = isPassword ? "HIDE" : "SHOW";
+      togglePassword.setAttribute(
+        "aria-label",
+        isPassword ? "Hide password" : "Show password"
+      );
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedNext = params.get("next");
+
+    const nextPage =
+      requestedNext &&
+      requestedNext.startsWith("/") &&
+      !requestedNext.startsWith("//") &&
+      !requestedNext.includes("\\")
+        ? requestedNext
+        : "/";
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      message.textContent = "";
+      message.style.color = "#dc3545";
+
+      button.disabled = true;
+      button.textContent = "Logging in...";
+
+      const email = document.getElementById("email").value.trim();
+      const password = passwordInput.value;
+
+      try {
+        const response = await fetch("/api/client/login", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          credentials: "same-origin",
+          body: JSON.stringify({ email, password })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.error || "Unable to log in.");
+        }
+
+        message.style.color = "#198754";
+        message.textContent = "Login successful! Redirecting...";
+
+        window.location.href = nextPage;
+
+      } catch (error) {
+        message.style.color = "#dc3545";
+        message.textContent = error.message;
+
+        button.disabled = false;
+        button.textContent = "Log In to Your Account";
+      }
+    });
+  </script>
+
+</body>
+</html>
