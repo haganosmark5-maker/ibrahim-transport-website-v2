@@ -614,6 +614,31 @@ console.log("Manual booking system ready.");
 
 
 // ==========================================
+// BOOKING FEE SETTINGS
+// ==========================================
+
+db.exec(`
+  CREATE TABLE IF NOT EXISTS booking_fee_settings (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    reservation_fee INTEGER NOT NULL DEFAULT 500,
+    sedan_carwash INTEGER NOT NULL DEFAULT 150,
+    hatchback_carwash INTEGER NOT NULL DEFAULT 150,
+    mpv_carwash INTEGER NOT NULL DEFAULT 200,
+    van_carwash INTEGER NOT NULL DEFAULT 300,
+    pickup_carwash INTEGER NOT NULL DEFAULT 250,
+    delivery_fee INTEGER NOT NULL DEFAULT 0,
+    updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+  );
+`);
+
+db.prepare(`
+  INSERT OR IGNORE INTO booking_fee_settings (id)
+  VALUES (1)
+`).run();
+
+console.log("Booking fee settings ready.");
+
+// ==========================================
 // DATABASE READY
 // ==========================================
 

@@ -1718,12 +1718,13 @@ app.post(
         });
       }
 
+      
       // GET VEHICLE CATEGORY FOR CARWASH FEE
       const vehicle = db.prepare(`
-  SELECT id, category, available
-  FROM vehicles
-  WHERE id = ?
-`).get(vehicleId);
+        SELECT id, category, available
+        FROM vehicles
+        WHERE id = ?
+      `).get(vehicleId);
 
       if (!vehicle || !vehicle.available) {
         cleanupUploads();
@@ -1733,28 +1734,44 @@ app.post(
         });
       }
 
-      // FIXED CARWASH FEE BASED ON VEHICLE CATEGORY
-      const carwashFees = {
-        "sedan": 150,
-        "hatchback": 150,
-        "mpv": 200,
-        "van": 300,
-        "pickup": 250
-      };
+      // GET ADMIN-MANAGED BOOKING FEE SETTINGS
+      const feeSettings = db.prepare(`
+        SELECT *
+        FROM booking_fee_settings
+        WHERE id = 1
+      `).get();
 
+      if (!feeSettings) {
+        cleanupUploads();
+
+        return res.status(500).json({
+          error: "Booking fee settings are unavailable."
+        });
+      }
+
+      // GET CARWASH FEE BY VEHICLE CATEGORY
       const vehicleCategory = String(vehicle.category || "")
         .trim()
         .toLowerCase();
 
-      const carwashFee = carwashFees[vehicleCategory] ?? 0;
+      const carwashFeeMap = {
+        sedan: feeSettings.sedan_carwash,
+        hatchback: feeSettings.hatchback_carwash,
+        mpv: feeSettings.mpv_carwash,
+        van: feeSettings.van_carwash,
+        pickup: feeSettings.pickup_carwash
+      };
 
-      // DELIVERY FEE STARTS AT ZERO.
-      // ADMIN WILL SET THE FEE MANUALLY FOR LOCATIONS
-      // OUTSIDE ORMOC CITY PROPER.
-      const deliveryFee = 0;
+      const carwashFee = carwashFeeMap[vehicleCategory] ?? 0;
 
+      // GET ADMIN-DEFINED DELIVERY AND RESERVATION FEES
+      const deliveryFee = feeSettings.delivery_fee;
+      const reservationFee = feeSettings.reservation_fee;
+
+      // CALCULATE RENTAL DAYS
       const start = new Date(pickup_date + "T00:00:00Z");
       const end = new Date(return_date + "T00:00:00Z");
+
       const calculatedDays = Math.round(
         (end - start) / 86400000
       );
@@ -1767,6 +1784,7 @@ app.post(
         });
       }
 
+      // CHECK VEHICLE BOOKING CONFLICT
       if (hasApprovedConflict(vehicleId, pickup_date, return_date)) {
         cleanupUploads();
 
@@ -2019,6 +2037,70 @@ app.get("/api/admin/summary", requireAdmin, (req, res) => {
   });
 });
 
+
+ // ==========================================
+ // ADMIN BOOKING FEE SETTINGS
+ // ==========================================
+
+// GET CURRENT FEE SETTINGS
+app.get("/api/admin/booking-fees", requireAdmin, (req, res) => {
+  const settings = db.prepare(`
+    SELECT *
+    FROM booking_fee_settings
+    WHERE id = 1
+  `).get();
+
+  res.json(settings);
+});
+
+// UPDATE FEE SETTINGS
+app.patch("/api/admin/booking-fees", requireAdmin, (req, res) => {
+  const fields = [
+    "reservation_fee",
+    "sedan_carwash",
+    "hatchback_carwash",
+    "mpv_carwash",
+    "van_carwash",
+    "pickup_carwash",
+    "delivery_fee"
+  ];
+
+  const values = {};
+
+  for (const field of fields) {
+    const value = Number(req.body[field]);
+
+    if (
+      !Number.isInteger(value) ||
+      value < 0 ||
+      value > 1000000
+    ) {
+      return res.status(400).json({
+        error: `Invalid amount for ${field}.`
+      });
+    }
+
+    values[field] = value;
+  }
+
+  db.prepare(`
+    UPDATE booking_fee_settings
+    SET
+      reservation_fee = @reservation_fee,
+      sedan_carwash = @sedan_carwash,
+      hatchback_carwash = @hatchback_carwash,
+      mpv_carwash = @mpv_carwash,
+      van_carwash = @van_carwash,
+      pickup_carwash = @pickup_carwash,
+      delivery_fee = @delivery_fee,
+      updated_at = CURRENT_TIMESTAMP
+    WHERE id = 1
+  `).run(values);
+
+  res.json({
+    message: "Booking fee settings updated successfully."
+  });
+});
 
  
  // ==========================================
