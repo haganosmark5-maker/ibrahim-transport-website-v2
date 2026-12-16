@@ -98,84 +98,19 @@ function isTrue(value) {
 }
 
 
+
+
 // ==========================================
-// CLIENT ACCOUNT VERIFICATION
+// PUBLIC BOOKING - CLIENT LOGIN NOT REQUIRED
 // ==========================================
 
 let currentClient = null;
 let clientVerified = Promise.resolve(true);
 
 async function verifyClientAccount() {
-  try {
-    const response = await fetch(API.client, {
-      credentials: "same-origin"
-    });
-
-    if (response.status === 401) {
-      window.location.href =
-        "/client/login?next=" +
-        encodeURIComponent("/booking.html");
-
-      return false;
-    }
-
-    if (!response.ok) {
-      throw new Error("Unable to verify your account.");
-    }
-
-    const result = await response.json();
-
-    currentClient = result.client || result;
-
-    if (!currentClient.full_name || !currentClient.email) {
-      throw new Error("Your account information is incomplete.");
-    }
-
-    const nameField =
-      document.getElementById("customer-name");
-
-    const emailField =
-      document.getElementById("customer-email");
-
-    if (nameField) {
-      nameField.value = currentClient.full_name;
-    }
-
-   if (emailField) {
-  emailField.value = currentClient.email;
+  return true;
 }
 
-// Enable booking button after successful verification
-const submitButton = document.querySelector(
-  "#booking-form button[type='submit']"
-);
-
-if (submitButton) {
-  submitButton.disabled = false;
-  submitButton.textContent = "Submit Booking Request →";
-}
-
-return true;
-
-  } catch (error) {
-    console.error("Client verification error:", error);
-
-    currentClient = null;
-
-    const message =
-      document.getElementById("booking-message");
-
-    if (message) {
-      message.textContent =
-        error.message ||
-        "Unable to verify your account. Please log in again.";
-
-      message.className = "form-message error";
-    }
-
-    return false;
-  }
-}
 
 
 // ==========================================
@@ -727,9 +662,7 @@ const bookingForm =
 
 if (bookingForm) {
 
-  // CLIENT VERIFICATION
 
-  clientVerified = verifyClientAccount();
 
 
   const pickup =
@@ -1302,8 +1235,14 @@ function showBookingStep(index) {
   currentBookingStep = index;
 
   bookingSteps.forEach((step, i) => {
-    step.hidden = i !== index;
-  });
+  if (i === index) {
+    step.removeAttribute("hidden");
+    step.style.display = "block";
+  } else {
+    step.setAttribute("hidden", "");
+    step.style.display = "none";
+  }
+});
 
   if (stepLabel) {
     stepLabel.textContent =
@@ -1318,7 +1257,16 @@ function showBookingStep(index) {
     progressBar.style.width =
       `${((index + 1) / bookingSteps.length) * 100}%`;
   }
+// UPDATE BOOKING PROGRESS LABELS
 
+const progressLabels = bookingForm.querySelectorAll(
+  ".booking-progress-labels span"
+);
+
+progressLabels.forEach((label, i) => {
+  label.classList.toggle("active", i === index);
+  label.classList.toggle("completed", i < index);
+});
   message.textContent = "";
   message.className = "form-message";
 
@@ -1367,39 +1315,58 @@ function validateCurrentBookingStep() {
 }
 
 
+
 // NEXT BUTTONS
 
 bookingForm.querySelectorAll(".next-step").forEach(button => {
   button.addEventListener("click", async () => {
 
+    // Validate the fields in the current step
     if (!validateCurrentBookingStep()) return;
 
-    // Check vehicle availability on Step 2
+    // STEP 2: Validate vehicle and rental schedule
     if (currentBookingStep === 1) {
 
+      if (!bookingVehicleSelect.value) {
+        message.textContent = "Please select a vehicle.";
+        message.className = "form-message error";
+        bookingVehicleSelect.focus();
+        return;
+      }
+
+      if (!pickup.value || !returning.value) {
+        message.textContent = "Please select your pick-up and return dates.";
+        message.className = "form-message error";
+        return;
+      }
+
+      if (returning.value <= pickup.value) {
+        message.textContent = "Return date must be after pick-up date.";
+        message.className = "form-message error";
+        returning.focus();
+        return;
+      }
+
+      // Check availability, but do not block the next step
+      // if the availability service has an error.
       button.disabled = true;
-      button.textContent = "Checking Availability...";
+      button.textContent = "Checking Schedule...";
 
       try {
         const available = await checkAvailability();
 
         if (!available) {
           message.textContent =
-            "Please choose an available vehicle and rental schedule before continuing.";
+            "Availability is not confirmed yet. You may continue, but the vehicle must be confirmed before your booking can be submitted.";
 
           message.className = "form-message error";
-          return;
+        } else {
+          message.textContent = "";
+          message.className = "form-message";
         }
 
       } catch (error) {
         console.error("Availability check error:", error);
-
-        message.textContent =
-          "Unable to check availability. Please try again.";
-
-        message.className = "form-message error";
-        return;
-
       } finally {
         button.disabled = false;
         button.textContent = "Next Step →";
@@ -1409,6 +1376,7 @@ bookingForm.querySelectorAll(".next-step").forEach(button => {
     showBookingStep(currentBookingStep + 1);
   });
 });
+
 
 
 // BACK BUTTONS
@@ -1829,21 +1797,7 @@ if (bookingSteps.length === 5) {
         message.className = "form-message";
 
 
-        // VERIFY CLIENT
-
-        const isClientVerified =
-          await clientVerified;
-
-        if (!isClientVerified || !currentClient) {
-
-          message.textContent =
-            "Please log in to your client account before booking.";
-
-          message.className =
-            "form-message error";
-
-          return;
-        }
+        
 
 
         // VALIDATE FIELDS
@@ -2069,23 +2023,7 @@ if (bookingSteps.length === 5) {
           bookingForm.reset();
 
 
-          // RESTORE CLIENT ACCOUNT DETAILS
-
-          const nameField =
-            document.getElementById("customer-name");
-
-          const emailField =
-            document.getElementById("customer-email");
-
-          if (nameField && currentClient) {
-            nameField.value =
-              currentClient.full_name || "";
-          }
-
-          if (emailField && currentClient) {
-            emailField.value =
-              currentClient.email || "";
-          }
+          
 
 
           // RESET VALIDATION

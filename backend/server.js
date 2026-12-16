@@ -31,7 +31,6 @@ app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-
 app.use(session({
   store: new SQLiteStore({
     db: "sessions.db",
@@ -47,7 +46,6 @@ app.use(session({
     maxAge: 1000 * 60 * 60 * 8
   }
 }));
-
 
 const frontendPath = path.join(__dirname, "..", "frontend");
 const adminPath = path.join(__dirname, "..", "admin");
@@ -73,6 +71,11 @@ if (!fs.existsSync(vehicleImageDir)) {
   fs.mkdirSync(vehicleImageDir, { recursive: true });
 }
 
+// ==========================================
+// SERVE CLIENT WEBSITE
+// ==========================================
+
+app.use(express.static(frontendPath));
 
 // ==========================================
 // PRIVATE FILE UPLOADS
@@ -122,7 +125,6 @@ const bookingUploads = upload.fields([
   { name: "government_id_2", maxCount: 1 },
   { name: "selfie_with_id", maxCount: 1 }
 ]);
-
 
 // ==========================================
 // MANUAL RESERVATION ATTACHMENT UPLOADS
@@ -219,7 +221,6 @@ const manualBookingUpload = multer({
   { name: "other_files", maxCount: 5 }
 ]);
 
-
 function deletePrivateFile(filename) {
   if (!filename) return;
 
@@ -292,7 +293,29 @@ function requireAdmin(req, res, next) {
 
   return res.redirect("/admin/login.html");
 }
+// ==========================================
+// ADMIN PAGE AND ASSET ROUTES
+// ==========================================
 
+// Serve admin CSS and JavaScript files
+app.use(
+  "/admin-assets",
+  express.static(adminPath)
+);
+
+// Serve admin HTML pages
+// Login page is public; all other admin pages require login.
+app.use(
+  "/admin",
+  (req, res, next) => {
+    if (req.path === "/login.html") {
+      return next();
+    }
+
+    return requireAdmin(req, res, next);
+  },
+  express.static(adminPath)
+);
 function requireClient(req, res, next) {
   if (req.session && req.session.clientId) {
     return next();
@@ -1575,7 +1598,6 @@ app.get("/api/availability", (req, res) => {
 
 app.post(
   "/api/bookings",
-  requireClient,
   (req, res, next) => {
     bookingUploads(req, res, error => {
       if (error) {
@@ -1602,54 +1624,44 @@ app.post(
 
     try {
       const {
-        phone,
-        address,
-        employer_business,
-        employment_status,
-        purpose,
-        destinations,
-        vehicle_id,
-        pickup_date,
-        pickup_time,
-        return_date,
-        pickup_location,
-        rental_type,
-        facebook_account,
-        reservation_fee_agreement,
-        privacy_consent,
-        message
-      } = req.body;
+    customer_name,
+    phone,
+    email,
+    address,
+    employer_business,
+    employment_status,
+    purpose,
+    destinations,
+    vehicle_id,
+    pickup_date,
+    pickup_time,
+    return_date,
+    pickup_location,
+    rental_type,
+    facebook_account,
+    reservation_fee_agreement,
+    privacy_consent,
+    message
+  } = req.body;
 
-      const client = db.prepare(`
-        SELECT id, full_name, email
-        FROM clients
-        WHERE id = ?
-      `).get(req.session.clientId);
-
-      if (!client) {
-        cleanupUploads();
-
-        return res.status(401).json({
-          error: "Please log in to your client account again."
-        });
-      }
-
-      const name = client.full_name;
-      const email = client.email;
-      const contact = String(phone || "").trim();
-      const vehicleId = Number(vehicle_id);
+      // GET CUSTOMER DETAILS FROM BOOKING FORM
+const name = String(customer_name || "").trim();
+const customerEmail = String(email || "").trim();
+const contact = String(phone || "").trim();
+const vehicleId = Number(vehicle_id);
 
       if (
-        !contact ||
-        !address ||
-        !purpose ||
-        !destinations ||
-        !pickup_location ||
-        !pickup_time ||
-        !pickup_date ||
-        !return_date ||
-        !rental_type
-      ) {
+  !name ||
+  !contact ||
+  !address ||
+  !purpose ||
+  !destinations ||
+  !pickup_location ||
+  !pickup_time ||
+  !pickup_date ||
+  !return_date ||
+  !rental_type
+) {
         cleanupUploads();
 
         return res.status(400).json({
@@ -1686,10 +1698,14 @@ app.post(
       }
 
       if (
-        name.length > 100 ||
-        contact.length > 30 ||
-        email.length > 150
-      ) {
+  name.length > 100 ||
+  contact.length > 30 ||
+  customerEmail.length > 150 ||
+  (
+    customerEmail &&
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)
+  )
+) {
         cleanupUploads();
 
         return res.status(400).json({
@@ -1838,12 +1854,12 @@ app.post(
           ?
         )
       `).run(
-        client.id,
-        name,
-        contact,
-        email,
-        vehicleId,
-        pickup_date,
+  null,
+  name,
+  contact,
+  customerEmail,
+  vehicleId,
+  pickup_date,
         return_date,
         String(pickup_location).trim(),
         rental_type,
@@ -4530,169 +4546,1118 @@ app.patch("/api/admin/vehicles/:id", requireAdmin, (req, res) => {
   });
 });
 
+ // ==========================================
+ // FINANCIAL MANAGEMENT API
+ // ADMIN ONLY
+ // ==========================================
+
+ const financialTables = {
+   income: "financial_income",
+   expenses: "financial_expenses"
+ };
+
+ function getFinancialTable(type) {
+   return financialTables[type] || null;
+ }
+
+ function validateFinancialInput(body) {
+   const transactionDate = String(body.transaction_date || "").trim();
+   const description = String(body.description || "").trim();
+   const category = String(body.category || "").trim();
+   const amount = Number(body.amount);
+   const paymentMethod = String(body.payment_method || "");
+   const notes = String(body.notes || "").trim();
+
+   let vehicleId = null;
+
+   if (
+     transactionDate === "" ||
+     !isValidDate(transactionDate)
+   ) {
+     return { error: "Please enter a valid transaction date." };
+   }
+
+   if (!description || description.length > 200) {
+     return { error: "Description is required (maximum 200 characters)." };
+   }
+
+   if (
+     !Number.isFinite(amount) ||
+     amount <= 0 ||
+     amount > 1000000000
+   ) {
+     return { error: "Please enter a valid amount." };
+   }
+
+   if (!["Cash", "GCash"].includes(paymentMethod)) {
+     return { error: "Payment method must be Cash or GCash." };
+   }
+
+   if (category.length > 100 || notes.length > 1000) {
+     return { error: "Category or notes are too long." };
+   }
+
+   if (
+     body.vehicle_id !== undefined &&
+     body.vehicle_id !== null &&
+     String(body.vehicle_id).trim() !== ""
+   ) {
+     vehicleId = Number(body.vehicle_id);
+
+     if (!Number.isInteger(vehicleId) || vehicleId <= 0) {
+       return { error: "Invalid vehicle selection." };
+     }
+
+     const vehicle = db.prepare(
+       "SELECT id FROM vehicles WHERE id = ?"
+     ).get(vehicleId);
+
+     if (!vehicle) {
+       return { error: "Selected vehicle does not exist." };
+     }
+   }
+
+   return {
+     data: {
+       transaction_date: transactionDate,
+       description,
+       category,
+       amount,
+       payment_method: paymentMethod,
+       vehicle_id: vehicleId,
+       notes
+     }
+   };
+ }
+
+ // ==========================================
+ // ADD INCOME OR EXPENSE
+ // ==========================================
+
+ app.post(
+   "/api/admin/financial/:type",
+   requireAdmin,
+   (req, res) => {
+     const table = getFinancialTable(req.params.type);
+
+     if (!table) {
+       return res.status(400).json({
+         error: "Invalid financial record type."
+       });
+     }
+
+     const validation = validateFinancialInput(req.body);
+
+     if (validation.error) {
+       return res.status(400).json({
+         error: validation.error
+       });
+     }
+
+     try {
+       const item = validation.data;
+
+       const result = db.prepare(`
+         INSERT INTO ${table} (
+           transaction_date,
+           description,
+           category,
+           amount,
+           payment_method,
+           vehicle_id,
+           notes
+         )
+         VALUES (
+           @transaction_date,
+           @description,
+           @category,
+           @amount,
+           @payment_method,
+           @vehicle_id,
+           @notes
+         )
+       `).run(item);
+
+       res.status(201).json({
+         success: true,
+         message: "Financial record saved successfully.",
+         id: Number(result.lastInsertRowid)
+       });
+
+     } catch (error) {
+       console.error("Financial save error:", error);
+
+       res.status(500).json({
+         error: "Unable to save financial record."
+       });
+     }
+   }
+ );
+
+ // ==========================================
+ // EDIT INCOME OR EXPENSE
+ // ==========================================
+
+ app.patch(
+   "/api/admin/financial/:type/:id",
+   requireAdmin,
+   (req, res) => {
+     const table = getFinancialTable(req.params.type);
+     const id = Number(req.params.id);
+
+     if (!table || !Number.isInteger(id) || id <= 0) {
+       return res.status(400).json({
+         error: "Invalid financial record."
+       });
+     }
+
+     const validation = validateFinancialInput(req.body);
+
+     if (validation.error) {
+       return res.status(400).json({
+         error: validation.error
+       });
+     }
+
+     try {
+       const result = db.prepare(`
+         UPDATE ${table}
+         SET
+           transaction_date = @transaction_date,
+           description = @description,
+           category = @category,
+           amount = @amount,
+           payment_method = @payment_method,
+           vehicle_id = @vehicle_id,
+           notes = @notes,
+           updated_at = CURRENT_TIMESTAMP
+         WHERE id = @id
+       `).run({
+         ...validation.data,
+         id
+       });
+
+       if (!result.changes) {
+         return res.status(404).json({
+           error: "Financial record not found."
+         });
+       }
+
+       res.json({
+         success: true,
+         message: "Financial record updated successfully."
+       });
+
+     } catch (error) {
+       console.error("Financial update error:", error);
+
+       res.status(500).json({
+         error: "Unable to update financial record."
+       });
+     }
+   }
+ );
+
+ // ==========================================
+ // DELETE INCOME OR EXPENSE
+ // ==========================================
+
+ app.delete(
+   "/api/admin/financial/:type/:id",
+   requireAdmin,
+   (req, res) => {
+     const table = getFinancialTable(req.params.type);
+     const id = Number(req.params.id);
+
+     if (!table || !Number.isInteger(id) || id <= 0) {
+       return res.status(400).json({
+         error: "Invalid financial record."
+       });
+     }
+
+     try {
+       const result = db.prepare(`
+         DELETE FROM ${table}
+         WHERE id = ?
+       `).run(id);
+
+       if (!result.changes) {
+         return res.status(404).json({
+           error: "Financial record not found."
+         });
+       }
+
+       res.json({
+         success: true,
+         message: "Financial record deleted successfully."
+       });
+
+     } catch (error) {
+       console.error("Financial delete error:", error);
+
+       res.status(500).json({
+         error: "Unable to delete financial record."
+       });
+     }
+   }
+ );
+
+ // ==========================================
+ // VIEW ALL FINANCIAL RECORDS
+ // ==========================================
+
+ app.get(
+   "/api/admin/financial/records",
+   requireAdmin,
+   (req, res) => {
+     try {
+       const { from, to, type, payment_method, vehicle_id } = req.query;
+
+       if (from && !isValidDate(from)) {
+         return res.status(400).json({
+           error: "Invalid start date."
+         });
+       }
+
+       if (to && !isValidDate(to)) {
+         return res.status(400).json({
+           error: "Invalid end date."
+         });
+       }
+
+       if (from && to && from > to) {
+         return res.status(400).json({
+           error: "Start date cannot be after end date."
+         });
+       }
+
+       if (type && !getFinancialTable(type)) {
+         return res.status(400).json({
+           error: "Invalid record type."
+         });
+       }
+
+       if (
+         payment_method &&
+         !["Cash", "GCash"].includes(payment_method)
+       ) {
+         return res.status(400).json({
+           error: "Invalid payment method."
+         });
+       }
+
+       let selectedVehicle = null;
+
+       if (vehicle_id !== undefined && vehicle_id !== "") {
+         selectedVehicle = Number(vehicle_id);
+
+         if (
+           !Number.isInteger(selectedVehicle) ||
+           selectedVehicle <= 0
+         ) {
+           return res.status(400).json({
+             error: "Invalid vehicle ID."
+           });
+         }
+       }
+
+       const types = type
+         ? [type]
+         : ["income", "expenses"];
+
+       const results = [];
+
+       for (const recordType of types) {
+         const table = getFinancialTable(recordType);
+
+         let sql = `
+           SELECT
+             f.*,
+             '${recordType}' AS record_type,
+             v.name AS vehicle_name
+           FROM ${table} f
+           LEFT JOIN vehicles v ON v.id = f.vehicle_id
+           WHERE 1 = 1
+         `;
+
+         const params = {};
+
+         if (from) {
+           sql += " AND f.transaction_date >= @from";
+           params.from = from;
+         }
+
+         if (to) {
+           sql += " AND f.transaction_date <= @to";
+           params.to = to;
+         }
+
+         if (payment_method) {
+           sql += " AND f.payment_method = @payment_method";
+           params.payment_method = payment_method;
+         }
+
+         if (selectedVehicle) {
+           sql += " AND f.vehicle_id = @vehicle_id";
+           params.vehicle_id = selectedVehicle;
+         }
+
+         results.push(
+           ...db.prepare(sql).all(params)
+         );
+       }
+
+       results.sort((a, b) => {
+         return (
+           b.transaction_date.localeCompare(a.transaction_date) ||
+           b.id - a.id
+         );
+       });
+
+       res.json(results);
+
+     } catch (error) {
+       console.error("Financial records error:", error);
+
+       res.status(500).json({
+         error: "Unable to load financial records."
+       });
+     }
+   }
+ );
+
 // ==========================================
-// STATIC FILES
+// FINANCIAL OPENING BALANCE SETTINGS
+// CASH AND GCASH
 // ==========================================
 
-app.use("/css", express.static(path.join(frontendPath, "css")));
-app.use("/js", express.static(path.join(frontendPath, "js")));
-app.use("/images", express.static(path.join(frontendPath, "images")));
-app.use("/admin-assets", express.static(adminPath));
+// GET opening balances
+app.get(
+  "/api/admin/financial/opening-balances",
+  requireAdmin,
+  (req, res) => {
+    try {
+      const settings = db.prepare(`
+        SELECT
+          opening_date,
+          cash_balance,
+          gcash_balance,
+          updated_at
+        FROM financial_opening_balances
+        WHERE id = 1
+      `).get();
 
-app.use(
-  "/uploads/vehicles",
-  express.static(vehicleImageDir)
+      res.json({
+        success: true,
+        settings: settings || {
+          opening_date: null,
+          cash_balance: 0,
+          gcash_balance: 0,
+          updated_at: null
+        }
+      });
+
+    } catch (error) {
+      console.error("Get opening balances error:", error);
+
+      res.status(500).json({
+        error: "Unable to load opening balances."
+      });
+    }
+  }
 );
 
-// ==========================================
-// ADMIN UPLOAD VEHICLE PHOTO
-// ==========================================
-
-app.post(
-  "/api/admin/vehicle-image",
+// SAVE opening balances
+app.put(
+  "/api/admin/financial/opening-balances",
   requireAdmin,
-  (req, res, next) => {
-    vehicleImageUpload.single("image")(req, res, error => {
-      if (error) {
+  (req, res) => {
+    try {
+      const {
+        opening_date,
+        cash_balance,
+        gcash_balance
+      } = req.body;
+
+      const cash = Number(cash_balance);
+      const gcash = Number(gcash_balance);
+
+      if (!isValidDate(opening_date)) {
         return res.status(400).json({
-          error: error.message
+          error: "Please provide a valid opening date."
         });
       }
 
-      next();
-    });
-  },
-  (req, res) => {
-    if (!req.file) {
-      return res.status(400).json({
-        error: "Please select a vehicle photo."
+      if (
+        cash_balance === undefined ||
+        cash_balance === null ||
+        cash_balance === "" ||
+        !Number.isFinite(cash) ||
+        cash < 0
+      ) {
+        return res.status(400).json({
+          error: "Invalid opening Cash balance."
+        });
+      }
+
+      if (
+        gcash_balance === undefined ||
+        gcash_balance === null ||
+        gcash_balance === "" ||
+        !Number.isFinite(gcash) ||
+        gcash < 0
+      ) {
+        return res.status(400).json({
+          error: "Invalid opening GCash balance."
+        });
+      }
+
+      db.prepare(`
+        INSERT INTO financial_opening_balances (
+          id,
+          opening_date,
+          cash_balance,
+          gcash_balance,
+          updated_at
+        )
+        VALUES (1, ?, ?, ?, CURRENT_TIMESTAMP)
+
+        ON CONFLICT(id) DO UPDATE SET
+          opening_date = excluded.opening_date,
+          cash_balance = excluded.cash_balance,
+          gcash_balance = excluded.gcash_balance,
+          updated_at = CURRENT_TIMESTAMP
+      `).run(
+        opening_date,
+        cash,
+        gcash
+      );
+
+      const settings = db.prepare(`
+        SELECT
+          opening_date,
+          cash_balance,
+          gcash_balance,
+          updated_at
+        FROM financial_opening_balances
+        WHERE id = 1
+      `).get();
+
+      res.json({
+        success: true,
+        message: "Opening balances saved successfully.",
+        settings
+      });
+
+    } catch (error) {
+      console.error("Save opening balances error:", error);
+
+      res.status(500).json({
+        error: "Unable to save opening balances."
       });
     }
+  }
+);
 
-    res.status(201).json({
-      message: "Vehicle photo uploaded successfully.",
-      image: `/uploads/vehicles/${req.file.filename}`
-    });
+ // ==========================================
+ // DAILY, WEEKLY AND MONTHLY FINANCIAL SUMMARY
+ // ==========================================
+
+ 
+app.get(
+  "/api/admin/financial/summary",
+  requireAdmin,
+  (req, res) => {
+    try {
+      const period = req.query.period || "daily";
+
+      if (!["daily", "weekly", "monthly"].includes(period)) {
+        return res.status(400).json({
+          error: "Invalid reporting period."
+        });
+      }
+
+      // Optional vehicle filter
+      let vehicleId = null;
+
+      if (
+        req.query.vehicle_id !== undefined &&
+        req.query.vehicle_id !== ""
+      ) {
+        vehicleId = Number(req.query.vehicle_id);
+
+        if (!Number.isInteger(vehicleId) || vehicleId <= 0) {
+          return res.status(400).json({
+            error: "Invalid vehicle selection."
+          });
+        }
+
+        const vehicleExists = db.prepare(
+          "SELECT id FROM vehicles WHERE id = ?"
+        ).get(vehicleId);
+
+        if (!vehicleExists) {
+          return res.status(404).json({
+            error: "Selected vehicle not found."
+          });
+        }
+      }
+
+      const today = new Date().toLocaleDateString(
+        "en-CA",
+        { timeZone: "Asia/Manila" }
+      );
+
+      const selectedDate = req.query.date || today;
+
+      if (!isValidDate(selectedDate)) {
+        return res.status(400).json({
+          error: "Invalid report date."
+        });
+      }
+
+      const date = new Date(selectedDate + "T00:00:00Z");
+
+      let startDate = selectedDate;
+      let endDate = selectedDate;
+
+      if (period === "weekly") {
+        const day = date.getUTCDay();
+        const mondayOffset = day === 0 ? -6 : 1 - day;
+
+        const monday = new Date(date);
+        monday.setUTCDate(date.getUTCDate() + mondayOffset);
+
+        const sunday = new Date(monday);
+        sunday.setUTCDate(monday.getUTCDate() + 6);
+
+        startDate = monday.toISOString().slice(0, 10);
+        endDate = sunday.toISOString().slice(0, 10);
+      }
+
+      if (period === "monthly") {
+        startDate = selectedDate.slice(0, 7) + "-01";
+
+        const lastDay = new Date(
+          Date.UTC(
+            date.getUTCFullYear(),
+            date.getUTCMonth() + 1,
+            0
+          )
+        );
+
+        endDate = lastDay.toISOString().slice(0, 10);
+      }
+
+      const vehicleFilter = vehicleId
+        ? " AND vehicle_id = ?"
+        : "";
+
+      const getTotals = table => db.prepare(`
+        SELECT
+          COALESCE(SUM(amount), 0) AS total,
+          COALESCE(SUM(
+            CASE WHEN payment_method = 'Cash'
+            THEN amount ELSE 0 END
+          ), 0) AS cash,
+          COALESCE(SUM(
+            CASE WHEN payment_method = 'GCash'
+            THEN amount ELSE 0 END
+          ), 0) AS gcash
+        FROM ${table}
+        WHERE transaction_date BETWEEN ? AND ?
+        ${vehicleFilter}
+      `).get(
+        startDate,
+        endDate,
+        ...(vehicleId ? [vehicleId] : [])
+      );
+
+      
+      const income = getTotals("financial_income");
+      const expenses = getTotals("financial_expenses");
+
+    
+// ==========================================
+// ACTUAL BUSINESS-WIDE CASH AND GCASH BALANCE
+// ==========================================
+
+const opening = db.prepare(`
+  SELECT
+    opening_date,
+    cash_balance,
+    gcash_balance
+  FROM financial_opening_balances
+  WHERE id = 1
+`).get();
+
+const openingDate = opening?.opening_date || null;
+
+const getRunningPaymentTotals = table => db.prepare(`
+  SELECT
+    COALESCE(SUM(
+      CASE WHEN payment_method = 'Cash'
+      THEN amount ELSE 0 END
+    ), 0) AS cash,
+
+    COALESCE(SUM(
+      CASE WHEN payment_method = 'GCash'
+      THEN amount ELSE 0 END
+    ), 0) AS gcash
+
+  FROM ${table}
+  WHERE (? IS NULL OR transaction_date >= ?)
+`).get(openingDate, openingDate);
+
+const allIncome = getRunningPaymentTotals("financial_income");
+const allExpenses = getRunningPaymentTotals("financial_expenses");
+
+const cashBalance =
+  Number(opening?.cash_balance || 0) +
+  allIncome.cash -
+  allExpenses.cash;
+
+const gcashBalance =
+  Number(opening?.gcash_balance || 0) +
+  allIncome.gcash -
+  allExpenses.gcash;
+
+
+      const dailyBreakdown = db.prepare(`
+        SELECT
+          transaction_date,
+          SUM(income) AS income,
+          SUM(expenses) AS expenses,
+          SUM(income) - SUM(expenses) AS net
+        FROM (
+          SELECT
+            transaction_date,
+            amount AS income,
+            0 AS expenses
+          FROM financial_income
+          WHERE transaction_date BETWEEN ? AND ?
+          ${vehicleFilter}
+
+          UNION ALL
+
+          SELECT
+            transaction_date,
+            0 AS income,
+            amount AS expenses
+          FROM financial_expenses
+          WHERE transaction_date BETWEEN ? AND ?
+          ${vehicleFilter}
+        )
+        GROUP BY transaction_date
+        ORDER BY transaction_date ASC
+      `).all(
+        startDate,
+        endDate,
+        ...(vehicleId ? [vehicleId] : []),
+        startDate,
+        endDate,
+        ...(vehicleId ? [vehicleId] : [])
+      );
+
+      res.json({
+        success: true,
+        period,
+        selected_date: selectedDate,
+        start_date: startDate,
+        end_date: endDate,
+        vehicle_id: vehicleId,
+
+        income: {
+          total: income.total,
+          cash: income.cash,
+          gcash: income.gcash
+        },
+
+        expenses: {
+          total: expenses.total,
+          cash: expenses.cash,
+          gcash: expenses.gcash
+        },
+
+        net_profit: income.total - expenses.total,
+
+        cash_balance: cashBalance,
+gcash_balance: gcashBalance,
+
+        daily_breakdown: dailyBreakdown
+      });
+
+    } catch (error) {
+      console.error("Financial summary error:", error);
+
+      res.status(500).json({
+        error: "Unable to calculate financial summary."
+      });
+    }
   }
 );
 
 // ==========================================
-// WEBSITE PAGES
+// LOAD MONTHLY VEHICLE SALARY PERCENTAGES
 // ==========================================
 
+app.get(
+  "/api/admin/financial/salary-settings",
+  requireAdmin,
+  (req, res) => {
+    try {
+      const month = String(req.query.month || "").trim();
 
-app.get("/client/dashboard", requireClient, (req, res) => {
-  res.sendFile(path.join(frontendPath, "client-dashboard.html"));
-});
+      if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
+        return res.status(400).json({
+          error: "Invalid salary month. Use YYYY-MM."
+        });
+      }
 
-app.get("/client/messages", (req, res) => {
-  if (!req.session.clientId) {
-    return res.redirect("/client/login");
+      const vehicles = db.prepare(`
+        SELECT
+          v.id AS vehicle_id,
+          v.name AS vehicle_name,
+          COALESCE(s.percentage, 0) AS percentage
+        FROM vehicles v
+        LEFT JOIN financial_salary_percentages s
+          ON s.vehicle_id = v.id
+          AND s.salary_month = ?
+        ORDER BY v.name ASC
+      `).all(month);
+
+      res.json({
+        success: true,
+        month,
+        vehicles
+      });
+
+    } catch (error) {
+      console.error("Load salary settings error:", error);
+
+      res.status(500).json({
+        error: "Unable to load salary percentages."
+      });
+    }
   }
+);
+ // ==========================================
+ // SAVE MONTHLY VEHICLE SALARY PERCENTAGES
+ // ==========================================
 
-  res.sendFile(path.join(frontendPath, "client-messages.html"));
-});
+app.put(
+  "/api/admin/financial/salary-settings",
+  requireAdmin,
+  (req, res) => {
+    try {
+      const month = String(req.body.month || "").trim();
+      const allocations = req.body.allocations;
 
+      if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
+        return res.status(400).json({
+          error: "Invalid salary month. Use YYYY-MM."
+        });
+      }
 
-app.get("/", (req, res) => {
-  res.sendFile(path.join(frontendPath, "index.html"));
-});
+      if (!Array.isArray(allocations)) {
+        return res.status(400).json({
+          error: "Vehicle allocations are required."
+        });
+      }
 
-app.get("/vehicles.html", (req, res) => {
-  res.sendFile(path.join(frontendPath, "vehicles.html"));
-});
+      const seenVehicles = new Set();
 
-app.get("/client/login", (req, res) => {
-  res.sendFile(path.join(frontendPath, "client-login.html"));
-});
+      for (const item of allocations) {
+        const vehicleId = Number(item.vehicle_id);
+        const percentage = Number(item.percentage);
 
-app.get("/client/register", (req, res) => {
-  res.sendFile(path.join(frontendPath, "client-register.html"));
-});
+        if (
+          !Number.isInteger(vehicleId) ||
+          vehicleId <= 0 ||
+          !Number.isFinite(percentage) ||
+          percentage < 0 ||
+          percentage > 100
+        ) {
+          return res.status(400).json({
+            error: "Invalid vehicle ID or percentage."
+          });
+        }
 
-app.get("/client/dashboard", requireClient, (req, res) => {
-  res.sendFile(path.join(frontendPath, "client-dashboard.html"));
-});
+        if (seenVehicles.has(vehicleId)) {
+          return res.status(400).json({
+            error: "Duplicate vehicle allocation."
+          });
+        }
 
-app.get("/booking.html", (req, res) => {
-  if (!req.session.clientId) {
-    return res.redirect("/client/login?next=/booking.html");
+        seenVehicles.add(vehicleId);
+
+        const vehicleExists = db.prepare(
+          "SELECT id FROM vehicles WHERE id = ?"
+        ).get(vehicleId);
+
+        if (!vehicleExists) {
+          return res.status(404).json({
+            error: `Vehicle ${vehicleId} was not found.`
+          });
+        }
+      }
+
+      const saveAllocations = db.transaction(() => {
+        const save = db.prepare(`
+          INSERT INTO financial_salary_percentages (
+            salary_month,
+            vehicle_id,
+            percentage,
+            updated_at
+          )
+          VALUES (?, ?, ?, CURRENT_TIMESTAMP)
+          ON CONFLICT(salary_month, vehicle_id)
+          DO UPDATE SET
+            percentage = excluded.percentage,
+            updated_at = CURRENT_TIMESTAMP
+        `);
+
+        for (const item of allocations) {
+          save.run(
+            month,
+            Number(item.vehicle_id),
+            Number(item.percentage)
+          );
+        }
+      });
+
+      saveAllocations();
+
+      res.json({
+        success: true,
+        message: "Monthly salary percentages saved.",
+        month,
+        saved_count: allocations.length
+      });
+
+    } catch (error) {
+      console.error("Salary settings error:", error);
+
+      res.status(500).json({
+        error: "Unable to save salary percentages."
+      });
+    }
   }
+);
 
-  res.sendFile(path.join(frontendPath, "booking.html"));
-});
-
-app.get("/about.html", (req, res) => {
-  res.sendFile(path.join(frontendPath, "about.html"));
-});
-
-app.get("/contact.html", (req, res) => {
-  res.sendFile(path.join(frontendPath, "contact.html"));
-});
+ 
 
 // ==========================================
-// ADMIN PAGES
+// MONTHLY VEHICLE SALARY CONTRIBUTION REPORT
+// VEHICLE EXPENSES AND DAILY EXPENSES SEPARATE
 // ==========================================
 
-app.get("/admin", (req, res) => {
-  res.redirect("/admin/dashboard.html");
-});
+app.get(
+  "/api/admin/financial/salary-report",
+  requireAdmin,
+  (req, res) => {
+    try {
+      const month = String(req.query.month || "").trim();
 
-app.get("/admin/:page", (req, res, next) => {
-  const allowedPages = [
-  "login.html",
-  "dashboard.html",
-  "bookings.html",
-  "payments.html",
-  "vehicles.html",
-  "messages.html",
-  "trash.html"
-];
+      if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
+        return res.status(400).json({
+          error: "Invalid salary month. Use YYYY-MM."
+        });
+      }
 
-  if (!allowedPages.includes(req.params.page)) {
-    return next();
+      const startDate = `${month}-01`;
+      const endDate = `${month}-31`;
+
+      // ==========================================
+      // GET ALL REGISTERED VEHICLES
+      // ==========================================
+
+      const vehicles = db.prepare(`
+        SELECT
+          v.id,
+          v.name,
+
+          (
+            SELECT COALESCE(SUM(i.amount), 0)
+            FROM financial_income i
+            WHERE i.vehicle_id = v.id
+              AND i.transaction_date BETWEEN ? AND ?
+          ) AS income,
+
+          (
+            SELECT COALESCE(SUM(e.amount), 0)
+            FROM financial_expenses e
+            WHERE e.vehicle_id = v.id
+              AND e.transaction_date BETWEEN ? AND ?
+          ) AS vehicle_expenses,
+
+          COALESCE(s.percentage, 0) AS percentage
+
+        FROM vehicles v
+
+        LEFT JOIN financial_salary_percentages s
+          ON s.vehicle_id = v.id
+          AND s.salary_month = ?
+
+        ORDER BY v.name ASC
+      `).all(
+        startDate,
+        endDate,
+        startDate,
+        endDate,
+        month
+      );
+
+      // ==========================================
+      // GET GENERAL DAILY EXPENSES ONLY
+      // ==========================================
+
+      const generalExpenses = db.prepare(`
+        SELECT COALESCE(SUM(amount), 0) AS total
+        FROM financial_expenses
+        WHERE vehicle_id IS NULL
+          AND transaction_date BETWEEN ? AND ?
+      `).get(startDate, endDate);
+
+      const generalExpenseTotal =
+        Number(generalExpenses.total || 0);
+
+      // ==========================================
+      // DISTRIBUTE DAILY EXPENSES EQUALLY
+      // ==========================================
+
+      const vehicleCount = vehicles.length;
+
+      const generalExpenseCents = Math.round(
+        generalExpenseTotal * 100
+      );
+
+      const baseShareCents = vehicleCount > 0
+        ? Math.floor(generalExpenseCents / vehicleCount)
+        : 0;
+
+      const remainingCents = vehicleCount > 0
+        ? generalExpenseCents % vehicleCount
+        : 0;
+
+      // ==========================================
+      // CALCULATE EACH VEHICLE
+      // ==========================================
+
+      let totalIncome = 0;
+      let totalVehicleExpenses = 0;
+      let totalDailyExpenses = 0;
+      let totalSalaryFund = 0;
+
+      const breakdown = vehicles.map((vehicle, index) => {
+        const income = Number(vehicle.income || 0);
+
+        // Expenses assigned directly to this vehicle
+        const vehicleExpenses = Number(
+          vehicle.vehicle_expenses || 0
+        );
+
+        const percentage = Number(
+          vehicle.percentage || 0
+        );
+
+        // General daily expenses allocated to this vehicle
+        const dailyExpenses = (
+          baseShareCents +
+          (index < remainingCents ? 1 : 0)
+        ) / 100;
+
+        // Deduct BOTH separate expense categories
+        const netBeforeSalary =
+          income - vehicleExpenses - dailyExpenses;
+
+        const salaryContribution = netBeforeSalary > 0
+          ? Math.round(
+              (netBeforeSalary * percentage / 100) * 100
+            ) / 100
+          : 0;
+
+        const netAfterSalary =
+          netBeforeSalary - salaryContribution;
+
+        totalIncome += income;
+        totalVehicleExpenses += vehicleExpenses;
+        totalDailyExpenses += dailyExpenses;
+        totalSalaryFund += salaryContribution;
+
+        return {
+          vehicle_id: vehicle.id,
+          vehicle_name: vehicle.name,
+
+          income,
+
+          // Separate expense columns
+          vehicle_expenses: vehicleExpenses,
+          daily_expenses: dailyExpenses,
+
+          // Combined amount for calculation only
+          expenses: vehicleExpenses + dailyExpenses,
+
+          net_before_salary: netBeforeSalary,
+          percentage,
+          salary_contribution: salaryContribution,
+          net_after_salary: netAfterSalary
+        };
+      });
+
+      // ==========================================
+      // OVERALL FLEET CALCULATION
+      // ==========================================
+
+      const totalExpenses =
+        totalVehicleExpenses + generalExpenseTotal;
+
+      const fleetNetBeforeSalary =
+        totalIncome - totalExpenses;
+
+      const fleetNetAfterSalary =
+        fleetNetBeforeSalary - totalSalaryFund;
+
+      // ==========================================
+      // RESPONSE
+      // ==========================================
+
+      res.json({
+        success: true,
+        month,
+
+        vehicles: breakdown,
+
+        totals: {
+          income: totalIncome,
+          vehicle_expenses: totalVehicleExpenses,
+          general_expenses: generalExpenseTotal,
+          daily_expenses: totalDailyExpenses,
+          shared_daily_expenses: totalDailyExpenses,
+          expenses: totalExpenses,
+          fleet_net_before_salary: fleetNetBeforeSalary,
+          total_salary_fund: totalSalaryFund,
+          fleet_net_after_salary: fleetNetAfterSalary
+        }
+      });
+
+    } catch (error) {
+      console.error("Salary report error:", error);
+
+      res.status(500).json({
+        error: "Unable to calculate vehicle salary contributions."
+      });
+    }
   }
+);
 
-  if (
-    req.params.page !== "login.html" &&
-    !req.session.isAdmin
-  ) {
-    return res.redirect("/admin/login.html");
-  }
 
-  res.sendFile(path.join(adminPath, req.params.page));
-});
+
 
 // ==========================================
-// 404 PAGE
-// ==========================================
-
-app.use((req, res) => {
-  res.status(404).send("Page not found.");
-});
-
-// ==========================================
-// ERROR HANDLER
-// ==========================================
-
-app.use((error, req, res, next) => {
-  console.error("Server error:", error);
-
-  if (res.headersSent) {
-    return next(error);
-  }
-
-  res.status(500).json({
-    error: "An unexpected server error occurred."
-  });
-});
-
-// ==========================================
-// START SERVER
+// START IBRAHIM TRANSPORT WEBSITE
 // ==========================================
 
 app.listen(PORT, () => {
-  console.log(
-    `Ibrahim Transport website running at http://localhost:${PORT}`
-  );
+  console.log(`Ibrahim Transport website running at http://localhost:${PORT}`);
 });

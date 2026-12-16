@@ -109,13 +109,14 @@
   </div>
 
   <div class="booking-progress-labels">
-    <span>Personal</span>
-    <span>Vehicle</span>
-    <span>Trip</span>
-    <span>Documents</span>
-    <span>Review</span>
-  </div>
+  <span class="active">Personal</span>
+  <span>Vehicle</span>
+  <span>Trip</span>
+  <span>Documents</span>
+  <span>Review</span>
 </div>
+</div>
+
 <div class="booking-step" data-step="0">
   <!-- 01 PERSONAL INFORMATION -->
   <section class="booking-form-section">
@@ -128,11 +129,19 @@
     </div>
 
     <div class="booking-fields">
+
       <label>
         Full Name *
         <input type="text" id="customer-name" name="customer_name"
-          required maxlength="100" autocomplete="name" readonly
-          placeholder="Loading your account...">
+          required maxlength="100" autocomplete="name"
+          placeholder="Enter your full name">
+      </label>
+
+      <label>
+        Email Address
+        <input type="email" id="customer-email" name="email"
+          autocomplete="email"
+          placeholder="Enter your email address">
       </label>
 
       <label>
@@ -146,13 +155,6 @@
         <textarea name="address" required rows="2"
           autocomplete="street-address"
           placeholder="House number, street, barangay, city and province"></textarea>
-      </label>
-
-      <label>
-        Email Address
-        <input type="email" id="customer-email" name="email"
-          autocomplete="email" readonly
-          placeholder="Loading your account...">
       </label>
 
       <label>
@@ -178,15 +180,18 @@
             accept="image/jpeg,image/png,image/webp">
         </label>
       </div>
+
     </div>
   </section>
 
   <div class="booking-divider"></div>
+
   <div class="booking-step-navigation">
     <span></span>
     <button type="button" class="btn next-step">Next Step →</button>
   </div>
 </div>
+
 <div class="booking-step" data-step="1">
   
 <!-- 02 VEHICLE AND SCHEDULE -->
@@ -311,12 +316,7 @@
     <strong>Subject to confirmation</strong>
   </div>
 
-  <p class="rental-fee-note">
-    Delivery within Ormoc City proper is FREE.
-    Locations outside Ormoc City proper may have an additional
-    delivery fee based on distance. Our team will confirm the amount.
-  </p>
-</div>
+
 
 
     <p class="rental-fee-note">
@@ -469,14 +469,17 @@
       </p>
     </div>
 
-    <label class="agreement-field">
-      <input type="checkbox" name="reservation_fee_agreement"
-        value="yes" required>
-      <span>
-        I have read and understood the ₱500 non-refundable
-        reservation fee policy.
-      </span>
-    </label>
+    <div class="privacy-consent-center">
+  <label class="privacy-consent-checkbox">
+    <input type="checkbox"
+      name="reservation_fee_agreement"
+      value="yes" required>
+    <span>
+      I have read and understood the ₱500 non-refundable
+      reservation fee policy.
+    </span>
+  </label>
+</div>
 
     <label>
       Additional Message (Optional)
@@ -487,36 +490,34 @@
 
   <div class="booking-divider"></div>
 
-  <!-- 06 PRIVACY -->
-  <section class="booking-form-section">
-    <div class="booking-section-heading">
-      <span class="booking-section-number">06</span>
-      <div>
-        <h2>Privacy & Consent</h2>
-        <p>Review how your submitted information will be used.</p>
-      </div>
-    </div>
+ 
+<!-- 06 PRIVACY -->
 
-    <div class="privacy-panel">
-      <strong>Protection of Personal Information</strong>
-      <p>
-        The personal information and documents requested are intended
-        for booking verification and approval. Access should be
-        limited to authorized personnel. Please review the company's
-        privacy policy before submitting personal information or
-        identification documents.
-      </p>
-    </div>
+<div class="privacy-consent-center">
+  <label class="privacy-consent-checkbox">
+    <input type="checkbox"
+      name="privacy_consent"
+      value="yes" required>
+    <span>
+      I understand and agree to the collection and use of my
+      information for vehicle reservation and verification.
+    </span>
+  </label>
+</div>
 
-<label class="agreement-field">
-  <input type="checkbox" name="privacy_consent"
-    value="yes" required>
-  <span>
-    I understand and agree to the collection and use of my
-    information for vehicle reservation and verification.
-  </span>
-</label>
-</section>
+<div class="privacy-panel">
+  <strong>Protection of Personal Information</strong>
+  <p>
+    The personal information and documents requested are intended
+    for booking verification and approval. Access should be
+    limited to authorized personnel. Please review the company's
+    privacy policy before submitting personal information or
+    identification documents.
+  </p>
+</div>
+
+
+
 
 <div class="booking-step-navigation">
   <button type="button" class="btn back-step">← Back</button>
@@ -525,14 +526,16 @@
 
 <!-- SUBMIT -->
 <div class="booking-submit-area">
-  <p>
+  <p class="booking-submit-note">
     Please review all your details before submitting your
     reservation request.
   </p>
 
-  <button class="btn booking-submit-btn" type="submit" disabled>
-    Verifying Account...
-  </button>
+  
+<button class="btn booking-submit-btn" type="submit">
+  Submit Reservation Request
+</button>
+
 
   <p id="booking-message" class="form-message"
     role="status" aria-live="polite"></p>
@@ -643,3 +646,5 @@
 
 </body>
 </html>
+
+

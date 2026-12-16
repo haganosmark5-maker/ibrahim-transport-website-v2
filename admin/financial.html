@@ -1,0 +1,634 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Financial Management | Ibrahim Transport</title>
+  <link rel="stylesheet" href="/admin-assets/admin.css">
+
+  <style>
+    .finance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .finance-card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .finance-card p {
+      color: #64748b;
+      margin: 0 0 10px;
+    }
+
+    .finance-card h2 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .finance-actions,
+    .finance-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .finance-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .finance-form label,
+    .finance-filters label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .finance-form input,
+    .finance-form select,
+    .finance-form textarea,
+    .finance-filters input,
+    .finance-filters select,
+    .salary-percentage-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font: inherit;
+    }
+
+    .finance-form textarea {
+      min-height: 75px;
+    }
+
+    .finance-form .full {
+      grid-column: 1 / -1;
+    }
+
+    .finance-table-wrap {
+      overflow-x: auto;
+    }
+
+    .finance-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 750px;
+    }
+
+    .finance-table th,
+    .finance-table td {
+      padding: 12px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+    }
+
+    .finance-table th {
+      background: #f8fafc;
+    }
+
+    .finance-table button {
+      margin: 2px;
+      cursor: pointer;
+    }
+
+    .finance-message {
+      margin: 12px 0;
+      color: #334155;
+    }
+
+    .income-text {
+      color: #15803d;
+    }
+
+    .expense-text {
+      color: #b91c1c;
+    }
+
+    .salary-percentage-input {
+      max-width: 150px;
+    }
+
+    @media (max-width: 600px) {
+      .finance-card h2 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div class="admin-layout">
+
+  <aside class="sidebar">
+    <a class="admin-brand" href="/admin/dashboard.html">
+      IBRAHIM<br>
+      <small>TRANSPORT SERVICES</small>
+    </a>
+
+    <a href="/admin/dashboard.html">Dashboard</a>
+    <a href="/admin/bookings.html">Bookings</a>
+    <a href="/admin/payments.html">Client Payments</a>
+    <a class="selected" href="/admin/financial.html">Financial Management</a>
+    <a href="/admin/vehicles.html">Vehicles</a>
+    <a href="/" target="_blank" rel="noopener noreferrer">View website</a>
+    <a href="/admin/messages.html">Messages</a>
+
+    <button id="logout-button" class="logout">Log out</button>
+  </aside>
+
+  <main class="admin-main">
+
+    <p class="eyebrow">BUSINESS FINANCES</p>
+    <h1>Financial Management</h1>
+    <p>Monitor Ibrahim Transport income, expenses, and balances.</p>
+
+    <!-- FINANCIAL SUMMARY -->
+    <div class="finance-grid">
+
+      <div class="finance-card">
+        <p>Total Income</p>
+        <h2 class="income-text" id="total-income">₱0.00</h2>
+      </div>
+
+      <div class="finance-card">
+        <p>Total Expenses</p>
+        <h2 class="expense-text" id="total-expenses">₱0.00</h2>
+      </div>
+
+      <div class="finance-card">
+        <p>Net Profit</p>
+        <h2 id="net-profit">₱0.00</h2>
+      </div>
+
+      <div class="finance-card">
+        <p>Cash Balance</p>
+        <h2 id="cash-balance">₱0.00</h2>
+      </div>
+
+      <div class="finance-card">
+        <p>GCash Balance</p>
+        <h2 id="gcash-balance">₱0.00</h2>
+      </div>
+
+    </div>
+
+    <!-- OPENING CASH AND GCASH BALANCES -->
+    <section class="panel" id="opening-balance-section">
+
+      <h2>Opening Cash & GCash Balances</h2>
+
+      <p>
+        Enter your actual starting Cash and GCash balances.
+        These amounts will be used to calculate your running balances.
+      </p>
+
+      <form id="opening-balance-form">
+
+        <div class="finance-form">
+
+          <div>
+            <label for="opening-date">Opening Balance Date</label>
+            <input type="date" id="opening-date" required>
+          </div>
+
+          <div>
+            <label for="opening-cash">Opening Cash Balance (₱)</label>
+            <input
+              type="number"
+              id="opening-cash"
+              min="0"
+              step="0.01"
+              placeholder="0.00"
+              required
+            >
+          </div>
+
+          <div>
+            <label for="opening-gcash">Opening GCash Balance (₱)</label>
+            <input
+              type="number"
+              id="opening-gcash"
+              min="0"
+              step="0.01"
+              placeholder="0.00"
+              required
+            >
+          </div>
+
+        </div>
+
+        <div class="finance-actions">
+          <button class="btn" type="submit" id="save-opening-balances">
+            Save Opening Balances
+          </button>
+        </div>
+
+      </form>
+
+      <p id="opening-balance-message" class="finance-message"></p>
+
+      <p>
+        <small>
+          Saving new opening balances replaces the previous opening settings.
+          Transactions dated before the opening date are not included in the
+          running balance.
+        </small>
+      </p>
+
+    </section>
+
+    <!-- VEHICLE FINANCIAL PERFORMANCE -->
+    <section class="panel">
+
+      <h2>Vehicle Financial Performance</h2>
+      <p>View income, expenses, and net profit for each vehicle.</p>
+
+      <div class="finance-filters">
+
+        <div>
+          <label for="performance-vehicle">Select Vehicle</label>
+          <select id="performance-vehicle">
+            <option value="">All Vehicles</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="performance-date">Report Date</label>
+          <input type="date" id="performance-date">
+        </div>
+
+        <button class="btn" type="button" id="load-performance">
+          View Performance
+        </button>
+
+      </div>
+
+      <div class="finance-grid">
+
+        <div class="finance-card">
+          <p>Daily Income</p>
+          <h2 class="income-text" id="performance-daily-income">₱0.00</h2>
+          <p>Expenses: <strong id="performance-daily-expenses">₱0.00</strong></p>
+          <p>Net Profit: <strong id="performance-daily-net">₱0.00</strong></p>
+        </div>
+
+        <div class="finance-card">
+          <p>Weekly Income</p>
+          <h2 class="income-text" id="performance-weekly-income">₱0.00</h2>
+          <p>Expenses: <strong id="performance-weekly-expenses">₱0.00</strong></p>
+          <p>Net Profit: <strong id="performance-weekly-net">₱0.00</strong></p>
+        </div>
+
+        <div class="finance-card">
+          <p>Monthly Income</p>
+          <h2 class="income-text" id="performance-monthly-income">₱0.00</h2>
+          <p>Expenses: <strong id="performance-monthly-expenses">₱0.00</strong></p>
+          <p>Net Profit: <strong id="performance-monthly-net">₱0.00</strong></p>
+        </div>
+
+      </div>
+
+      <p class="finance-message" id="performance-message">
+        Select a vehicle to view its financial performance.
+      </p>
+
+    </section>
+
+    <!-- RECORD TRANSACTION -->
+    <section class="panel">
+
+      <h2>Record a Transaction</h2>
+
+      <div class="finance-actions">
+
+        <button class="btn" type="button" id="show-income">
+          + Add Income
+        </button>
+
+        <button class="btn secondary" type="button" id="show-expense">
+          + Add Expense
+        </button>
+
+      </div>
+
+      <form id="transaction-form" style="display:none;">
+
+        <h3 id="form-heading">Add Income</h3>
+
+        <input type="hidden" id="transaction-type">
+        <input type="hidden" id="transaction-id">
+
+        <div class="finance-form">
+
+          <div>
+            <label for="transaction-date">Date</label>
+            <input type="date" id="transaction-date" required>
+          </div>
+
+          <div>
+            <label for="transaction-description">Description</label>
+            <input
+              type="text"
+              id="transaction-description"
+              placeholder="Example: Toyota Vios rental"
+              required
+            >
+          </div>
+
+          <div>
+            <label for="transaction-category">Category</label>
+            <input
+              type="text"
+              id="transaction-category"
+              placeholder="Example: Car Rental, Fuel, Repair"
+              required
+            >
+          </div>
+
+          <div>
+            <label for="transaction-amount">Amount (₱)</label>
+            <input
+              type="number"
+              id="transaction-amount"
+              min="0.01"
+              step="0.01"
+              required
+            >
+          </div>
+
+          <div>
+            <label for="transaction-payment">Payment Method</label>
+            <select id="transaction-payment" required>
+              <option value="Cash">Cash</option>
+              <option value="GCash">GCash</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="transaction-vehicle">Vehicle (optional)</label>
+            <select id="transaction-vehicle">
+              <option value="">No vehicle / General expense</option>
+            </select>
+          </div>
+
+          <div class="full">
+            <label for="transaction-notes">Notes (optional)</label>
+            <textarea
+              id="transaction-notes"
+              placeholder="Additional details"
+            ></textarea>
+          </div>
+
+        </div>
+
+        <div class="finance-actions">
+
+          <button class="btn" type="submit" id="save-transaction">
+            Save Transaction
+          </button>
+
+          <button class="btn secondary" type="button" id="cancel-transaction">
+            Cancel
+          </button>
+
+        </div>
+
+      </form>
+
+      <p class="finance-message" id="form-message"></p>
+
+    </section>
+
+    <!-- FINANCIAL REPORTS -->
+    <section class="panel">
+
+      <h2>Financial Reports</h2>
+
+      <div class="finance-filters">
+
+        <select id="report-period">
+          <option value="daily">Daily</option>
+          <option value="weekly">Weekly</option>
+          <option value="monthly" selected>Monthly</option>
+        </select>
+
+        <input type="date" id="report-date">
+
+        <button class="btn" type="button" id="apply-report">
+          View Report
+        </button>
+
+      </div>
+
+      <p id="report-message">Select a date and report period.</p>
+
+    </section>
+
+    <!-- TRANSACTION HISTORY -->
+    <section class="panel">
+
+      <h2>Transaction History</h2>
+
+      <div class="finance-filters">
+
+        <input type="date" id="filter-from">
+        <input type="date" id="filter-to">
+
+        <select id="filter-type">
+          <option value="">All Transactions</option>
+          <option value="income">Income</option>
+          <option value="expenses">Expenses</option>
+        </select>
+
+        <select id="filter-payment">
+          <option value="">All Payment Methods</option>
+          <option value="Cash">Cash</option>
+          <option value="GCash">GCash</option>
+        </select>
+
+        <button class="btn" type="button" id="apply-filter">
+          Filter
+        </button>
+
+        <button class="btn secondary" type="button" id="export-csv">
+          Export CSV
+        </button>
+
+      </div>
+
+      <div class="finance-table-wrap">
+
+        <table class="finance-table">
+
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Description</th>
+              <th>Category</th>
+              <th>Payment</th>
+              <th>Amount</th>
+              <th>Vehicle</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody id="transaction-list">
+            <tr>
+              <td colspan="8">Loading transactions...</td>
+            </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <p id="table-message" class="finance-message"></p>
+
+    </section>
+
+    <!-- VEHICLE SALARY CONTRIBUTION -->
+    <section class="panel" id="vehicle-salary-section">
+
+      <h2>Vehicle Salary Contribution</h2>
+
+      <p>
+        Set a different monthly salary contribution percentage
+        for each vehicle, based on its net income after expenses.
+      </p>
+
+      <div class="finance-filters">
+
+        <div>
+          <label for="salary-month">Select Salary Month</label>
+          <input type="month" id="salary-month">
+        </div>
+
+      </div>
+
+      <h3>Monthly Vehicle Percentages</h3>
+
+      <div class="finance-table-wrap">
+
+        <table class="finance-table">
+
+          <thead>
+            <tr>
+              <th>Vehicle</th>
+              <th>Salary Percentage (%)</th>
+            </tr>
+          </thead>
+
+          <tbody id="salary-settings-list">
+            <tr>
+              <td colspan="2">Loading vehicles...</td>
+            </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <button class="btn" type="button" id="save-salary-settings">
+        Save Monthly Percentages
+      </button>
+
+      <p id="salary-settings-message" class="finance-message"></p>
+
+      <hr>
+
+      
+<h3>Monthly Salary Contribution Report</h3>
+
+<button class="btn" type="button" id="load-salary-report">
+  View Salary Report
+</button>
+
+<p id="salary-report-message" class="finance-message"></p>
+
+<div class="finance-table-wrap">
+
+  <table class="finance-table">
+
+    <thead>
+      <tr>
+        <th>Vehicle</th>
+        <th>Income</th>
+        <th>Vehicle Expenses</th>
+        <th>Daily Expenses</th>
+        <th>Net Before Salary</th>
+        <th>Percentage</th>
+        <th>Salary Contribution</th>
+        <th>Net After Salary</th>
+      </tr>
+    </thead>
+
+    <tbody id="salary-report-list">
+      <tr>
+        <td colspan="8">Select a month to view the report.</td>
+      </tr>
+    </tbody>
+
+  </table>
+
+</div>
+
+
+      
+<h3>Salary Fund Summary</h3>
+
+<div class="finance-grid">
+
+  <div class="finance-card">
+    <p>Vehicle Expenses</p>
+    <h2 id="salary-vehicle-expenses" class="expense-text">₱0.00</h2>
+  </div>
+
+  <div class="finance-card">
+    <p>General Daily Expenses</p>
+    <h2 id="salary-general-expenses" class="expense-text">₱0.00</h2>
+  </div>
+
+  <div class="finance-card">
+    <p>Total Expenses</p>
+    <h2 id="salary-total-expenses" class="expense-text">₱0.00</h2>
+  </div>
+
+  <div class="finance-card">
+    <p>Fleet Net Before Salary</p>
+    <h2 id="salary-fleet-before">₱0.00</h2>
+  </div>
+
+  <div class="finance-card">
+    <p>Total Salary Fund</p>
+    <h2 id="salary-fund-total">₱0.00</h2>
+  </div>
+
+  <div class="finance-card">
+    <p>Fleet Net After Salary</p>
+    <h2 id="salary-fleet-after">₱0.00</h2>
+  </div>
+
+</div>
+
+
+<!-- EXISTING FINANCIAL SYSTEM -->
+<script src="/admin-assets/admin.js"></script>
+<script src="/admin-assets/financial.js"></script>
+
+<!-- NEW SALARY CONTRIBUTION SYSTEM -->
+<script src="/admin-assets/financial-salary.js"></script>
+
+</body>
+</html>

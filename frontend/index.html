@@ -91,11 +91,7 @@
     <a href="/about.html">About Us</a>
     <a href="/contact.html">Contact</a>
 
-    <!-- CLIENT ACCOUNT MENU -->
-    <span id="client-nav">
-      <a href="/client/login">Client Login</a>
-      <a href="/client/register">Create Account</a>
-    </span>
+  
 
     <a class="nav-cta" href="/booking.html">
       Book Now <span>→</span>
@@ -437,77 +433,8 @@
 <!-- WEBSITE SCRIPT -->
 <script src="/js/script.js"></script>
 
-<!-- CLIENT ACCOUNT DETECTION -->
+<!-- FOOTER YEAR -->
 <script>
-document.addEventListener("DOMContentLoaded", async function () {
-
-  const clientNav = document.getElementById("client-nav");
-
-  if (!clientNav) return;
-
-  try {
-    const response = await fetch("/api/client/me", {
-      credentials: "same-origin"
-    });
-
-    if (!response.ok) {
-      clientNav.innerHTML = `
-        <a href="/client/login">Client Login</a>
-        <a href="/client/register">Create Account</a>
-      `;
-      return;
-    }
-
-    const result = await response.json();
-
-    clientNav.innerHTML = `
-      <a class="account-dashboard" href="/client/dashboard">
-        My Dashboard
-      </a>
-
-      <button
-        class="account-logout"
-        id="clientLogout"
-        type="button"
-      >
-        Log Out
-      </button>
-    `;
-
-    document
-      .getElementById("clientLogout")
-      .addEventListener("click", async function () {
-
-        try {
-          const logoutResponse = await fetch("/api/client/logout", {
-            method: "POST",
-            credentials: "same-origin"
-          });
-
-          if (!logoutResponse.ok) {
-            alert("Unable to log out. Please try again.");
-            return;
-          }
-
-          window.location.href = "/";
-
-        } catch (error) {
-          alert("Connection error. Please try again.");
-        }
-      });
-
-  } catch (error) {
-    console.error("Unable to check client account:", error);
-
-    clientNav.innerHTML = `
-      <a href="/client/login">Client Login</a>
-      <a href="/client/register">Create Account</a>
-    `;
-  }
-
-});
-
-// FOOTER YEAR
 document.querySelectorAll(".year").forEach(element => {
   element.textContent = new Date().getFullYear();
 });

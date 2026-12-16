@@ -639,6 +639,134 @@ db.prepare(`
 console.log("Booking fee settings ready.");
 
 // ==========================================
+// FINANCIAL MANAGEMENT SYSTEM
+// ADMIN INCOME AND EXPENSE RECORDS
+// ==========================================
+
+db.exec(`
+  CREATE TABLE IF NOT EXISTS financial_income (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+    transaction_date TEXT NOT NULL,
+    description TEXT NOT NULL,
+    category TEXT DEFAULT '',
+    amount REAL NOT NULL CHECK (amount > 0),
+
+    payment_method TEXT NOT NULL
+      CHECK (payment_method IN ('Cash', 'GCash')),
+
+    vehicle_id INTEGER DEFAULT NULL,
+    notes TEXT DEFAULT '',
+
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY(vehicle_id)
+      REFERENCES vehicles(id)
+      ON DELETE SET NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS financial_expenses (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+    transaction_date TEXT NOT NULL,
+    description TEXT NOT NULL,
+    category TEXT DEFAULT '',
+    amount REAL NOT NULL CHECK (amount > 0),
+
+    payment_method TEXT NOT NULL
+      CHECK (payment_method IN ('Cash', 'GCash')),
+
+    vehicle_id INTEGER DEFAULT NULL,
+    notes TEXT DEFAULT '',
+
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY(vehicle_id)
+      REFERENCES vehicles(id)
+      ON DELETE SET NULL
+  );
+
+  CREATE INDEX IF NOT EXISTS idx_financial_income_date
+  ON financial_income(transaction_date);
+
+  CREATE INDEX IF NOT EXISTS idx_financial_income_payment
+  ON financial_income(payment_method);
+
+  CREATE INDEX IF NOT EXISTS idx_financial_income_vehicle
+  ON financial_income(vehicle_id);
+
+  CREATE INDEX IF NOT EXISTS idx_financial_expenses_date
+  ON financial_expenses(transaction_date);
+
+  CREATE INDEX IF NOT EXISTS idx_financial_expenses_payment
+  ON financial_expenses(payment_method);
+
+  CREATE INDEX IF NOT EXISTS idx_financial_expenses_vehicle
+  ON financial_expenses(vehicle_id);
+`);
+
+console.log("Financial Management database ready.");
+
+ // ==========================================
+ // FINANCIAL OPENING BALANCE SETTINGS
+ // CASH AND GCASH
+ // ==========================================
+
+db.exec(`
+  CREATE TABLE IF NOT EXISTS financial_opening_balances (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+
+    opening_date TEXT NOT NULL,
+
+    cash_balance REAL NOT NULL DEFAULT 0
+      CHECK (cash_balance >= 0),
+
+    gcash_balance REAL NOT NULL DEFAULT 0
+      CHECK (gcash_balance >= 0),
+
+    updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+  );
+`);
+
+console.log("Financial Opening Balance settings ready.");
+
+// ==========================================
+// VEHICLE SALARY CONTRIBUTION SETTINGS
+// MONTHLY PERCENTAGE PER VEHICLE
+// ==========================================
+
+db.exec(`
+  CREATE TABLE IF NOT EXISTS financial_salary_percentages (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+    salary_month TEXT NOT NULL,
+    vehicle_id INTEGER NOT NULL,
+
+    percentage REAL NOT NULL DEFAULT 0
+      CHECK (percentage >= 0 AND percentage <= 100),
+
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
+
+    UNIQUE(salary_month, vehicle_id),
+
+    FOREIGN KEY(vehicle_id)
+      REFERENCES vehicles(id)
+      ON DELETE CASCADE
+  );
+
+  CREATE INDEX IF NOT EXISTS idx_salary_percentages_month
+  ON financial_salary_percentages(salary_month);
+
+  CREATE INDEX IF NOT EXISTS idx_salary_percentages_vehicle
+  ON financial_salary_percentages(vehicle_id);
+`);
+
+console.log("Vehicle Salary Contribution system ready.");
+
+// ==========================================
 // DATABASE READY
 // ==========================================
 

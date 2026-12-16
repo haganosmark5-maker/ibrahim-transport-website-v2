@@ -4311,12 +4311,51 @@ button:focus-visible {
   line-height: 1.6;
 }
 
+
 .reservation-panel {
-  padding: 22px;
-  border: 1px solid #dbeafe;
-  border-radius: 14px;
-  background: #f7faff;
+  padding: 30px !important;
+  border: 2px solid #d6a84f !important;
+  border-radius: 18px !important;
+  background: linear-gradient(135deg, #0b2342, #163d68) !important;
+  color: #ffffff !important;
+  box-shadow: 0 12px 30px rgba(11, 35, 66, 0.22);
 }
+
+.reservation-panel-top > span:first-child {
+  color: #ffd778 !important;
+  font-weight: 800;
+}
+
+.reservation-panel-top .reservation-icon {
+  background: #d6a84f !important;
+  color: #0b2342 !important;
+}
+
+.reservation-panel .reservation-amount {
+  color: #ffd778 !important;
+  font-size: 48px;
+  font-weight: 800;
+}
+
+.reservation-panel h3,
+.reservation-panel p {
+  color: #ffffff !important;
+}
+
+.reservation-panel .reservation-warning {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-left: 5px solid #ffd778 !important;
+  border-radius: 10px;
+}
+
+.reservation-panel .reservation-warning strong {
+  color: #ffd778 !important;
+}
+
+.reservation-panel .reservation-warning p {
+  color: #ffffff !important;
+}
+
 
 .reservation-amount {
   color: #0b2342;
@@ -4515,5 +4554,241 @@ button:focus-visible {
   .booking-step-navigation button {
     min-width: 110px;
     padding: 12px;
+  }
+}
+
+/* HIDE DUPLICATE BOOKING INTRO ABOVE HERO */
+.booking-intro-top {
+  display: none;
+}
+
+
+/* FORCE CENTER ALIGNMENT - REVIEW & SUBMIT AGREEMENTS */
+
+#booking-form label.agreement-field {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 20px auto !important;
+    padding: 18px !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+    gap: 12px !important;
+}
+
+#booking-form label.agreement-field input[type="checkbox"] {
+    display: block !important;
+    flex: 0 0 19px !important;
+    width: 19px !important;
+    height: 19px !important;
+    margin: 0 !important;
+}
+
+#booking-form label.agreement-field span {
+    display: block !important;
+    flex: 0 1 auto !important;
+    text-align: center !important;
+    margin: 0 !important;
+    line-height: 1.6 !important;
+}
+
+
+
+/* =====================================
+   SECTION 06 - PRIVACY CONSENT ALIGNMENT
+===================================== */
+
+#booking-form .privacy-consent-center {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    margin: 25px auto !important;
+}
+
+#booking-form .privacy-consent-checkbox {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    width: auto !important;
+    max-width: 650px !important;
+    margin: 0 auto !important;
+    padding: 16px 20px !important;
+    box-sizing: border-box !important;
+    background: #f1f6fc !important;
+    border: 1px solid #cbd9e8 !important;
+    border-radius: 12px !important;
+    text-align: center !important;
+}
+
+#booking-form .privacy-consent-checkbox input[type="checkbox"] {
+    flex: 0 0 19px !important;
+    width: 19px !important;
+    height: 19px !important;
+    min-width: 19px !important;
+    margin: 0 !important;
+}
+
+#booking-form .privacy-consent-checkbox span {
+    display: block !important;
+    flex: 0 1 auto !important;
+    margin: 0 !important;
+    color: #173451 !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    text-align: center !important;
+}
+
+@media (max-width: 600px) {
+    #booking-form .privacy-consent-checkbox {
+        width: 100% !important;
+        padding: 14px !important;
+    }
+}
+
+/* CENTER SUBMISSION REMINDER */
+
+#booking-form .booking-submit-note {
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    margin: 0 auto 20px !important;
+    color: #64748b !important;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* =====================================
+   SECTION 06 - PRIVACY CONSENT ALIGNMENT
+===================================== */
+
+#booking-form .privacy-consent-center {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    margin: 25px auto !important;
+}
+
+#booking-form .privacy-consent-checkbox {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    width: auto !important;
+    max-width: 650px !important;
+    margin: 0 auto !important;
+    padding: 16px 20px !important;
+    box-sizing: border-box !important;
+    background: #f1f6fc !important;
+    border: 1px solid #cbd9e8 !important;
+    border-radius: 12px !important;
+    text-align: center !important;
+}
+
+#booking-form .privacy-consent-checkbox input[type="checkbox"] {
+    flex: 0 0 19px !important;
+    width: 19px !important;
+    height: 19px !important;
+    min-width: 19px !important;
+    margin: 0 !important;
+}
+
+#booking-form .privacy-consent-checkbox span {
+    display: block !important;
+    flex: 0 1 auto !important;
+    margin: 0 !important;
+    color: #173451 !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    text-align: center !important;
+}
+
+@media (max-width: 600px) {
+    #booking-form .privacy-consent-checkbox {
+        width: 100% !important;
+        padding: 14px !important;
+    }
+}
+
+/* ==========================================
+   BOOKING HERO - NAVY BLUE & GOLD DESIGN
+========================================== */
+
+.booking-hero {
+  background: linear-gradient(135deg, #071a33 0%, #0b2342 55%, #194875 100%) !important;
+  color: #ffffff !important;
+  padding: 65px 50px !important;
+  border: 1px solid rgba(214, 168, 79, 0.5);
+  border-radius: 22px !important;
+  box-shadow: 0 15px 35px rgba(11, 35, 66, 0.18);
+  overflow: hidden;
+  position: relative;
+}
+
+.booking-hero h1 {
+  color: #ffffff !important;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+}
+
+.booking-hero h1 span {
+  color: #ffd778 !important;
+}
+
+.booking-hero p {
+  color: #e5edf7 !important;
+  line-height: 1.8;
+}
+
+.booking-hero .booking-tag {
+  color: #ffd778 !important;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.booking-hero .booking-tag-dot {
+  background: #d6a84f !important;
+}
+
+.booking-hero .booking-benefits {
+  color: #ffffff !important;
+}
+
+.booking-hero .booking-benefits span {
+  color: #ffd778 !important;
+}
+
+.booking-decoration-card {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 215, 120, 0.45) !important;
+  border-radius: 16px;
+  padding: 25px;
+  backdrop-filter: blur(8px);
+}
+
+.booking-decoration-card span {
+  color: #ffd778 !important;
+}
+
+.booking-decoration-card strong {
+  color: #ffffff !important;
+}
+
+.booking-decoration-card small {
+  color: #e5edf7 !important;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+  .booking-hero {
+    padding: 35px 24px !important;
   }
 }
